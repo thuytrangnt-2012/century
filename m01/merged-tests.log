@@ -1,0 +1,89 @@
+test_cancelled_order_rejects_code (test_shop_api.ApplyCodeTests.test_cancelled_order_rejects_code) ... FAIL
+test_half (test_shop_api.ApplyCodeTests.test_half) ... ok
+test_paid_order_total_cannot_change (test_shop_api.ApplyCodeTests.test_paid_order_total_cannot_change) ... FAIL
+test_same_code_cannot_discount_twice (test_shop_api.ApplyCodeTests.test_same_code_cannot_discount_twice) ... FAIL
+test_save10 (test_shop_api.ApplyCodeTests.test_save10) ... ok
+test_unknown_code_leaves_order_unchanged (test_shop_api.ApplyCodeTests.test_unknown_code_leaves_order_unchanged) ... ok
+test_caller_changing_input_does_not_change_order (test_shop_api.CreateOrderTests.test_caller_changing_input_does_not_change_order) ... ok
+test_empty_order_rejected (test_shop_api.CreateOrderTests.test_empty_order_rejected) ... ok
+test_fractional_quantity_rejected (test_shop_api.CreateOrderTests.test_fractional_quantity_rejected) ... FAIL
+test_ids_are_unique_and_orders_retrievable (test_shop_api.CreateOrderTests.test_ids_are_unique_and_orders_retrievable) ... ok
+test_negative_quantity_rejected (test_shop_api.CreateOrderTests.test_negative_quantity_rejected) ... FAIL
+test_new_order_has_items_total_and_status (test_shop_api.CreateOrderTests.test_new_order_has_items_total_and_status) ... ok
+test_reset_forgets_orders (test_shop_api.CreateOrderTests.test_reset_forgets_orders) ... ok
+test_unknown_item_rejected (test_shop_api.CreateOrderTests.test_unknown_item_rejected) ... ok
+test_zero_quantity_rejected (test_shop_api.CreateOrderTests.test_zero_quantity_rejected) ... FAIL
+test_cancel_new_order (test_shop_api.PayAndCancelTests.test_cancel_new_order) ... ok
+test_cannot_pay_cancelled_order (test_shop_api.PayAndCancelTests.test_cannot_pay_cancelled_order) ... ok
+test_cannot_pay_twice (test_shop_api.PayAndCancelTests.test_cannot_pay_twice) ... ok
+test_missing_order_raises_key_error (test_shop_api.PayAndCancelTests.test_missing_order_raises_key_error) ... ok
+test_paid_order_cannot_be_cancelled_without_refund (test_shop_api.PayAndCancelTests.test_paid_order_cannot_be_cancelled_without_refund) ... FAIL
+test_pay_new_order (test_shop_api.PayAndCancelTests.test_pay_new_order) ... ok
+
+======================================================================
+FAIL: test_cancelled_order_rejects_code (test_shop_api.ApplyCodeTests.test_cancelled_order_rejects_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 94, in test_cancelled_order_rejects_code
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_paid_order_total_cannot_change (test_shop_api.ApplyCodeTests.test_paid_order_total_cannot_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 87, in test_paid_order_total_cannot_change
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_code_cannot_discount_twice (test_shop_api.ApplyCodeTests.test_same_code_cannot_discount_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 82, in test_same_code_cannot_discount_twice
+    self.assertEqual(shop_api.get_order(order_id)["total"], 50)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 25 != 50
+
+======================================================================
+FAIL: test_fractional_quantity_rejected (test_shop_api.CreateOrderTests.test_fractional_quantity_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 51, in test_fractional_quantity_rejected
+    with self.assertRaises((ValueError, TypeError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_negative_quantity_rejected (test_shop_api.CreateOrderTests.test_negative_quantity_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 47, in test_negative_quantity_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_zero_quantity_rejected (test_shop_api.CreateOrderTests.test_zero_quantity_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 43, in test_zero_quantity_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_paid_order_cannot_be_cancelled_without_refund (test_shop_api.PayAndCancelTests.test_paid_order_cannot_be_cancelled_without_refund)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_shop_api.py", line 124, in test_paid_order_cannot_be_cancelled_without_refund
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.004s
+
+FAILED (failures=7)

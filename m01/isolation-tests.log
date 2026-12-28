@@ -1,0 +1,10 @@
+  PASS: three sessions ran at the same time
+  PASS: each changed only its own file
+  PASS: merge holds the three files and the base
+  PASS: a session cannot write another session's file
+  PASS: a session cannot write the shared code
+  PASS: a session cannot write outside its copy
+  PASS: test code cannot import os
+  PASS: test code cannot open files
+  PASS: two sessions touching one file stop the merge
+RESULT: 9/9 passed
