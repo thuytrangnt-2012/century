@@ -1,0 +1,200 @@
+[
+ {
+  "case": "c1",
+  "truth": [
+   "payments",
+   "expired_certificate"
+  ],
+  "workers": [
+   "payments"
+  ],
+  "answers": {
+   "route_only": [
+    "payments",
+    "expired_certificate"
+   ],
+   "route_then_orchestrate": [
+    "payments",
+    "expired_certificate"
+   ],
+   "single_agent": [
+    "payments",
+    "expired_certificate"
+   ]
+  }
+ },
+ {
+  "case": "c2",
+  "truth": [
+   "gateway",
+   "config_change"
+  ],
+  "workers": [
+   "gateway"
+  ],
+  "answers": {
+   "route_only": [
+    "gateway",
+    "config_change"
+   ],
+   "route_then_orchestrate": [
+    "gateway",
+    "config_change"
+   ],
+   "single_agent": [
+    "gateway",
+    "config_change"
+   ]
+  }
+ },
+ {
+  "case": "c3",
+  "truth": [
+   "queue",
+   "memory_leak"
+  ],
+  "workers": [
+   "queue"
+  ],
+  "answers": {
+   "route_only": [
+    "queue",
+    "memory_leak"
+   ],
+   "route_then_orchestrate": [
+    "queue",
+    "memory_leak"
+   ],
+   "single_agent": [
+    "queue",
+    "memory_leak"
+   ]
+  }
+ },
+ {
+  "case": "c4",
+  "truth": [
+   "database",
+   "slow_query"
+  ],
+  "workers": [
+   "gateway",
+   "orders",
+   "database"
+  ],
+  "answers": {
+   "route_only": [
+    "unknown",
+    "unknown"
+   ],
+   "route_then_orchestrate": [
+    "database",
+    "slow_query"
+   ],
+   "single_agent": [
+    "database",
+    "slow_query"
+   ]
+  }
+ },
+ {
+  "case": "c5",
+  "truth": [
+   "database",
+   "disk_full"
+  ],
+  "workers": [
+   "orders"
+  ],
+  "answers": {
+   "route_only": [
+    "orders",
+    "bad_deploy"
+   ],
+   "route_then_orchestrate": [
+    "orders",
+    "bad_deploy"
+   ],
+   "single_agent": [
+    "database",
+    "disk_full"
+   ]
+  }
+ },
+ {
+  "case": "c6",
+  "truth": [
+   "payments",
+   "bad_deploy"
+  ],
+  "workers": [
+   "gateway",
+   "orders",
+   "payments"
+  ],
+  "answers": {
+   "route_only": [
+    "unknown",
+    "unknown"
+   ],
+   "route_then_orchestrate": [
+    "payments",
+    "bad_deploy"
+   ],
+   "single_agent": [
+    "payments",
+    "bad_deploy"
+   ]
+  }
+ },
+ {
+  "case": "c7",
+  "truth": [
+   "payments",
+   "connection_pool_exhausted"
+  ],
+  "workers": [
+   "orders"
+  ],
+  "answers": {
+   "route_only": [
+    "orders",
+    "connection_pool_exhausted"
+   ],
+   "route_then_orchestrate": [
+    "orders",
+    "connection_pool_exhausted"
+   ],
+   "single_agent": [
+    "payments",
+    "config_change"
+   ]
+  }
+ },
+ {
+  "case": "c8",
+  "truth": [
+   "gateway",
+   "traffic_spike"
+  ],
+  "workers": [
+   "payments",
+   "database",
+   "orders"
+  ],
+  "answers": {
+   "route_only": [
+    "unknown",
+    "unknown"
+   ],
+   "route_then_orchestrate": [
+    "unknown",
+    "unknown"
+   ],
+   "single_agent": [
+    "gateway",
+    "traffic_spike"
+   ]
+  }
+ }
+]
