@@ -1,0 +1,9 @@
+{"variant": "A", "step": 1, "test": "test_login", "context_chars": 47159, "input_tokens": 24598, "output_tokens": 717, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 2, "test": "test_discount", "context_chars": 48490, "input_tokens": 50874, "output_tokens": 1176, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 3, "test": "test_products", "context_chars": 49631, "input_tokens": 25466, "output_tokens": 660, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 4, "test": "test_pay", "context_chars": 50825, "input_tokens": 25884, "output_tokens": 1022, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 5, "test": "test_profile", "context_chars": 52020, "input_tokens": 26326, "output_tokens": 1191, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 6, "test": "test_checkout", "context_chars": 53343, "input_tokens": 53858, "output_tokens": 823, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 7, "test": "test_total", "context_chars": 54620, "input_tokens": 55334, "output_tokens": 1176, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 8, "test": "test_orders", "context_chars": 55947, "input_tokens": 55835, "output_tokens": 415, "model": "claude-haiku-5-5"}
+{"variant": "A", "step": 8, "test": "test_orders", "context_chars": 62735, "input_tokens": 63509, "output_tokens": 1251, "model": "claude-haiku-5-5"}

@@ -1,0 +1,16 @@
+{"variant": "C", "step": 1, "test": "test_login", "context_chars": 141, "input_tokens": 3662, "output_tokens": 415, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 1, "test": "test_login", "context_chars": 6854, "input_tokens": 5249, "output_tokens": 919, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 2, "test": "test_discount", "context_chars": 144, "input_tokens": 3660, "output_tokens": 432, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 2, "test": "test_discount", "context_chars": 7100, "input_tokens": 5319, "output_tokens": 716, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 3, "test": "test_products", "context_chars": 166, "input_tokens": 3674, "output_tokens": 394, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 3, "test": "test_products", "context_chars": 7046, "input_tokens": 5226, "output_tokens": 514, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 4, "test": "test_pay", "context_chars": 198, "input_tokens": 3698, "output_tokens": 368, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 4, "test": "test_pay", "context_chars": 6744, "input_tokens": 11259, "output_tokens": 992, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 5, "test": "test_profile", "context_chars": 231, "input_tokens": 3755, "output_tokens": 370, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 5, "test": "test_profile", "context_chars": 7192, "input_tokens": 11622, "output_tokens": 1238, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 6, "test": "test_checkout", "context_chars": 259, "input_tokens": 3762, "output_tokens": 363, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 6, "test": "test_checkout", "context_chars": 7208, "input_tokens": 11515, "output_tokens": 1103, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 7, "test": "test_total", "context_chars": 266, "input_tokens": 3750, "output_tokens": 397, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 7, "test": "test_total", "context_chars": 7046, "input_tokens": 11509, "output_tokens": 1360, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 8, "test": "test_orders", "context_chars": 284, "input_tokens": 3774, "output_tokens": 372, "model": "claude-haiku-5-5"}
+{"variant": "C", "step": 8, "test": "test_orders", "context_chars": 7076, "input_tokens": 11721, "output_tokens": 1367, "model": "claude-haiku-5-5"}

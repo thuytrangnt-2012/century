@@ -1,0 +1,32 @@
+== what each variant shows the model
+  PASS: 8 tasks
+  PASS: all variants reach the same 8 correct verdicts
+  PASS: A: all evidence is there from the first call
+  PASS: B: nothing is loaded before it is asked for
+  PASS: B: old tool results pile up
+  PASS: C: never more than the current test's evidence
+  PASS: C: the last call still knows the earlier decisions
+  largest context in chars: {'A': 49672, 'B': 55105, 'C': 6954}
+  total chars sent: {'A': 387346, 'B': 441852, 'C': 55724}
+  PASS: total sent: C is far below A and B
+  PASS: on demand alone does not pay: B sends more than A (one extra call per test)
+  PASS: largest call: only C stays small (B ends as large as A)
+== decisions live in the file
+  PASS: stopped after 3 with 3 lines in the file
+C step 1 test_login: already in decisions.jsonl, skipped
+C step 2 test_discount: already in decisions.jsonl, skipped
+C step 3 test_products: already in decisions.jsonl, skipped
+C step 4 test_pay: context=198 chars, input=49 tokens
+C step 4 test_pay: context=6449 chars, input=1612 tokens
+C step 5 test_profile: context=231 chars, input=57 tokens
+C step 5 test_profile: context=6922 chars, input=1730 tokens
+C step 6 test_checkout: context=259 chars, input=64 tokens
+C step 6 test_checkout: context=6954 chars, input=1738 tokens
+C step 7 test_total: context=266 chars, input=66 tokens
+C step 7 test_total: context=6785 chars, input=1696 tokens
+C step 8 test_orders: context=284 chars, input=71 tokens
+C step 8 test_orders: context=6808 chars, input=1702 tokens
+  PASS: a new process continues at test 4
+  PASS: and reads the 3 earlier decisions from the file
+  PASS: a verdict for another test is not written
+RESULT: 14/14 passed
