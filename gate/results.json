@@ -1,0 +1,162 @@
+{
+ "g1": {
+  "truth": [
+   "payments",
+   "expired_certificate"
+  ],
+  "tail": [
+   "unknown",
+   "unknown"
+  ],
+  "dedupe": [
+   "payments",
+   "expired_certificate"
+  ],
+  "orchestrator": [
+   "unknown",
+   "unknown"
+  ]
+ },
+ "g2": {
+  "truth": [
+   "database",
+   "slow_query"
+  ],
+  "tail": [
+   "database",
+   "slow_query"
+  ],
+  "dedupe": [
+   "database",
+   "slow_query"
+  ],
+  "orchestrator": [
+   "database",
+   "slow_query"
+  ]
+ },
+ "g3": {
+  "truth": [
+   "queue",
+   "disk_full"
+  ],
+  "tail": [
+   "queue",
+   "disk_full"
+  ],
+  "dedupe": [
+   "queue",
+   "disk_full"
+  ],
+  "orchestrator": [
+   "queue",
+   "disk_full"
+  ]
+ },
+ "g4": {
+  "truth": [
+   "orders",
+   "bad_deploy"
+  ],
+  "tail": [
+   "orders",
+   "bad_deploy"
+  ],
+  "dedupe": [
+   "orders",
+   "bad_deploy"
+  ],
+  "orchestrator": [
+   "orders",
+   "bad_deploy"
+  ]
+ },
+ "g5": {
+  "truth": [
+   "orders",
+   "connection_pool_exhausted"
+  ],
+  "tail": [
+   "unknown",
+   "unknown"
+  ],
+  "dedupe": [
+   "orders",
+   "config_change"
+  ],
+  "orchestrator": [
+   "orders",
+   "config_change"
+  ]
+ },
+ "g6": {
+  "truth": [
+   "gateway",
+   "config_change"
+  ],
+  "tail": [
+   "unknown",
+   "unknown"
+  ],
+  "dedupe": [
+   "gateway",
+   "config_change"
+  ],
+  "orchestrator": [
+   "unknown",
+   "unknown"
+  ]
+ },
+ "g7": {
+  "truth": [
+   "payments",
+   "memory_leak"
+  ],
+  "tail": [
+   "payments",
+   "memory_leak"
+  ],
+  "dedupe": [
+   "payments",
+   "memory_leak"
+  ],
+  "orchestrator": [
+   "payments",
+   "memory_leak"
+  ]
+ },
+ "g8": {
+  "truth": [
+   "gateway",
+   "traffic_spike"
+  ],
+  "tail": [
+   "gateway",
+   "traffic_spike"
+  ],
+  "dedupe": [
+   "gateway",
+   "traffic_spike"
+  ],
+  "orchestrator": [
+   "unknown",
+   "unknown"
+  ]
+ },
+ "g1-fault": {
+  "status": "fallback",
+  "why": "no worker found the cause",
+  "answer": [
+   "payments",
+   "expired_certificate"
+  ]
+ },
+ "g2-fault": {
+  "status": "fallback",
+  "why": "a worker gave no report",
+  "answer": [
+   "database",
+   "slow_query"
+  ]
+ }
+}

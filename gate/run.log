@@ -1,0 +1,63 @@
+model=claude-sonnet-5-6 log budget=9000 tokens, full logs per incident=14270-14487
+g1 worker[gateway]: not_here none
+g1 split: orchestrator -> worker[orders], worker[database] (parallel)
+g1 worker[database]: not_here none
+g1 worker[orders]: not_here none
+g1 orchestrator gives no answer: no worker found the cause
+g1 truth=payments/expired_certificate | tail=WRONG unknown/unknown | dedupe=OK | orchestrator=WRONG unknown/unknown
+g2 worker[gateway]: not_here none
+g2 split: orchestrator -> worker[orders], worker[database] (parallel)
+g2 worker[orders]: not_here none
+g2 worker[database]: here slow_query
+g2 truth=database/slow_query | tail=OK | dedupe=OK | orchestrator=OK
+g3 worker[orders]: not_here none
+g3 split: orchestrator -> worker[queue], worker[database] (parallel)
+g3 worker[database]: not_here none
+g3 worker[queue]: here disk_full
+g3 truth=queue/disk_full | tail=OK | dedupe=OK | orchestrator=OK
+g4 worker[orders]: here bad_deploy
+g4 split: orchestrator -> worker[gateway], worker[payments] (parallel)
+g4 worker[gateway]: not_here none
+g4 worker[payments]: not_here none
+g4 truth=orders/bad_deploy | tail=OK | dedupe=OK | orchestrator=OK
+g5 worker[payments]: here connection_pool_exhausted
+g5 split: orchestrator -> worker[database], worker[orders] (parallel)
+g5 worker[database]: not_here none
+g5 worker[orders]: here config_change
+g5 truth=orders/connection_pool_exhausted | tail=WRONG unknown/unknown | dedupe=WRONG orders/config_change | orchestrator=WRONG orders/config_change
+g6 worker[gateway]: not_here none
+g6 split: orchestrator -> worker[orders], worker[database] (parallel)
+g6 worker[orders]: not_here none
+g6 worker[database]: not_here none
+g6 orchestrator gives no answer: no worker found the cause
+g6 truth=gateway/config_change | tail=WRONG unknown/unknown | dedupe=OK | orchestrator=WRONG unknown/unknown
+g7 worker[payments]: here memory_leak
+g7 split: orchestrator -> worker[orders], worker[gateway] (parallel)
+g7 worker[orders]: not_here none
+g7 worker[gateway]: not_here none
+g7 truth=payments/memory_leak | tail=OK | dedupe=OK | orchestrator=OK
+g8 worker[database]: not_here none
+g8 split: orchestrator -> worker[orders], worker[payments] (parallel)
+g8 worker[payments]: not_here none
+g8 worker[orders]: not_here none
+g8 orchestrator gives no answer: no worker found the cause
+g8 truth=gateway/traffic_spike | tail=OK | dedupe=OK | orchestrator=WRONG unknown/unknown
+
+TOTAL tail: 5/8 correct, 463054 real tokens, 23 model calls
+TOTAL dedupe: 7/8 correct, 80551 real tokens, 24 model calls
+TOTAL orchestrator: 4/8 correct, 245987 real tokens, 44 model calls
+GATE orchestrator beats the simpler ways: NO
+
+=== injected faults ===
+g1 worker[gateway]: not_here none
+g1 split: orchestrator -> worker[orders], worker[database] (parallel)
+g1 worker[database]: not_here none
+g1 worker[orders]: not_here none
+g1 FALLBACK (no worker found the cause) -> one agent on de-duplicated logs
+g1 with broken payments: status=fallback answer=payments/expired_certificate OK
+g2 worker[gateway]: FAILED RuntimeError
+g2 split: orchestrator -> worker[orders], worker[database] (parallel)
+g2 worker[orders]: FAILED RuntimeError
+g2 worker[database]: FAILED RuntimeError
+g2 FALLBACK (a worker gave no report) -> one agent on de-duplicated logs
+g2 with broken all workers: status=fallback answer=database/slow_query OK

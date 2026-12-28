@@ -1,0 +1,12 @@
+  PASS: the logs do not fit the budget
+  PASS: the budget is under 70% of the logs, so one agent cannot read them
+  PASS: three workers can read their whole logs within the budget
+  PASS: tail stays inside the budget
+  PASS: dedupe stays inside the budget
+  PASS: dedupe keeps every line that says why
+  PASS: the same case gives the same logs
+  PASS: a healthy run is orchestrated, with a parallel split
+  PASS: a broken worker leads to the fallback
+  PASS: all workers broken still gives an answer
+  PASS: nobody finding the cause leads to the fallback
+RESULT: 11/11 passed
