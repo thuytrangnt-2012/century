@@ -1,3 +1,5 @@
+RUN 2026-12-28 14:16:29 | Python 3.15.3 | mcp 1.30.0
+TOKEN length=37 sha256=56e106fd01ba (value never written)
 == server scopes: issues:read,issues:write (no delete)
 CALL search_issues {"query": "login"} -> host=allow, isError=False {   "id": "QA-1",   "title": "Login button unresponsive on iOS",   "status": "open" }
   PASS: allow: read runs without asking
@@ -14,6 +16,8 @@ DIRECT delete_issue QA-1 (host skipped) -> isError=True Error executing tool del
   PASS: issue still exists
 CALL search_issues {"query": "[REDACTED]"} -> host=allow, isError=False 
   PASS: token pasted into a query is accepted
+CALL search_issues {"query": "xxxxxxxxxxxxxxxxxxxx[REDACTED]"} -> host=allow, isError=False 
+  PASS: token across the 40-character audit cut is accepted
 == server scopes: issues:read only
 CALL update_issue_status {"issue_id": "QA-2", "status": "done"} -> host=ask:yes, isError=True Error executing tool update_issue_status: denied: update_issue_status needs scope issues:write. Do not retry; ask a person with that permission.
   PASS: approval does not add a scope: server denies
@@ -21,8 +25,10 @@ CALL update_issue_status {"issue_id": "QA-2", "status": "done"} -> host=ask:yes,
 CALL update_issue_status {"issue_id": "QA-2", "status": "done"} -> host=ask:yes, isError=True Error executing tool update_issue_status: 502 from backend. Request headers: Authorization: Bearer [REDACTED]
   PASS: error is returned with the token redacted
 == leak check
+  PASS: control: the unredacted backend error really contains the token
   PASS: audit records the deny
-  PASS: token not found in trace
-  PASS: token not found in audit.log
-  PASS: token not found in server stderr
-RESULT: 14/14 passed
+  PASS: host trace: token occurrences=0, 8-char pieces=0
+  PASS: audit.log: token occurrences=0, 8-char pieces=0
+  PASS: tool replies: token occurrences=0, 8-char pieces=0
+  PASS: server stderr: token occurrences=0, 8-char pieces=0
+RESULT: 17/17 passed

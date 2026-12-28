@@ -9,7 +9,7 @@ pip install "mcp<2"
 python test_permissions.py
 ```
 
-Kết quả nằm trong `run.log` (14/14 đạt) và `audit.log`. Token trong test là chuỗi giả, sinh ngẫu nhiên mỗi lần chạy.
+Kết quả nằm trong `run.log` (17/17 đạt), `audit.log` và `token_evidence.md`. Token trong test là chuỗi giả, sinh ngẫu nhiên mỗi lần chạy.
 
 ## Hai lớp kiểm soát
 
@@ -25,7 +25,11 @@ Kết quả nằm trong `run.log` (14/14 đạt) và `audit.log`. Token trong te
 
 ## Token không lọt vào trace
 
-Server đọc `TRACKER_TOKEN` từ biến môi trường. Test thử hai đường lộ: người dùng dán token vào câu tìm kiếm, và backend giả trả lỗi có header `Authorization`. Server thay token bằng `[REDACTED]` trước khi ghi audit và trả lỗi; host làm vậy trước khi ghi trace. Test sau đó tìm token trong trace, `audit.log` và stderr của server.
+Server đọc `TRACKER_TOKEN` từ biến môi trường. Server thay token bằng `[REDACTED]` trước khi ghi audit và trả lỗi; host làm vậy trước khi ghi trace.
+
+Test đưa token vào ba đường lộ: dán token vào câu tìm kiếm, token nằm vắt qua mốc cắt 40 ký tự của audit, và backend giả trả lỗi có header `Authorization`. Một bước đối chứng gọi backend không qua bước che để xác nhận lỗi gốc thật sự chứa token. Sau đó test quét trace của host, `audit.log`, mọi phản hồi tool mà model sẽ đọc và stderr của server, tìm cả token đầy đủ lẫn từng mảnh 8 ký tự.
+
+Số liệu của lần chạy gần nhất và các dòng đã bị che nằm trong [`token_evidence.md`](token_evidence.md). Đã thử thêm một lần với hàm `redact` bị tắt: test còn 13/17 và báo token xuất hiện trong trace, audit và phản hồi tool.
 
 ## Mô hình đe dọa
 
@@ -33,7 +37,7 @@ Server đọc `TRACKER_TOKEN` từ biến môi trường. Test thử hai đườ
 |---|---|---|
 | Agent bị prompt injection rồi xóa issue | Host deny, server kiểm scope | Đã thử |
 | Agent tự ý sửa dữ liệu | Luật ask, scope `issues:write` | Đã thử |
-| Lộ token qua log hoặc thông báo lỗi | Redact | Đã thử với hai đường ở trên |
+| Lộ token qua log hoặc thông báo lỗi | Redact | Đã thử với ba đường ở trên |
 | Dữ liệu issue chứa lệnh độc | Coi kết quả tool là dữ liệu không tin cậy | Chưa cưỡng chế |
 | Truy cập từ xa | OAuth 2.1, token gắn audience | Chưa làm, chỉ chạy stdio cục bộ |
 
