@@ -1,0 +1,20 @@
+backend=cli model=default limits: turns=10 tokens=80000 seconds=180
+observe failed test_login
+observe failed test_discount
+observe failed test_products
+observe failed test_stock
+observe passed test_title
+turn 1: model stop_reason=tool_use tokens_total=2673
+  tool get_failure_details {"test": "test_login"} -> '{"test": "test_login", "attempt": 1, "status": "failed", "error": "Page.click: Timeout 1500ms exceeded.\\nCall log:\\n  - '
+  tool get_failure_details {"test": "test_discount"} -> '{"test": "test_discount", "attempt": 1, "status": "failed", "error": "Locator expected to have text \'90\'\\nActual value: '
+  tool get_failure_details {"test": "test_products"} -> '{"test": "test_products", "attempt": 1, "status": "failed", "error": "Locator expected to have count \'2\'\\nActual value: '
+  tool get_failure_details {"test": "test_stock"} -> '{"test": "test_stock", "attempt": 1, "status": "failed", "error": "Locator expected to have text \'In stock: 5\'\\nActual v'
+turn 2: model stop_reason=tool_use tokens_total=9406
+  tool retry_test {"test": "test_products"} -> '{"test": "test_products", "attempt": 2, "status": "failed", "error": "Locator expected to have count \'2\'\\nActual value: '
+  tool retry_test {"test": "test_stock"} -> '{"test": "test_stock", "attempt": 2, "status": "passed", "error": "", "network": ["GET http://shop.test/ -> 200", "GET h'
+  tool submit_verdict {"cause": "locator_outdated", "evidence": "Click timed out waiting for #login-button. The page has a 'Sign in' button wi -> 'recorded; still without a verdict: test_discount, test_products, test_stock'
+  tool submit_verdict {"cause": "app_bug", "evidence": "#price shows 81 instead of 90. applyDiscount() multiplies by 0.9 twice (price = Number -> 'recorded; still without a verdict: test_products, test_stock'
+turn 3: model stop_reason=tool_use tokens_total=16967
+  tool submit_verdict {"cause": "api_error", "evidence": "GET /api/products returned 500 on both the first run and the retry, so the product l -> 'recorded; still without a verdict: test_stock'
+  tool submit_verdict {"cause": "network_timeout", "evidence": "On the first run GET /api/stock failed with net::ERR_TIMED_OUT, leaving #stock -> 'recorded; still without a verdict: none'
+STOP completed: every failed test has a verdict | turns=3 tokens=16967 seconds=22.4 | without verdict: none

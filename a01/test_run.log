@@ -1,0 +1,100 @@
+== observed results
+turn 1: model stop_reason=tool_use tokens_total=1000
+  tool retry_test {"test": "test_stock"} -> '{"test": "test_stock", "attempt": 2, "status": "passed", "error": "", "network": ["GET http://shop.test/ -> 200", "GET h'
+  tool retry_test {"test": "test_login"} -> '{"test": "test_login", "attempt": 2, "status": "failed", "error": "Page.click: Timeout 1500ms exceeded.\\nCall log:\\n  - '
+turn 2: model stop_reason=tool_use tokens_total=2000
+  tool submit_verdict {"cause": "flaky", "evidence": "scripted", "next_step": "scripted", "test": "test_stock"} -> 'recorded; still without a verdict: test_login, test_discount, test_products'
+  tool submit_verdict {"cause": "locator_outdated", "evidence": "scripted", "next_step": "scripted", "test": "test_login"} -> 'recorded; still without a verdict: test_discount, test_products'
+  tool submit_verdict {"cause": "app_bug", "evidence": "scripted", "next_step": "scripted", "test": "test_discount"} -> 'recorded; still without a verdict: test_products'
+  tool submit_verdict {"cause": "api_error", "evidence": "scripted", "next_step": "scripted", "test": "test_products"} -> 'recorded; still without a verdict: none'
+STOP completed: every failed test has a verdict | turns=2 tokens=2000 seconds=1.7 | without verdict: none
+  PASS: first run: 4 tests fail, 1 passes
+  PASS: retry shows test_stock passes the second time
+  PASS: retry shows test_login still fails
+  PASS: stops with completed
+== turn limit
+turn 1: model stop_reason=tool_use tokens_total=1000
+  tool get_failure_details {"test": "test_login"} -> '{"test": "test_login", "attempt": 1, "status": "failed", "error": "Page.click: Timeout 1500ms exceeded.\\nCall log:\\n  - '
+turn 2: model stop_reason=tool_use tokens_total=2000
+  tool get_failure_details {"test": "test_discount"} -> '{"test": "test_discount", "attempt": 1, "status": "failed", "error": "Locator expected to have text \'90\'\\nActual value: '
+STOP max_turns: limit of 2 model calls reached | turns=2 tokens=2000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with max_turns after exactly 2 calls
+  PASS: unfinished tests are listed
+== token budget
+turn 1: model stop_reason=tool_use tokens_total=600
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+turn 2: model stop_reason=tool_use tokens_total=1200
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+STOP token_budget: used 1200 of 1000 tokens | turns=2 tokens=1200 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with token_budget
+== time budget (fake clock)
+turn 1: model stop_reason=tool_use tokens_total=1000
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+turn 2: model stop_reason=tool_use tokens_total=2000
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+STOP time_budget: limit of 100 s reached | turns=2 tokens=2000 seconds=160 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with time_budget
+== same call repeated
+turn 1: model stop_reason=tool_use tokens_total=1000
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+turn 2: model stop_reason=tool_use tokens_total=2000
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+turn 3: model stop_reason=tool_use tokens_total=3000
+  tool get_test_source {"test": "test_login"} -> 'def test_login(page):\n    page.click("#login-button", timeout=1500)\n    expect(page.locator("#user")).to_have_text("Sign'
+turn 4: model stop_reason=tool_use tokens_total=4000
+STOP no_progress: get_test_source {"test": "test_login"} requested 4 times | turns=4 tokens=4000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with no_progress
+== cut-off reply
+turn 1: model stop_reason=max_tokens tokens_total=1000
+STOP max_tokens: the reply was cut off; none of its tool calls were run | turns=1 tokens=1000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with max_tokens
+== refusal
+turn 1: model stop_reason=refusal tokens_total=1000
+STOP refusal: None | turns=1 tokens=1000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with refusal
+== unknown stop reason
+turn 1: model stop_reason=something_new tokens_total=1000
+STOP unexpected_stop_reason: something_new | turns=1 tokens=1000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with unexpected_stop_reason
+== API failure
+STOP api_error: ConnectionError: network down | turns=1 tokens=0 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with api_error
+== ends without verdicts
+turn 1: model stop_reason=end_turn tokens_total=1000
+turn 2: model stop_reason=end_turn tokens_total=2000
+STOP gave_up: the model ended twice without finishing | turns=2 tokens=2000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: stops with gave_up
+== bad tool calls
+turn 1: model stop_reason=tool_use tokens_total=1000
+  tool delete_test {"test": "test_login"} -> ERROR 'ValueError: unknown tool delete_test'
+  tool retry_test {"test": "nope"} -> ERROR 'ValueError: unknown test nope. Tests: test_login, test_discount, test_products, test_stock, test_title'
+  tool submit_verdict {"cause": "because", "evidence": "scripted", "next_step": "scripted", "test": "test_login"} -> ERROR "ValueError: cause must be one of ['app_bug', 'locator_outdated', 'api_error', 'network_timeout', 'flaky', 'unknown']"
+turn 2: model stop_reason=refusal tokens_total=2000
+STOP refusal: None | turns=2 tokens=2000 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: each bad call returns is_error to the model
+== retry limit
+turn 1: model stop_reason=tool_use tokens_total=1000
+  tool retry_test {"test": "test_login"} -> '{"test": "test_login", "attempt": 2, "status": "failed", "error": "Page.click: Timeout 1500ms exceeded.\\nCall log:\\n  - '
+turn 2: model stop_reason=tool_use tokens_total=2000
+  tool retry_test {"test": "test_login"} -> '{"test": "test_login", "attempt": 3, "status": "failed", "error": "Page.click: Timeout 1500ms exceeded.\\nCall log:\\n  - '
+turn 3: model stop_reason=tool_use tokens_total=3000
+  tool retry_test {"test": "test_login"} -> ERROR 'ValueError: retry limit reached for test_login; decide with the evidence you have'
+turn 4: model stop_reason=refusal tokens_total=4000
+STOP refusal: None | turns=4 tokens=4000 seconds=3.3 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: third retry is rejected
+== subscription backend (fake CLI output)
+turn 1: model stop_reason=tool_use tokens_total=120
+  tool submit_verdict {"cause": "unknown", "evidence": "scripted", "next_step": "scripted", "test": "test_login"} -> 'recorded; still without a verdict: test_discount, test_products, test_stock'
+  tool submit_verdict {"cause": "unknown", "evidence": "scripted", "next_step": "scripted", "test": "test_discount"} -> 'recorded; still without a verdict: test_products, test_stock'
+  tool submit_verdict {"cause": "unknown", "evidence": "scripted", "next_step": "scripted", "test": "test_products"} -> 'recorded; still without a verdict: test_stock'
+  tool submit_verdict {"cause": "unknown", "evidence": "scripted", "next_step": "scripted", "test": "test_stock"} -> 'recorded; still without a verdict: none'
+STOP completed: every failed test has a verdict | turns=1 tokens=120 seconds=0.0 | without verdict: none
+  PASS: CLI backend completes and counts tokens
+  PASS: CLI is called with its tools off and no API key
+== CLI not logged in
+STOP api_error: RuntimeError: CLI error (success): login | turns=1 tokens=0 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: CLI error stops with api_error
+== CLI without usage
+STOP api_error: RuntimeError: the CLI reported no token usage, so the token budget cannot be enforced | turns=1 tokens=0 seconds=0.0 | without verdict: ['test_login', 'test_discount', 'test_products', 'test_stock']
+  PASS: missing usage is an error, not zero tokens
+RESULT: 20/20 passed

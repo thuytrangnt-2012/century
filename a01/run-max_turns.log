@@ -1,0 +1,17 @@
+backend=cli model=default limits: turns=2 tokens=80000 seconds=180
+observe failed test_login
+observe failed test_discount
+observe failed test_products
+observe failed test_stock
+observe passed test_title
+turn 1: model stop_reason=tool_use tokens_total=2675
+  tool get_failure_details {"test": "test_login"} -> '{"test": "test_login", "attempt": 1, "status": "failed", "error": "Page.click: Timeout 1500ms exceeded.\\nCall log:\\n  - '
+  tool get_failure_details {"test": "test_discount"} -> '{"test": "test_discount", "attempt": 1, "status": "failed", "error": "Locator expected to have text \'90\'\\nActual value: '
+  tool get_failure_details {"test": "test_products"} -> '{"test": "test_products", "attempt": 1, "status": "failed", "error": "Locator expected to have count \'2\'\\nActual value: '
+  tool get_failure_details {"test": "test_stock"} -> '{"test": "test_stock", "attempt": 1, "status": "failed", "error": "Locator expected to have text \'In stock: 5\'\\nActual v'
+turn 2: model stop_reason=tool_use tokens_total=9387
+  tool retry_test {"test": "test_products"} -> '{"test": "test_products", "attempt": 2, "status": "failed", "error": "Locator expected to have count \'2\'\\nActual value: '
+  tool retry_test {"test": "test_stock"} -> '{"test": "test_stock", "attempt": 2, "status": "passed", "error": "", "network": ["GET http://shop.test/ -> 200", "GET h'
+  tool submit_verdict {"cause": "locator_outdated", "evidence": "The test waits for #login-button, which is not on the page. The page loaded ( -> 'recorded; still without a verdict: test_discount, test_products, test_stock'
+  tool submit_verdict {"cause": "app_bug", "evidence": "Expected price 90, got 81. applyDiscount() in the page applies * 0.9 twice (100 -> 81) -> 'recorded; still without a verdict: test_products, test_stock'
+STOP max_turns: limit of 2 model calls reached | turns=2 tokens=9387 seconds=10.7 | without verdict: ['test_products', 'test_stock']
