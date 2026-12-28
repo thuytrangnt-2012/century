@@ -11,6 +11,22 @@ python test_permissions.py
 
 Kết quả nằm trong `run.log` (17/17 đạt), `audit.log` và `token_evidence.md`. Token trong test là chuỗi giả, sinh ngẫu nhiên mỗi lần chạy.
 
+## Ảnh bằng chứng theo từng mục
+
+Ba ảnh chụp từ cùng một lần chạy (`run.log`). Chạy lại: `python test_permissions.py`, rồi `python show.py 1`, `2` hoặc `3`.
+
+### Mục 1: quyền tối thiểu, có luật allow / ask / deny
+
+![Luật allow, ask, deny và kết quả từng lời gọi](evidence-1-permissions.png)
+
+### Mục 2: test gọi bị từ chối đạt
+
+![Lời gọi bị server từ chối và dòng deny trong audit](evidence-2-deny.png)
+
+### Mục 3: token không xuất hiện trong trace
+
+![Kết quả quét token và các chỗ đã che](evidence-3-token.png)
+
 ## Hai lớp kiểm soát
 
 **Host** (`policy.json`, `host.py`): deny được xét trước, rồi ask, rồi allow. Tool không có trong danh sách bị từ chối.
