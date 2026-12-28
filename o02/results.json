@@ -1,0 +1,112 @@
+{
+ "recover": {
+  "status": "done_with_failures",
+  "pending": [],
+  "orders": {
+   "O1": {
+    "state": "done",
+    "refunded": 1,
+    "notified": 1,
+    "errors": []
+   },
+   "O2": {
+    "state": "done",
+    "refunded": 1,
+    "notified": 1,
+    "errors": []
+   },
+   "O3": {
+    "state": "cannot_be_done",
+    "refunded": 0,
+    "notified": 0,
+    "errors": [
+     "get_order: order_not_found"
+    ]
+   },
+   "O4": {
+    "state": "done",
+    "refunded": 1,
+    "notified": 1,
+    "errors": []
+   }
+  },
+  "tool_calls": 14,
+  "tokens": 10485
+ },
+ "outage": {
+  "status": "incomplete",
+  "pending": [
+   "O1",
+   "O2",
+   "O4"
+  ],
+  "orders": {
+   "O1": {
+    "state": "pending",
+    "refunded": 0,
+    "notified": 0,
+    "errors": []
+   },
+   "O2": {
+    "state": "pending",
+    "refunded": 0,
+    "notified": 0,
+    "errors": []
+   },
+   "O3": {
+    "state": "cannot_be_done",
+    "refunded": 0,
+    "notified": 0,
+    "errors": [
+     "get_order: order_not_found"
+    ]
+   },
+   "O4": {
+    "state": "pending",
+    "refunded": 0,
+    "notified": 0,
+    "errors": []
+   }
+  },
+  "tool_calls": 10,
+  "tokens": 7272
+ },
+ "tight_budget": {
+  "status": "budget_exhausted",
+  "pending": [
+   "O1",
+   "O2",
+   "O4"
+  ],
+  "orders": {
+   "O1": {
+    "state": "pending",
+    "refunded": 1,
+    "notified": 0,
+    "errors": []
+   },
+   "O2": {
+    "state": "pending",
+    "refunded": 0,
+    "notified": 0,
+    "errors": []
+   },
+   "O3": {
+    "state": "cannot_be_done",
+    "refunded": 0,
+    "notified": 0,
+    "errors": [
+     "get_order: order_not_found"
+    ]
+   },
+   "O4": {
+    "state": "pending",
+    "refunded": 0,
+    "notified": 0,
+    "errors": []
+   }
+  },
+  "tool_calls": 6,
+  "tokens": 4454
+ }
+}

@@ -1,0 +1,16 @@
+  PASS: a transient error is retried until it works
+  PASS: the wait doubles each time
+  PASS: retry stops after three tries
+  PASS: the server's retry-after is respected
+  PASS: a permanent error is sent once, even if asked again
+  PASS: a lost reply is retried and refunds once
+  PASS: the model asking again refunds nothing more
+  PASS: control: without the key the same retry refunds twice
+  PASS: the breaker stops calling a tool that is down
+  PASS: no wait that would pass the time limit
+  PASS: an empty budget sends nothing
+  PASS: out of budget returns the work done and says so
+  PASS: a failed model call is retried
+  PASS: a model that stays down ends with a status, not a crash
+  PASS: the token budget stops the next model call
+RESULT: 15/15 passed
