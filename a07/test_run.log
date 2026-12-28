@@ -1,0 +1,39 @@
+== delegation
+   0.0s [main] task: These tests failed: test_checkout, test_orders, test_login, test_total. Find out why and what to fix first.
+   0.0s [main] DELEGATE 4 independent log_reader jobs in parallel: test_checkout, test_orders, test_login, test_total
+   0.0s [log_reader test_checkout] START with its own context: 'Test test_checkout failed. Its log has 150 lines. Find the cause.'
+   0.0s [log_reader test_orders] START with its own context: 'Test test_orders failed. Its log has 150 lines. Find the cause.'
+   0.0s [log_reader test_login] START with its own context: 'Test test_login failed. Its log has 150 lines. Find the cause.'
+   0.0s [log_reader test_total] START with its own context: 'Test test_total failed. Its log has 150 lines. Find the cause.'
+   0.0s [log_reader test_total] search_log {"text": "ERROR"} -> 2 lines
+   0.0s [log_reader test_total] submit_result accepted
+   0.0s [log_reader test_total] RETURN {"test": "test_total", "cause": "app_bug", "line": 98, "quote": "ERROR console TypeError: Cannot read properties of undefined (reading 'qty') at cart.js:14", "explanation": "e", "confidence": "high"}
+   0.0s [log_reader test_checkout] search_log {"text": "ERROR"} -> 2 lines
+   0.0s [log_reader test_checkout] submit_result accepted
+   0.0s [log_reader test_checkout] RETURN {"test": "test_checkout", "cause": "api_error", "line": 98, "quote": "ERROR api POST /api/pay -> 500 PoolTimeout: db connection pool exhausted (size=5)", "explanation": "e", "confidence": "high"}
+   0.0s [log_reader test_orders] search_log {"text": "ERROR"} -> 2 lines
+   0.0s [log_reader test_orders] submit_result accepted
+   0.0s [log_reader test_orders] RETURN {"test": "test_orders", "cause": "api_error", "line": 98, "quote": "ERROR api GET /api/orders -> 503 PoolTimeout: db connection pool exhausted (size=5)", "explanation": "e", "confidence": "high"}
+   0.0s [log_reader test_login] search_log {"text": "ERROR"} -> 1 lines
+   0.0s [log_reader test_login] submit_result accepted
+   0.0s [log_reader test_login] RETURN {"test": "test_login", "cause": "locator_outdated", "line": 98, "quote": "WARN  runner waiting for locator('#login-button') ... page has button#sign-in-btn \"Sign in\"", "explanation": "e", "confidence": "high"}
+   0.0s [main] DELEGATE reporter (depends on all log_reader results, so it runs after them)
+   0.0s [reporter] START with the 4 results only (817 chars, no logs)
+   0.0s [reporter] RETURN {"groups": [{"root_cause": "db pool", "tests": ["test_checkout", "test_orders"]}, {"root_cause": "locator", "tests": ["test_login"]}, {"root_cause": "cart", "tests": ["test_total"]}], "first_action": "db"}
+   0.0s [main] FINISH done
+  PASS: finished with four results
+  PASS: the four readers ran at the same time
+  PASS: reporter started only after all four were done
+  PASS: main never saw a log line
+  PASS: reporter never saw a log
+  PASS: a reader only knows its own test
+  PASS: each tool list is narrow
+== limits on each agent
+  PASS: a reader cannot delegate
+  PASS: an invented quote is not accepted
+  PASS: a cause outside the output format is not accepted
+== dependencies and failures
+  PASS: reporter is refused while results are missing
+  PASS: one failing reader leaves the other three
+  PASS: the same job is not run twice
+RESULT: 13/13 passed
