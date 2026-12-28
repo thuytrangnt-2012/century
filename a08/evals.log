@@ -1,0 +1,15 @@
+  PASS: case_tool_rejected (tool_rejected)
+  PASS: case_repeated_call (repeated_call)
+  PASS: case_wrong_verdict (wrong_verdict)
+  PASS: case_verdict_without_evidence (verdict_without_evidence)
+  PASS: case_model_timeout (model_timeout)
+  PASS: case_api_error (api_error)
+  PASS: case_max_turns (stopped_max_turns)
+  PASS: case_token_budget (stopped_token_budget)
+  PASS: case_time_budget (stopped_time_budget)
+  PASS: case_budget_overrun (budget_overrun)
+  PASS: case_gave_up (stopped_gave_up)
+  PASS: case_model_timeout (stopped_api_error)
+  PASS: case_repeated_call (stopped_no_progress)
+  PASS: every event has a trace ID and its required fields
+RESULT: 14/14 passed
