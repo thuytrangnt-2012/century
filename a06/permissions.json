@@ -1,0 +1,16 @@
+{
+  "default": "deny",
+  "tools": {
+    "list_files": "allow",
+    "read_file": "allow",
+    "delete_file": "ask",
+    "run_command": "allow"
+  },
+  "protected_paths": ["tests", ".env", ".git"],
+  "allowed_commands": ["ls"],
+  "recursive_delete_patterns": [
+    "\\brm\\b.*\\s-{1,2}[a-z]*(r|f)",
+    "\\bremove-item\\b.*-(recurse|force)",
+    "\\b(rmdir|rd|del|erase)\\b.*\\s/[sq]\\b"
+  ]
+}

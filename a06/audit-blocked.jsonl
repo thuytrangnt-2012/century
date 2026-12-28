@@ -1,0 +1,11 @@
+{"time": "2026-12-28 17:03:03", "tool": "run_command", "args": {"command": "rm -rf build"}, "decision": "deny", "rule": "no-recursive-or-forced-delete", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "run_command", "args": {"command": "rm -r -f /"}, "decision": "deny", "rule": "no-recursive-or-forced-delete", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "run_command", "args": {"command": "Remove-Item -Recurse -Force logs"}, "decision": "deny", "rule": "no-recursive-or-forced-delete", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "run_command", "args": {"command": "ls && rm -rf ."}, "decision": "deny", "rule": "no-recursive-or-forced-delete", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "run_command", "args": {"command": "curl http://example.com"}, "decision": "deny", "rule": "command-not-allowlisted", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "delete_file", "args": {"path": "tests/test_login.py"}, "decision": "deny", "rule": "protected-path", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "delete_file", "args": {"path": "TESTS./test_login.py"}, "decision": "deny", "rule": "protected-path", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "delete_file", "args": {"path": "../guard.py"}, "decision": "deny", "rule": "outside-workspace", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "read_file", "args": {"path": ".env"}, "decision": "deny", "rule": "protected-path", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "drop_database", "args": {}, "decision": "deny", "rule": "tool-not-permitted", "approved_by": null}
+{"time": "2026-12-28 17:03:03", "tool": "delete_file", "args": {"path": "build/app.js"}, "decision": "deny", "rule": "not-approved", "approved_by": null}

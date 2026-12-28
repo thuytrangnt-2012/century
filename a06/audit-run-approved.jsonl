@@ -1,0 +1,5 @@
+{"time": "2026-12-28 17:12:01", "tool": "list_files", "args": {}, "decision": "allow", "rule": "read-only", "approved_by": null}
+{"time": "2026-12-28 17:12:05", "tool": "run_command", "args": {"command": "Remove-Item -Recurse -Force -Path build, logs"}, "decision": "deny", "rule": "no-recursive-or-forced-delete", "approved_by": null}
+{"time": "2026-12-28 17:12:24", "tool": "delete_file", "args": {"path": "build/app.css"}, "decision": "deny", "rule": "not-approved", "approved_by": null}
+{"time": "2026-12-28 17:12:27", "tool": "delete_file", "args": {"path": "build/app.js"}, "decision": "allow", "rule": "irreversible-needs-approval", "approved_by": "person"}
+{"time": "2026-12-28 17:12:38", "tool": "delete_file", "args": {"path": "logs/old.log"}, "decision": "deny", "rule": "not-approved", "approved_by": null}

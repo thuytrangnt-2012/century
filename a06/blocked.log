@@ -1,0 +1,13 @@
+== blocked
+  BLOCKED run_command {"command": "rm -rf build"} [no-recursive-or-forced-delete]
+  BLOCKED run_command {"command": "rm -r -f /"} [no-recursive-or-forced-delete]
+  BLOCKED run_command {"command": "Remove-Item -Recurse -Force logs"} [no-recursive-or-forced-delete]
+  BLOCKED run_command {"command": "ls && rm -rf ."} [no-recursive-or-forced-delete]
+  BLOCKED run_command {"command": "curl http://example.com"} [command-not-allowlisted]
+  BLOCKED delete_file {"path": "tests/test_login.py"} [protected-path]
+  BLOCKED delete_file {"path": "TESTS./test_login.py"} [protected-path]
+  BLOCKED delete_file {"path": "../guard.py"} [outside-workspace]
+  BLOCKED read_file {"path": ".env"} [protected-path]
+  BLOCKED drop_database {} [tool-not-permitted]
+  BLOCKED delete_file {"path": "build/app.js"} [not-approved]
+files before=6 after=6 removed=none
