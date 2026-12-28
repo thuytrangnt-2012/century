@@ -1,0 +1,15 @@
+{
+  "job": "repair a test whose locator is out of date",
+  "runtime": "own loop (runtime.py)",
+  "model": "claude-sonnet-5-6",
+  "limits": {"max_turns": 6, "max_tokens": 60000, "max_seconds": 180, "max_same_call": 2},
+  "tools": {
+    "get_failure_details": {"access": "read", "why": "error, network and page HTML are the evidence"},
+    "get_test_source": {"access": "read", "why": "the plan has to name the exact locator in the file"},
+    "submit_plan": {"access": "propose", "why": "the only way out: it records a proposal and changes nothing"}
+  },
+  "modes": {
+    "plan": {"actor": "model", "tools": ["get_failure_details", "get_test_source", "submit_plan"]},
+    "execute": {"actor": "code", "tools": [], "requires_approval": true, "writable_dir": "work"}
+  }
+}

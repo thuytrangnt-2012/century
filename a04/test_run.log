@@ -1,0 +1,48 @@
+== tool belt
+  PASS: every plan-mode tool is read or propose
+  PASS: config with a write tool in plan mode is refused
+  PASS: config that skips approval is refused
+turn 1: tokens_total=10
+  tool write_file -> ERROR ValueError: write_file is not available in plan mode
+turn 2: tokens_total=20
+  tool submit_plan -> accepted: replace_locator
+  PASS: a tool outside the belt is refused and the loop goes on
+== plan mode
+  PASS: the test fails before the repair
+  PASS: planning changes nothing
+turn 1: tokens_total=10
+  tool submit_plan -> ERROR ValueError: new_locator must be a plain id selector such as #name
+turn 2: tokens_total=20
+turn 3: tokens_total=30
+  PASS: rejected: code in the new locator
+turn 1: tokens_total=10
+  tool submit_plan -> ERROR ValueError: no element #nope in the page that was observed
+turn 2: tokens_total=20
+turn 3: tokens_total=30
+  PASS: rejected: element that is not on the page
+turn 1: tokens_total=10
+  tool submit_plan -> ERROR ValueError: old_locator must be used as a locator exactly once in the test, found 0
+turn 2: tokens_total=20
+turn 3: tokens_total=30
+  PASS: rejected: changing the expected text
+turn 1: tokens_total=10
+  tool get_test_source -> ok
+turn 2: tokens_total=20
+  tool get_test_source -> ok
+turn 3: tokens_total=30
+  PASS: same call again and again stops with no_progress
+== execute mode
+turn 1: tokens_total=10
+  tool submit_plan -> accepted: replace_locator
+  PASS: without approval nothing happens
+  PASS: 'no' is not approval
+  PASS: plan edited after approval is refused
+applied: #login-button -> #apply
+run after change: failed Locator expected to have text 'Signed in as demo'
+  PASS: a repair that does not work is undone
+  PASS: test edited after planning is left alone
+applied: #login-button -> #sign-in-btn
+run after change: passed 
+  PASS: approved plan is applied and the test passes
+  PASS: the approval cannot be used twice
+RESULT: 17/17 passed
