@@ -1,0 +1,12 @@
+  PASS: both hand-written versions pass the shared tests
+  PASS: the one real difference is found
+  PASS: identical versions have no conflict
+  PASS: a decision backed by a rule and a test is accepted
+  PASS: a conflict without a decision is rejected
+  PASS: an invented rule is rejected
+  PASS: an unknown shared test is rejected
+  PASS: choosing A while shipping B is rejected
+  PASS: a test that cannot tell the two apart is rejected
+  PASS: code that breaks the shared tests is rejected
+  PASS: test code cannot import os
+RESULT: 11/11 passed

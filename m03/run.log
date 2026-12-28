@@ -1,0 +1,22 @@
+model=claude-sonnet-5-6; base: FAILED (failures=4)
+[B] turn 1: propose accepted
+[A] turn 1: propose REJECTED: no new imports: ['copy']
+[A] turn 2: propose accepted
+[A] shared tests: OK
+[B] shared tests: OK
+[main] 5 conflicts although both pass the shared tests: same_code_twice, two_codes, cancel_twice, lowercase_code, edit_returned_order
+[main]   same_code_twice: A -> apply HALF raised ValueError; total=100 status=new | B -> total=100 status=new
+[main]   two_codes: A -> apply HALF raised ValueError; total=180 status=new | B -> total=90 status=new
+[main]   cancel_twice: A -> cancel raised ValueError; total=200 status=cancelled | B -> total=200 status=cancelled
+[main]   lowercase_code: A -> apply half raised ValueError; total=200 status=new | B -> total=100 status=new
+[main]   edit_returned_order: A -> total=200 status=new | B -> total=0 status=new
+[integrator] turn 1: resolve REJECTED: same_code_twice: evidence must be a sentence quoted exactly from RULES.md; two_codes: evidence must be a sentence quoted exactly from RULES.md
+[integrator] turn 2: resolve accepted
+[integrator] same_code_twice: A (basis rule) Asking for it again is an error the caller must see.
+[integrator] two_codes: A (basis rule) A second, different code is refused with an error.
+[integrator] cancel_twice: A (basis judgement) Neither RULES.md nor the shared tests cover cancelling a cancelled order. R3 is about paid
+[integrator] lowercase_code: A (basis judgement) Neither RULES.md nor the shared tests say whether codes ignore case or surrounding spaces.
+[integrator] edit_returned_order: A (basis judgement) Neither RULES.md nor the shared tests cover editing a returned order. test_caller_changing
+[main] merged, shared tests: OK
+[main] merged, new tests: OK
+[main] tokens: {"B": 6658, "A": 14630, "integrator": 23663} total=44951

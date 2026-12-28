@@ -1,0 +1,37 @@
+[
+  {
+    "conflict": "same_code_twice",
+    "choice": "A",
+    "basis": "rule",
+    "evidence": "Asking for it again is an error the caller must see.",
+    "reason": "R1. B returns the order silently, so the caller never sees the error. The shared test test_same_code_cannot_discount_twice accepts either behaviour, so the rule decides."
+  },
+  {
+    "conflict": "two_codes",
+    "choice": "A",
+    "basis": "rule",
+    "evidence": "A second, different code is refused with an error.",
+    "reason": "R2. B stacks SAVE10 and HALF, which the rule forbids."
+  },
+  {
+    "conflict": "cancel_twice",
+    "choice": "A",
+    "basis": "judgement",
+    "evidence": "Neither RULES.md nor the shared tests cover cancelling a cancelled order. R3 is about paid orders only.",
+    "reason": "Raising matches how the service already treats a repeated payment (test_cannot_pay_twice), although that test does not cover cancel. A caller that retries a cancel will now get ValueError; the owner may prefer otherwise."
+  },
+  {
+    "conflict": "lowercase_code",
+    "choice": "A",
+    "basis": "judgement",
+    "evidence": "Neither RULES.md nor the shared tests say whether codes ignore case or surrounding spaces.",
+    "reason": "Accepting variants is new leniency that changes what gets discounted, so it should wait for the owner to ask. For the same reason the merge follows A on a difference not in the conflict list: B accepts a quantity of 2.0, the merged code rejects it."
+  },
+  {
+    "conflict": "edit_returned_order",
+    "choice": "A",
+    "basis": "judgement",
+    "evidence": "Neither RULES.md nor the shared tests cover editing a returned order. test_caller_changing_input_does_not_change_order covers input only.",
+    "reason": "With B's live references a caller can set a stored total or status directly and bypass every check. A's copies prevent that. A caller that relied on a returned dict updating itself must call get_order again."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "same_code_twice": {
+    "A": "apply HALF raised ValueError; total=100 status=new",
+    "B": "total=100 status=new"
+  },
+  "two_codes": {
+    "A": "apply HALF raised ValueError; total=180 status=new",
+    "B": "total=90 status=new"
+  },
+  "cancel_twice": {
+    "A": "cancel raised ValueError; total=200 status=cancelled",
+    "B": "total=200 status=cancelled"
+  },
+  "lowercase_code": {
+    "A": "apply half raised ValueError; total=200 status=new",
+    "B": "total=100 status=new"
+  },
+  "edit_returned_order": {
+    "A": "total=200 status=new",
+    "B": "total=0 status=new"
+  }
+}
