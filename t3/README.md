@@ -23,8 +23,6 @@ Kết quả nằm trong `run.log` (14/14 đạt) và `audit.log`. Token trong te
 
 **Server** (`server.py`): mỗi tool cần một scope. Mặc định chỉ có `issues:read`; `issues:write` và `issues:delete` phải cấp riêng. Gọi thẳng server, bỏ qua host, vẫn bị từ chối, và người dùng bấm đồng ý cũng không thêm được scope.
 
-`claude-settings.example.json` là cùng bộ luật viết theo cú pháp `permissions` của Claude Code. File này **chưa được chạy thử trong Claude Code**; muốn dùng thì chép vào `.claude/settings.json` của dự án đã khai báo server tên `issue-tracker`.
-
 ## Token không lọt vào trace
 
 Server đọc `TRACKER_TOKEN` từ biến môi trường. Test thử hai đường lộ: người dùng dán token vào câu tìm kiếm, và backend giả trả lỗi có header `Authorization`. Server thay token bằng `[REDACTED]` trước khi ghi audit và trả lỗi; host làm vậy trước khi ghi trace. Test sau đó tìm token trong trace, `audit.log` và stderr của server.
