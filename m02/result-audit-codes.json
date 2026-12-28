@@ -1,0 +1,47 @@
+{
+  "accepted": true,
+  "turns": 3,
+  "answer": {
+    "status": "done",
+    "summary": "Yes to both.\n\n1. More than once: yes. apply_code (shop_api.py lines 35-42) only checks that the code exists. It never checks order[\"codes\"], so each repeat is appended and discounts the already reduced total again. In the test run, HALF applied twice to a total of 100 gave 25 instead of 50 (test_same_code_cannot_discount_twice failed).\n\n2. After payment: yes. apply_code never reads order[\"status\"], so a paid order's total can still be reduced. test_paid_order_total_cannot_change failed with 'ValueError not raised'.\n\nRelated: by the same missing status check, a cancelled order also accepts a code. This comes from reading the code. The start of the test output was cut off, so I did not see the result of test_cancelled_order_rejects_code.\n\nNo files were changed.",
+    "evidence": [
+      {
+        "file": "shop_api.py",
+        "line": 38,
+        "quote": "    if code not in CODES:"
+      },
+      {
+        "file": "shop_api.py",
+        "line": 40,
+        "quote": "    order[\"codes\"].append(code)"
+      },
+      {
+        "file": "shop_api.py",
+        "line": 41,
+        "quote": "    order[\"total\"] = order[\"total\"] * (100 - CODES[code]) // 100"
+      },
+      {
+        "file": "shop_api.py",
+        "line": 49,
+        "quote": "    order[\"status\"] = \"paid\""
+      },
+      {
+        "file": "test_shop_api.py",
+        "line": 82,
+        "quote": "        self.assertEqual(shop_api.get_order(order_id)[\"total\"], 50)"
+      },
+      {
+        "file": "test_shop_api.py",
+        "line": 87,
+        "quote": "        with self.assertRaises(ValueError):"
+      }
+    ],
+    "tests_fixed": []
+  },
+  "tests_before": "14/21",
+  "tests_after": "14/21",
+  "checked_by_code": {
+    "fixed": [],
+    "broken": []
+  }
+}

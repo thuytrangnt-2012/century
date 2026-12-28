@@ -1,0 +1,18 @@
+  PASS: both contracts are complete
+  PASS: a contract without goal is refused
+  PASS: a contract without scope is refused
+  PASS: a contract without input is refused
+  PASS: a contract without tools is refused
+  PASS: a contract without output is refused
+  PASS: a contract without stop is refused
+  PASS: the test file is outside the scope
+  PASS: new imports are refused
+  PASS: a claim without the work is rejected
+  PASS: the real fix with true evidence is accepted
+  PASS: a wrong quote is rejected
+  PASS: no evidence is rejected
+  PASS: claiming one test too many is rejected
+  PASS: breaking a passing test is rejected
+  PASS: a read-only job cannot write
+  PASS: blocked with a reason is a valid result
+RESULT: 17/17 passed

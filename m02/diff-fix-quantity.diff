@@ -1,0 +1,12 @@
+--- a/shop_api.py
++++ b/shop_api.py
+@@ -22,6 +22,9 @@
+     for name in items:
+         if name not in PRICES:
+             raise ValueError(f"unknown item {name}")
++    for quantity in items.values():
++        if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
++            raise ValueError(f"quantity must be a whole number above zero, got {quantity!r}")
+     order = {"id": next(_ids), "items": dict(items), "status": "new", "codes": [],
+              "total": sum(PRICES[n] * q for n, q in items.items())}
+     _orders[order["id"]] = order

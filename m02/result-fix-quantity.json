@@ -1,0 +1,40 @@
+{
+  "accepted": true,
+  "turns": 3,
+  "answer": {
+    "status": "done",
+    "summary": "create_order in shop_api.py now raises ValueError when any quantity is not an int above zero. The check runs after the item-name checks and before an order id is taken, so a rejected order uses no id and stores nothing. No imports were added, no other behaviour was edited, and test_shop_api.py was not touched.\n\nInterpretation of \"whole number\": only int values are accepted. bool (True/False) is rejected, and so are integral floats such as 2.0 and other non-int types. The tests do not cover the bool or 2.0 cases.\n\nTest run after the change: 21 tests, 4 failures (previously 7). The remaining failures belong to other jobs and also failed before: test_cancelled_order_rejects_code, test_paid_order_total_cannot_change, test_same_code_cannot_discount_twice, test_paid_order_cannot_be_cancelled_without_refund.",
+    "evidence": [
+      {
+        "file": "shop_api.py",
+        "line": 25,
+        "quote": "    for quantity in items.values():"
+      },
+      {
+        "file": "shop_api.py",
+        "line": 26,
+        "quote": "        if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:"
+      },
+      {
+        "file": "shop_api.py",
+        "line": 27,
+        "quote": "            raise ValueError(f\"quantity must be a whole number above zero, got {quantity!r}\")"
+      }
+    ],
+    "tests_fixed": [
+      "test_zero_quantity_rejected",
+      "test_negative_quantity_rejected",
+      "test_fractional_quantity_rejected"
+    ]
+  },
+  "tests_before": "14/21",
+  "tests_after": "17/21",
+  "checked_by_code": {
+    "fixed": [
+      "test_fractional_quantity_rejected",
+      "test_negative_quantity_rejected",
+      "test_zero_quantity_rejected"
+    ],
+    "broken": []
+  }
+}
