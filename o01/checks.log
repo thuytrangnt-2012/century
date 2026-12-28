@@ -1,0 +1,14 @@
+  PASS: a cause found by the routed worker starts no orchestrator
+  PASS: otherwise the work is split over the planned workers
+  PASS: the split is written to the log
+  PASS: a plan over the limit starts no extra worker
+  PASS: a second split happens while the cause is not found and there is room
+  PASS: splitting stops at the limit and admits the cause is unknown
+  PASS: plan: too many workers
+  PASS: plan: same worker twice
+  PASS: plan: already inspected
+  PASS: report: invented log line
+  PASS: report: line from another service
+  PASS: diagnosis: a service nobody inspected
+  PASS: every case has a true cause written in its logs
+RESULT: 13/13 passed

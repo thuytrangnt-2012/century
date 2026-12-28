@@ -1,0 +1,47 @@
+model=claude-sonnet-5-6 max_workers=3 cases=8
+c1 route: alert -> worker[payments]
+c1 worker[payments]: here expired_certificate
+c1 stop: the routed worker found the cause, no orchestrator
+c1 truth=payments/expired_certificate | route_only=OK | route_then_orchestrate=OK | single_agent=OK
+c2 route: alert -> worker[gateway]
+c2 worker[gateway]: here config_change
+c2 stop: the routed worker found the cause, no orchestrator
+c2 truth=gateway/config_change | route_only=OK | route_then_orchestrate=OK | single_agent=OK
+c3 route: alert -> worker[queue]
+c3 worker[queue]: here memory_leak
+c3 stop: the routed worker found the cause, no orchestrator
+c3 truth=queue/memory_leak | route_only=OK | route_then_orchestrate=OK | single_agent=OK
+c4 route: alert -> worker[gateway]
+c4 worker[gateway]: not_here none
+c4 split: orchestrator -> worker[orders]
+c4 worker[orders]: not_here none
+c4 split: orchestrator -> worker[database]
+c4 worker[database]: here slow_query
+c4 truth=database/slow_query | route_only=WRONG unknown/unknown | route_then_orchestrate=OK | single_agent=OK
+c5 route: alert -> worker[orders]
+c5 worker[orders]: here bad_deploy
+c5 stop: the routed worker found the cause, no orchestrator
+c5 truth=database/disk_full | route_only=WRONG orders/bad_deploy | route_then_orchestrate=WRONG orders/bad_deploy | single_agent=OK
+c6 route: alert -> worker[gateway]
+c6 worker[gateway]: not_here none
+c6 split: orchestrator -> worker[orders]
+c6 worker[orders]: not_here none
+c6 split: orchestrator -> worker[payments]
+c6 worker[payments]: here bad_deploy
+c6 truth=payments/bad_deploy | route_only=WRONG unknown/unknown | route_then_orchestrate=OK | single_agent=OK
+c7 route: alert -> worker[orders]
+c7 worker[orders]: here connection_pool_exhausted
+c7 stop: the routed worker found the cause, no orchestrator
+c7 truth=payments/connection_pool_exhausted | route_only=WRONG orders/connection_pool_exhausted | route_then_orchestrate=WRONG orders/connection_pool_exhausted | single_agent=WRONG payments/config_change
+c8 route: alert -> worker[payments]
+c8 worker[payments]: not_here none
+c8 split: orchestrator -> worker[database]
+c8 worker[database]: not_here none
+c8 split: orchestrator -> worker[orders]
+c8 worker[orders]: not_here none
+c8 stop: no worker found the cause within 3 workers
+c8 truth=gateway/traffic_spike | route_only=WRONG unknown/unknown | route_then_orchestrate=WRONG unknown/unknown | single_agent=OK
+
+TOTAL route_only: 3/8 correct, 17732 tokens
+TOTAL route_then_orchestrate: 5/8 correct, 58199 tokens
+TOTAL single_agent: 7/8 correct, 36858 tokens
