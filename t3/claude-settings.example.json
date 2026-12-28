@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": ["mcp__issue-tracker__search_issues", "mcp__issue-tracker__get_issue_status"],
-    "ask": ["mcp__issue-tracker__update_issue_status"],
-    "deny": ["mcp__issue-tracker__delete_issue"]
-  }
-}
