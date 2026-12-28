@@ -1,0 +1,16 @@
+== stdio: client starts the server as a child process
+  server   : issue-tracker | protocol 2025-11-25
+  tools    : ['search_issues', 'get_issue_status', 'delete_issue']
+  resources: ['tracker://statuses']
+  prompts  : ['triage_issue']
+  tool     : isError = False {   "id": "QA-2",   "title": "Discount applied twice",   "status": "in_progress" }
+  resource : open, in_progress, done
+  prompt   : Read QA-2 with get_issue_status, then suggest a priority and the next step. Do not delete anything.
+== Streamable HTTP: server runs on its own at http://127.0.0.1:8000/mcp
+  server   : issue-tracker | protocol 2025-11-25
+  tools    : ['search_issues', 'get_issue_status', 'delete_issue']
+  resources: ['tracker://statuses']
+  prompts  : ['triage_issue']
+  tool     : isError = False {   "id": "QA-2",   "title": "Discount applied twice",   "status": "in_progress" }
+  resource : open, in_progress, done
+  prompt   : Read QA-2 with get_issue_status, then suggest a priority and the next step. Do not delete anything.
