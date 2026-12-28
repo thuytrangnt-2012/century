@@ -1,0 +1,94 @@
+"""Denial tests and a leak check. Uses a random fake token that exists only during the run."""
+import asyncio, contextlib, json, os, secrets, sys, tempfile
+from pathlib import Path
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+import host
+
+HERE = Path(__file__).parent
+AUDIT = HERE / "audit.log"
+TOKEN = "fake-" + secrets.token_hex(16)
+trace_lines, server_errors, checks = [], [], []
+
+
+def trace(line):
+    trace_lines.append(line)
+    print(line)
+
+
+def check(name, ok):
+    checks.append(ok)
+    trace(f"  {'PASS' if ok else 'FAIL'}: {name}")
+
+
+@contextlib.asynccontextmanager
+async def server(scopes, **extra):
+    env = {**os.environ, "TRACKER_SCOPES": scopes, "TRACKER_TOKEN": TOKEN, "TRACKER_AUDIT": str(AUDIT), **extra}
+    params = StdioServerParameters(command=sys.executable, args=[str(HERE / "server.py")], env=env)
+    with tempfile.TemporaryFile("w+") as errors:
+        async with stdio_client(params, errlog=errors) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                yield session
+        errors.seek(0)
+        server_errors.append(errors.read())
+
+
+async def status_of(session, issue_id):
+    result = await session.call_tool("get_issue_status", {"issue_id": issue_id})
+    return None if result.isError else json.loads(result.content[0].text)["status"]
+
+
+async def main():
+    AUDIT.unlink(missing_ok=True)
+    yes, no = (lambda *_: True), (lambda *_: False)
+
+    trace("== server scopes: issues:read,issues:write (no delete)")
+    async with server("issues:read,issues:write") as s:
+        r = await host.call(s, "search_issues", {"query": "login"}, no, trace)
+        check("allow: read runs without asking", r is not None and not r.isError)
+
+        args = {"issue_id": "QA-1", "status": "done"}
+        r = await host.call(s, "update_issue_status", args, no, trace)
+        check("ask + no: not sent, data unchanged", r is None and await status_of(s, "QA-1") == "open")
+        r = await host.call(s, "update_issue_status", args, yes, trace)
+        check("ask + yes: change applied", not r.isError and await status_of(s, "QA-1") == "done")
+
+        r = await host.call(s, "delete_issue", {"issue_id": "QA-1"}, yes, trace)
+        check("deny: host blocks delete even if a person would say yes", r is None)
+        r = await host.call(s, "export_all", {}, yes, trace)
+        check("unlisted tool: denied by default", r is None)
+
+        r = await s.call_tool("delete_issue", {"issue_id": "QA-1"})  # skip the host on purpose
+        trace(f"DIRECT delete_issue QA-1 (host skipped) -> isError={r.isError} {r.content[0].text}")
+        check("server denies delete without the scope", r.isError and "denied" in r.content[0].text)
+        check("issue still exists", await status_of(s, "QA-1") == "done")
+
+        r = await host.call(s, "search_issues", {"query": TOKEN}, no, trace, token=TOKEN)
+        check("token pasted into a query is accepted", r is not None and not r.isError)
+
+    trace("== server scopes: issues:read only")
+    async with server("issues:read") as s:
+        r = await host.call(s, "update_issue_status", {"issue_id": "QA-2", "status": "done"}, yes, trace)
+        check("approval does not add a scope: server denies", r.isError and await status_of(s, "QA-2") == "in_progress")
+
+    trace("== backend fails and echoes the Authorization header")
+    async with server("issues:read,issues:write", TRACKER_BACKEND_FAIL="1") as s:
+        r = await host.call(s, "update_issue_status", {"issue_id": "QA-2", "status": "done"}, yes, trace)
+        check("error is returned with the token redacted", r.isError and "[REDACTED]" in r.content[0].text)
+
+    trace("== leak check")
+    audit = AUDIT.read_text()
+    decisions = [(e["tool"], e["decision"]) for e in map(json.loads, audit.splitlines())]
+    check("audit records the deny", ("delete_issue", "deny") in decisions)
+    for name, text in (("trace", "\n".join(trace_lines)), ("audit.log", audit), ("server stderr", "".join(server_errors))):
+        check(f"token not found in {name}", TOKEN not in text)
+
+    trace(f"RESULT: {sum(checks)}/{len(checks)} passed")
+    (HERE / "run.log").write_text("\n".join(trace_lines) + "\n", encoding="utf-8")
+    return all(checks)
+
+
+sys.exit(0 if asyncio.run(main()) else 1)

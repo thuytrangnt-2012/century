@@ -1,0 +1,28 @@
+== server scopes: issues:read,issues:write (no delete)
+CALL search_issues {"query": "login"} -> host=allow, isError=False {   "id": "QA-1",   "title": "Login button unresponsive on iOS",   "status": "open" }
+  PASS: allow: read runs without asking
+CALL update_issue_status {"issue_id": "QA-1", "status": "done"} -> host=ask:no, not sent to server
+  PASS: ask + no: not sent, data unchanged
+CALL update_issue_status {"issue_id": "QA-1", "status": "done"} -> host=ask:yes, isError=False QA-1 is now done
+  PASS: ask + yes: change applied
+CALL delete_issue {"issue_id": "QA-1"} -> host=deny, not sent to server
+  PASS: deny: host blocks delete even if a person would say yes
+CALL export_all {} -> host=deny, not sent to server
+  PASS: unlisted tool: denied by default
+DIRECT delete_issue QA-1 (host skipped) -> isError=True Error executing tool delete_issue: denied: delete_issue needs scope issues:delete. Do not retry; ask a person with that permission.
+  PASS: server denies delete without the scope
+  PASS: issue still exists
+CALL search_issues {"query": "[REDACTED]"} -> host=allow, isError=False 
+  PASS: token pasted into a query is accepted
+== server scopes: issues:read only
+CALL update_issue_status {"issue_id": "QA-2", "status": "done"} -> host=ask:yes, isError=True Error executing tool update_issue_status: denied: update_issue_status needs scope issues:write. Do not retry; ask a person with that permission.
+  PASS: approval does not add a scope: server denies
+== backend fails and echoes the Authorization header
+CALL update_issue_status {"issue_id": "QA-2", "status": "done"} -> host=ask:yes, isError=True Error executing tool update_issue_status: 502 from backend. Request headers: Authorization: Bearer [REDACTED]
+  PASS: error is returned with the token redacted
+== leak check
+  PASS: audit records the deny
+  PASS: token not found in trace
+  PASS: token not found in audit.log
+  PASS: token not found in server stderr
+RESULT: 14/14 passed

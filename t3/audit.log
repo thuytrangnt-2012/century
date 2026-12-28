@@ -1,0 +1,10 @@
+{"ts": 1798441516, "tool": "search_issues", "target": "login", "decision": "allow"}
+{"ts": 1798441516, "tool": "get_issue_status", "target": "QA-1", "decision": "allow"}
+{"ts": 1798441516, "tool": "update_issue_status", "target": "QA-1", "decision": "allow"}
+{"ts": 1798441516, "tool": "get_issue_status", "target": "QA-1", "decision": "allow"}
+{"ts": 1798441516, "tool": "delete_issue", "target": "QA-1", "decision": "deny"}
+{"ts": 1798441516, "tool": "get_issue_status", "target": "QA-1", "decision": "allow"}
+{"ts": 1798441516, "tool": "search_issues", "target": "[REDACTED]", "decision": "allow"}
+{"ts": 1798441517, "tool": "update_issue_status", "target": "QA-2", "decision": "deny"}
+{"ts": 1798441517, "tool": "get_issue_status", "target": "QA-2", "decision": "allow"}
+{"ts": 1798441518, "tool": "update_issue_status", "target": "QA-2", "decision": "allow"}
