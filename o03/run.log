@@ -1,0 +1,27 @@
+model=claude-sonnet-5-6 max_revisions=2
+
+=== c4: gateway: p99 latency 9s ===
+  findings: gateway-1, orders-1, database-1, database-2
+  version 0: 4 sentences, passes all criteria
+RESULT c4: status=passed revisions=0
+
+=== c6: gateway: checkout returns 500 ===
+  findings: gateway-1, orders-1, payments-1, payments-2
+  version 0: 3 sentences, passes all criteria
+--- c6 injected: a sentence with no support is added to the first draft on purpose ---
+  version 0: 4 sentences, fails C3 s4 (payments-2 only says deploy 7.4.0 finished at 10:02; nothing about a rollback or customer )
+  version 1: 3 sentences, passes all criteria
+RESULT c6: status=passed revisions=0
+RESULT c6-injected: status=passed revisions=1
+
+=== c7: orders: cannot get a database connection ===
+  findings: orders-1, payments-1, payments-2, database-1
+  version 0: 4 sentences, passes all criteria
+RESULT c7: status=passed revisions=0
+
+=== c8: payments: request latency rising, timeouts ===
+  findings: gateway-1, gateway-2, gateway-3, payments-1, payments-2
+  version 0: 4 sentences, passes all criteria
+RESULT c8: status=passed revisions=0
+
+TOTAL (without the injected run): first draft passes 4/4, after the loop 4/4, tokens 67734

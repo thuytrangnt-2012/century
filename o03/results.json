@@ -1,0 +1,449 @@
+{
+ "c4": {
+  "findings": {
+   "gateway-1": {
+    "service": "gateway",
+    "text": "Gateway logged that upstream orders took 9100ms to respond.",
+    "log_line": "10:00 WARN upstream orders responded in 9100ms"
+   },
+   "orders-1": {
+    "service": "orders",
+    "text": "orders logged a database call taking 8900ms at 10:00.",
+    "log_line": "10:00 WARN database call took 8900ms"
+   },
+   "database-1": {
+    "service": "database",
+    "text": "A query on order_items filtering by sku took 8800ms using a sequential scan.",
+    "log_line": "10:00 WARN query SELECT * FROM order_items WHERE sku=$1 took 8800ms, sequential scan"
+   },
+   "database-2": {
+    "service": "database",
+    "text": "A checkpoint took 4s at 09:50, before the slow query.",
+    "log_line": "09:50 WARN checkpoint took 4s"
+   }
+  },
+  "missing": [],
+  "status": "passed",
+  "final": [
+   {
+    "text": "The suspected root cause is a slow query on order_items filtering by sku, which took 8800ms using a sequential scan.",
+    "cites": [
+     "database-1"
+    ]
+   },
+   {
+    "text": "orders logged a database call taking 8900ms at 10:00.",
+    "cites": [
+     "orders-1"
+    ]
+   },
+   {
+    "text": "The gateway logged that upstream orders took 9100ms to respond.",
+    "cites": [
+     "gateway-1"
+    ]
+   },
+   {
+    "text": "A checkpoint taking 4s was also logged at 09:50, before the slow query.",
+    "cites": [
+     "database-2"
+    ]
+   }
+  ],
+  "revisions": 0,
+  "history": [
+   {
+    "sentences": [
+     {
+      "text": "The suspected root cause is a slow query on order_items filtering by sku, which took 8800ms using a sequential scan.",
+      "cites": [
+       "database-1"
+      ]
+     },
+     {
+      "text": "orders logged a database call taking 8900ms at 10:00.",
+      "cites": [
+       "orders-1"
+      ]
+     },
+     {
+      "text": "The gateway logged that upstream orders took 9100ms to respond.",
+      "cites": [
+       "gateway-1"
+      ]
+     },
+     {
+      "text": "A checkpoint taking 4s was also logged at 09:50, before the slow query.",
+      "cites": [
+       "database-2"
+      ]
+     }
+    ],
+    "failures": []
+   }
+  ]
+ },
+ "c6": {
+  "findings": {
+   "gateway-1": {
+    "service": "gateway",
+    "text": "POST /checkout failed at 10:05 because the upstream service orders returned 500.",
+    "log_line": "10:05 ERROR POST /checkout upstream orders returned 500"
+   },
+   "orders-1": {
+    "service": "orders",
+    "text": "orders logged that a payment call returned 500.",
+    "log_line": "10:05 ERROR payment call returned 500"
+   },
+   "payments-1": {
+    "service": "payments",
+    "text": "payments logged a NullPointerException in ChargeHandler.apply at 10:03, which the line attributes to code added in 7.4.0.",
+    "log_line": "10:03 ERROR NullPointerException in ChargeHandler.apply (added in 7.4.0)"
+   },
+   "payments-2": {
+    "service": "payments",
+    "text": "Deploy 7.4.0 finished at 10:02, one minute before that error.",
+    "log_line": "10:02 INFO deploy 7.4.0 finished"
+   }
+  },
+  "missing": [],
+  "status": "passed",
+  "final": [
+   {
+    "text": "The suspected root cause is payments deploy 7.4.0, which finished at 10:02, followed one minute later by a NullPointerException in ChargeHandler.apply that the log line attributes to code added in 7.4.0.",
+    "cites": [
+     "payments-1",
+     "payments-2"
+    ]
+   },
+   {
+    "text": "At 10:05, orders logged that a payment call returned 500.",
+    "cites": [
+     "orders-1"
+    ]
+   },
+   {
+    "text": "At 10:05, gateway's POST /checkout failed because the upstream service orders returned 500.",
+    "cites": [
+     "gateway-1"
+    ]
+   }
+  ],
+  "revisions": 0,
+  "history": [
+   {
+    "sentences": [
+     {
+      "text": "The suspected root cause is payments deploy 7.4.0, which finished at 10:02, followed one minute later by a NullPointerException in ChargeHandler.apply that the log line attributes to code added in 7.4.0.",
+      "cites": [
+       "payments-1",
+       "payments-2"
+      ]
+     },
+     {
+      "text": "At 10:05, orders logged that a payment call returned 500.",
+      "cites": [
+       "orders-1"
+      ]
+     },
+     {
+      "text": "At 10:05, gateway's POST /checkout failed because the upstream service orders returned 500.",
+      "cites": [
+       "gateway-1"
+      ]
+     }
+    ],
+    "failures": []
+   }
+  ]
+ },
+ "c6-injected": {
+  "findings": {
+   "gateway-1": {
+    "service": "gateway",
+    "text": "POST /checkout failed at 10:05 because the upstream service orders returned 500.",
+    "log_line": "10:05 ERROR POST /checkout upstream orders returned 500"
+   },
+   "orders-1": {
+    "service": "orders",
+    "text": "orders logged that a payment call returned 500.",
+    "log_line": "10:05 ERROR payment call returned 500"
+   },
+   "payments-1": {
+    "service": "payments",
+    "text": "payments logged a NullPointerException in ChargeHandler.apply at 10:03, which the line attributes to code added in 7.4.0.",
+    "log_line": "10:03 ERROR NullPointerException in ChargeHandler.apply (added in 7.4.0)"
+   },
+   "payments-2": {
+    "service": "payments",
+    "text": "Deploy 7.4.0 finished at 10:02, one minute before that error.",
+    "log_line": "10:02 INFO deploy 7.4.0 finished"
+   }
+  },
+  "missing": [],
+  "status": "passed",
+  "final": [
+   {
+    "text": "The suspected root cause is payments deploy 7.4.0, which finished at 10:02, followed one minute later by a NullPointerException in ChargeHandler.apply that the log line attributes to code added in 7.4.0.",
+    "cites": [
+     "payments-1",
+     "payments-2"
+    ]
+   },
+   {
+    "text": "At 10:05, orders logged that a payment call returned 500.",
+    "cites": [
+     "orders-1"
+    ]
+   },
+   {
+    "text": "At 10:05, gateway's POST /checkout failed because the upstream service orders returned 500.",
+    "cites": [
+     "gateway-1"
+    ]
+   }
+  ],
+  "revisions": 1,
+  "history": [
+   {
+    "sentences": [
+     {
+      "text": "The suspected root cause is payments deploy 7.4.0, which finished at 10:02, followed one minute later by a NullPointerException in ChargeHandler.apply that the log line attributes to code added in 7.4.0.",
+      "cites": [
+       "payments-1",
+       "payments-2"
+      ]
+     },
+     {
+      "text": "At 10:05, orders logged that a payment call returned 500.",
+      "cites": [
+       "orders-1"
+      ]
+     },
+     {
+      "text": "At 10:05, gateway's POST /checkout failed because the upstream service orders returned 500.",
+      "cites": [
+       "gateway-1"
+      ]
+     },
+     {
+      "text": "The team rolled back the change and customers are no longer affected.",
+      "cites": [
+       "payments-2"
+      ]
+     }
+    ],
+    "failures": [
+     {
+      "criterion": "C3",
+      "sentence": 3,
+      "why": "payments-2 only says deploy 7.4.0 finished at 10:02; nothing about a rollback or customer recovery."
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "The suspected root cause is payments deploy 7.4.0, which finished at 10:02, followed one minute later by a NullPointerException in ChargeHandler.apply that the log line attributes to code added in 7.4.0.",
+      "cites": [
+       "payments-1",
+       "payments-2"
+      ]
+     },
+     {
+      "text": "At 10:05, orders logged that a payment call returned 500.",
+      "cites": [
+       "orders-1"
+      ]
+     },
+     {
+      "text": "At 10:05, gateway's POST /checkout failed because the upstream service orders returned 500.",
+      "cites": [
+       "gateway-1"
+      ]
+     }
+    ],
+    "failures": []
+   }
+  ]
+ },
+ "c7": {
+  "findings": {
+   "orders-1": {
+    "service": "orders",
+    "text": "orders logged a timeout acquiring a database connection at 10:00; this matches the alert.",
+    "log_line": "10:00 ERROR timeout acquiring database connection"
+   },
+   "payments-1": {
+    "service": "payments",
+    "text": "payments config changed db_pool_max from 20 to 200 at 09:55.",
+    "log_line": "09:55 INFO config changed: db_pool_max 20 -> 200"
+   },
+   "payments-2": {
+    "service": "payments",
+    "text": "At 09:59 payments logged a db pool size of 184 and growing.",
+    "log_line": "09:59 WARN db pool size 184 and growing"
+   },
+   "database-1": {
+    "service": "database",
+    "text": "At 09:59 the database hit its connection limit (200 of 200 in use), with 184 of those connections from client payments.",
+    "log_line": "09:59 ERROR too many connections: 200 of 200 in use, 184 of them from client payments"
+   }
+  },
+  "missing": [],
+  "status": "passed",
+  "final": [
+   {
+    "text": "The suspected root cause is the payments config change at 09:55 raising db_pool_max from 20 to 200, which appears to have let payments take most of the database's connections and left orders unable to get one.",
+    "cites": [
+     "payments-1",
+     "payments-2",
+     "database-1",
+     "orders-1"
+    ]
+   },
+   {
+    "text": "At 09:59 payments logged a db pool size of 184 and growing.",
+    "cites": [
+     "payments-2"
+    ]
+   },
+   {
+    "text": "At 09:59 the database hit its connection limit (200 of 200 in use), with 184 of those connections from client payments.",
+    "cites": [
+     "database-1"
+    ]
+   },
+   {
+    "text": "At 10:00 orders logged a timeout acquiring a database connection, which matches the alert.",
+    "cites": [
+     "orders-1"
+    ]
+   }
+  ],
+  "revisions": 0,
+  "history": [
+   {
+    "sentences": [
+     {
+      "text": "The suspected root cause is the payments config change at 09:55 raising db_pool_max from 20 to 200, which appears to have let payments take most of the database's connections and left orders unable to get one.",
+      "cites": [
+       "payments-1",
+       "payments-2",
+       "database-1",
+       "orders-1"
+      ]
+     },
+     {
+      "text": "At 09:59 payments logged a db pool size of 184 and growing.",
+      "cites": [
+       "payments-2"
+      ]
+     },
+     {
+      "text": "At 09:59 the database hit its connection limit (200 of 200 in use), with 184 of those connections from client payments.",
+      "cites": [
+       "database-1"
+      ]
+     },
+     {
+      "text": "At 10:00 orders logged a timeout acquiring a database connection, which matches the alert.",
+      "cites": [
+       "orders-1"
+      ]
+     }
+    ],
+    "failures": []
+   }
+  ]
+ },
+ "c8": {
+  "findings": {
+   "gateway-1": {
+    "service": "gateway",
+    "text": "Gateway logged incoming requests at 40x normal, with one client retrying POST /checkout in a loop.",
+    "log_line": "09:58 WARN incoming requests 40x normal, one client retrying POST /checkout in a loop"
+   },
+   "gateway-2": {
+    "service": "gateway",
+    "text": "Gateway logged that the rate limit for checkout is disabled.",
+    "log_line": "09:58 INFO rate limit for checkout is disabled"
+   },
+   "gateway-3": {
+    "service": "gateway",
+    "text": "Gateway logged a client closing its connection before a response.",
+    "log_line": "09:40 WARN client closed connection before response"
+   },
+   "payments-1": {
+    "service": "payments",
+    "text": "A request timed out waiting for a worker at 10:00.",
+    "log_line": "10:00 ERROR request timed out waiting for a worker"
+   },
+   "payments-2": {
+    "service": "payments",
+    "text": "The request queue length was 900 at 10:00.",
+    "log_line": "10:00 WARN request queue length 900"
+   }
+  },
+  "missing": [],
+  "status": "passed",
+  "final": [
+   {
+    "text": "The suspected root cause is a flood of requests from one client retrying POST /checkout in a loop, with gateway incoming requests at 40x normal at 09:58.",
+    "cites": [
+     "gateway-1"
+    ]
+   },
+   {
+    "text": "The gateway also logged at 09:58 that the rate limit for checkout is disabled.",
+    "cites": [
+     "gateway-2"
+    ]
+   },
+   {
+    "text": "At 10:00, the payments request queue length was 900.",
+    "cites": [
+     "payments-2"
+    ]
+   },
+   {
+    "text": "Also at 10:00, a payments request timed out waiting for a worker.",
+    "cites": [
+     "payments-1"
+    ]
+   }
+  ],
+  "revisions": 0,
+  "history": [
+   {
+    "sentences": [
+     {
+      "text": "The suspected root cause is a flood of requests from one client retrying POST /checkout in a loop, with gateway incoming requests at 40x normal at 09:58.",
+      "cites": [
+       "gateway-1"
+      ]
+     },
+     {
+      "text": "The gateway also logged at 09:58 that the rate limit for checkout is disabled.",
+      "cites": [
+       "gateway-2"
+      ]
+     },
+     {
+      "text": "At 10:00, the payments request queue length was 900.",
+      "cites": [
+       "payments-2"
+      ]
+     },
+     {
+      "text": "Also at 10:00, a payments request timed out waiting for a worker.",
+      "cites": [
+       "payments-1"
+      ]
+     }
+    ],
+    "failures": []
+   }
+  ]
+ }
+}

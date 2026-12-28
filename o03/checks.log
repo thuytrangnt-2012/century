@@ -1,0 +1,13 @@
+  PASS: a supported report passes the code checks
+  PASS: a sentence without a source fails
+  PASS: an id that does not exist fails
+  PASS: an invented number fails
+  PASS: a service the findings never mention fails
+  PASS: an ERROR finding left out fails
+  PASS: too many sentences fails
+  PASS: a failed draft is revised with the reasons
+  PASS: revision stops at the limit
+  PASS: what still fails is removed and the status says so
+  PASS: a failed worker is named in the result
+  PASS: a worker's invented log line never becomes a finding
+RESULT: 12/12 passed
