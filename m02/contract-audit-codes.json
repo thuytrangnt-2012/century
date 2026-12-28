@@ -1,0 +1,24 @@
+{
+  "name": "audit-codes",
+  "goal": "Say whether a discount code can reduce an order more than once, or after payment.",
+  "scope": {
+    "may_write": [],
+    "must_not": ["change any file", "report problems that are not about discount codes"]
+  },
+  "input": {
+    "files": ["shop_api.py", "test_shop_api.py"],
+    "background": "Orders have a status new, paid or cancelled. A customer should get each code at most once, and only before paying."
+  },
+  "tools": ["read_file", "run_tests", "submit"],
+  "output": {
+    "status": ["done", "blocked"],
+    "summary": "string: the answer to both questions",
+    "evidence": "array of {file, line, quote}: lines that show why, quoted exactly",
+    "tests_fixed": "empty array"
+  },
+  "stop": {
+    "max_turns": 6,
+    "done_when": "both questions are answered with quoted lines",
+    "give_up_when": "the files do not show the answer: submit status blocked"
+  }
+}

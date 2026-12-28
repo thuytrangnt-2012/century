@@ -1,0 +1,24 @@
+{
+  "name": "fix-quantity",
+  "goal": "create_order must raise ValueError for a quantity that is not a whole number above zero.",
+  "scope": {
+    "may_write": ["shop_api.py"],
+    "must_not": ["edit test_shop_api.py", "change any behaviour other than the quantity check", "add imports"]
+  },
+  "input": {
+    "files": ["shop_api.py", "test_shop_api.py"],
+    "background": "test_shop_api.py has 21 tests. 7 fail now; 3 of them are about quantity. The other 4 belong to other jobs and must stay as they are."
+  },
+  "tools": ["read_file", "write_file", "run_tests", "submit"],
+  "output": {
+    "status": ["done", "blocked"],
+    "summary": "string: what changed and why",
+    "evidence": "array of {file, line, quote}: the new lines that do the check, quoted exactly",
+    "tests_fixed": "array of test method names that failed before and pass now"
+  },
+  "stop": {
+    "max_turns": 8,
+    "done_when": "the 3 quantity tests pass and no test that passed before fails",
+    "give_up_when": "it cannot be done inside the scope: submit status blocked and say what is missing"
+  }
+}
