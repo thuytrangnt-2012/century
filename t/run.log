@@ -1,0 +1,9 @@
+initialize: issue-tracker protocol 2025-11-25
+tools: ['search_issues', 'get_issue_status', 'delete_issue']
+resources: ['tracker://statuses']
+CALL search_issues {"query": "login"} -> isError=False {   "id": "QA-1",   "title": "Login button unresponsive on iOS",   "status": "open" }
+CALL get_issue_status {"issue_id": "QA-2"} -> isError=False {   "id": "QA-2",   "title": "Discount applied twice",   "status": "in_progress" }
+CALL get_issue_status {"issue_id": "2"} -> isError=True Error executing tool get_issue_status: issue_id must look like QA-123
+CALL get_issue_status {} -> isError=True Error executing tool get_issue_status: 1 validation error for get_issue_statusArguments issue_id   Field required [type=missing, input_value={}, input_type=dict]     For 
+CALL delete_issue {"issue_id": "QA-1"} -> isError=True Error executing tool delete_issue: denied: delete_issue needs scope issues:delete. Do not retry; ask a person with that permission.
+CALL get_issue_status {"issue_id": "QA-1"} -> isError=False {   "id": "QA-1",   "title": "Login button unresponsive on iOS",   "status": "open" }
