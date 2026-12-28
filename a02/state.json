@@ -1,0 +1,61 @@
+{
+  "goal": "Refactor the package shop without changing behaviour: (1) rename the function calc to line_total and its parameters to price and quantity; (2) create shop/config.py holding TAX_RATE = 0.1 and CURRENCY = \"USD\"; (3) create shop/money.py with add_tax(amount) and format_money(amount) that use shop/config.py; (4) every other module uses these instead of repeating the tax factor or the currency text.",
+  "status": "completed",
+  "tokens": 16508,
+  "steps": [
+    {
+      "id": 1,
+      "file": "shop/config.py",
+      "instruction": "Create the file with two constants: `TAX_RATE = 0.1` and `CURRENCY = \"USD\"`.",
+      "status": "done",
+      "before": null,
+      "after": "fd22e3e707d6",
+      "note": "shop/config.py defines TAX_RATE = 0.1 and CURRENCY = \"USD\"; shop/money.py (step 2) should import them with `from .config import CURRENCY, TAX_RATE`."
+    },
+    {
+      "id": 2,
+      "file": "shop/money.py",
+      "instruction": "Create the file with `from .config import CURRENCY, TAX_RATE` and two functions. `add_tax(amount)` returns `amount * (1 + TAX_RATE)` without rounding (`1 + 0.1 == 1.1` in Python, so results match the current ones). `format_money(amount)` returns `f\"{amount:,.2f} {CURRENCY}\"` and adds no tax.",
+      "status": "done",
+      "before": null,
+      "after": "98d64aff35b8",
+      "note": "shop/money.py provides add_tax(amount) (unrounded, so callers keep their own round) and format_money(amount) (formats as \"1,234.50 USD\", adds no tax); import them with `from .money import add_tax, format_money`."
+    },
+    {
+      "id": 3,
+      "file": "shop/prices.py",
+      "instruction": "Rename `calc(p, q)` to `line_total(price, quantity)`, returning `price * quantity`. Do not keep a `calc` alias.",
+      "status": "done",
+      "before": "f897074224d1",
+      "after": "84eb1ef5b1c6",
+      "note": "shop/prices.py now exposes only line_total(price, quantity) (no calc alias), so cart.py and report.py must import it with `from .prices import line_total`."
+    },
+    {
+      "id": 4,
+      "file": "shop/cart.py",
+      "instruction": "Change the import to `from .prices import line_total` and use `line_total(i[\"price\"], i[\"qty\"])` in `subtotal`. The item dictionary key stays `\"qty\"`.",
+      "status": "done",
+      "before": "5fa1fa7d2b2d",
+      "after": "a8193ed8a372",
+      "note": "shop/cart.py now imports line_total from .prices; subtotal(items) keeps its name, signature and \"qty\" item key, and applies no tax or formatting, so invoice.py can keep importing it unchanged."
+    },
+    {
+      "id": 5,
+      "file": "shop/invoice.py",
+      "instruction": "Add `from .money import add_tax, format_money` and keep the `subtotal` import. `total` returns `round(add_tax(subtotal(items)), 2)`. `format_total` returns `format_money(total(items))`.",
+      "status": "done",
+      "before": "1365f3f64d76",
+      "after": "c1ef03802c39",
+      "note": "shop/invoice.py keeps total(items) and format_total(items) with unchanged behaviour, now using add_tax and format_money from .money; step 6 (report.py) is unaffected by this file."
+    },
+    {
+      "id": 6,
+      "file": "shop/report.py",
+      "instruction": "Change the import to `from .prices import line_total` and add `from .money import add_tax, format_money`. `lines` returns `[f\"{i['name']}: {format_money(add_tax(line_total(i['price'], i['qty'])))}\" for i in items]`, with no extra rounding.",
+      "status": "done",
+      "before": "eb9f8b1dc407",
+      "after": "0358ab28d384",
+      "note": "shop/report.py now uses line_total, add_tax and format_money; lines(items) keeps its signature and output, and this was the last planned step."
+    }
+  ]
+}

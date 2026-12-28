@@ -1,0 +1,95 @@
+== pause, then resume
+START new run
+planned 6 steps: shop/config.py, shop/money.py, shop/prices.py, shop/cart.py, shop/invoice.py, shop/report.py
+step 1/6 done: shop/config.py (fd22e3e707d6)
+step 2/6 done: shop/money.py (98d64aff35b8)
+STOP paused: --stop-after 2 | tokens=300 | not done: ['shop/prices.py', 'shop/cart.py', 'shop/invoice.py', 'shop/report.py']
+  PASS: stops in the middle
+  PASS: 2 steps saved as done
+RESUME from checkpoint: 2/6 steps done, last status=paused, tokens=300
+step 3/6 done: shop/prices.py (84eb1ef5b1c6)
+step 4/6 done: shop/cart.py (a8193ed8a372)
+step 5/6 done: shop/invoice.py (c1ef03802c39)
+step 6/6 done: shop/report.py (0358ab28d384)
+tests: Ran 4 tests in 0.000s | OK
+STOP completed: all steps done, checks and tests pass | tokens=700 | not done: none
+  PASS: resume completes
+  PASS: resume does not plan again or redo finished steps
+  PASS: token count carries over
+  PASS: sample is untouched
+== process killed between writing a file and saving the checkpoint
+  PASS: child process died
+  PASS: checkpoint says step 3 was being written
+RESUME from checkpoint: 2/6 steps done, last status=running, tokens=400
+step 3 was written before the stop; marked done
+step 4/6 done: shop/cart.py (a8193ed8a372)
+step 5/6 done: shop/invoice.py (c1ef03802c39)
+step 6/6 done: shop/report.py (0358ab28d384)
+tests: Ran 4 tests in 0.000s | OK
+STOP completed: all steps done, checks and tests pass | tokens=700 | not done: none
+  PASS: resume completes
+  PASS: the written step is not redone
+== a finished file is edited before resuming
+START new run
+planned 6 steps: shop/config.py, shop/money.py, shop/prices.py, shop/cart.py, shop/invoice.py, shop/report.py
+step 1/6 done: shop/config.py (fd22e3e707d6)
+step 2/6 done: shop/money.py (98d64aff35b8)
+STOP paused: --stop-after 2 | tokens=300 | not done: ['shop/prices.py', 'shop/cart.py', 'shop/invoice.py', 'shop/report.py']
+RESUME from checkpoint: 2/6 steps done, last status=paused, tokens=300
+STOP conflict: shop/config.py changed after step 1 was finished | tokens=300 | not done: ['shop/prices.py', 'shop/cart.py', 'shop/invoice.py', 'shop/report.py']
+  PASS: stops with conflict instead of overwriting
+== bad answers
+START new run
+planned 6 steps: shop/config.py, shop/money.py, shop/prices.py, shop/cart.py, shop/invoice.py, shop/report.py
+step 1 attempt 1: syntax error on line 1
+step 1 attempt 2: syntax error on line 1
+STOP bad_step: shop/config.py did not compile twice | tokens=300 | not done: ['shop/config.py', 'shop/money.py', 'shop/prices.py', 'shop/cart.py', 'shop/invoice.py', 'shop/report.py']
+  PASS: code that does not compile: bad_step
+START new run
+planned 6 steps: shop/config.py, shop/money.py, shop/prices.py, shop/cart.py, shop/invoice.py, shop/report.py
+step 1/6 done: shop/config.py (e93c58b56d27)
+step 2/6 done: shop/money.py (98d64aff35b8)
+step 3/6 done: shop/prices.py (84eb1ef5b1c6)
+step 4/6 done: shop/cart.py (a8193ed8a372)
+step 5/6 done: shop/invoice.py (c1ef03802c39)
+step 6/6 done: shop/report.py (0358ab28d384)
+tests: FAIL: test_format (test_shop.ShopTest.test_format) | FAIL: test_report (test_shop.ShopTest.test_report) | FAIL: test_total_includes_tax (test_shop.ShopTest.test_total_includes_tax) | Ran 4 tests in 0.002s | FAILED (failures=3)
+STOP verify_failed: behaviour tests failed:
+, 'Laptop: 2,200.00 USD']
+
+First differing element 0:
+'Pen: 12.00 USD'
+'Pen: 11.00 USD'
+
+- ['Pen: 12.00 USD', 'Laptop: 2,400.00 USD']
+?         ^                     ^
+
++ ['Pen: 11.00 USD', 'Laptop: 2,200.00 USD']
+?         ^                     ^
+
+
+======================================================================
+FAIL: test_total_includes_tax (test_shop.ShopTest.test_total_includes_tax)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work\test_shop.py", line 16, in test_total_includes_tax
+    self.assertEqual(total(ITEMS), 2211.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2412.0 != 2211.0
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=3)
+ | tokens=700 | not done: none
+  PASS: behaviour changed: verify_failed
+START new run
+STOP invalid_plan: need 1-10 steps, one per file inside shop/; got ['../evil.py'] | tokens=100 | not done: none
+  PASS: path outside shop/: invalid_plan
+START new run
+planned 6 steps: shop/config.py, shop/money.py, shop/prices.py, shop/cart.py, shop/invoice.py, shop/report.py
+step 1/6 done: shop/config.py (fd22e3e707d6)
+step 2/6 done: shop/money.py (98d64aff35b8)
+STOP token_budget: used 300 of 250 | tokens=300 | not done: ['shop/prices.py', 'shop/cart.py', 'shop/invoice.py', 'shop/report.py']
+  PASS: token budget: token_budget
+RESULT: 15/15 passed

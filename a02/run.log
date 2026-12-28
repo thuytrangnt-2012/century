@@ -1,0 +1,12 @@
+15:40:47 START new run
+15:40:55 planned 6 steps: shop/config.py, shop/money.py, shop/prices.py, shop/cart.py, shop/invoice.py, shop/report.py
+15:40:59 step 1/6 done: shop/config.py (fd22e3e707d6)
+15:41:04 step 2/6 done: shop/money.py (98d64aff35b8)
+15:41:04 STOP paused: --stop-after 2 | tokens=7109 | not done: ['shop/prices.py', 'shop/cart.py', 'shop/invoice.py', 'shop/report.py']
+15:41:07 RESUME from checkpoint: 2/6 steps done, last status=paused, tokens=7109
+15:41:11 step 3/6 done: shop/prices.py (84eb1ef5b1c6)
+15:41:15 step 4/6 done: shop/cart.py (a8193ed8a372)
+15:41:22 step 5/6 done: shop/invoice.py (c1ef03802c39)
+15:41:27 step 6/6 done: shop/report.py (0358ab28d384)
+15:41:27 tests: Ran 4 tests in 0.000s | OK
+15:41:27 STOP completed: all steps done, checks and tests pass | tokens=16508 | not done: none

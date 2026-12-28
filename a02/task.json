@@ -1,0 +1,8 @@
+{
+  "goal": "Refactor the package shop without changing behaviour: (1) rename the function calc to line_total and its parameters to price and quantity; (2) create shop/config.py holding TAX_RATE = 0.1 and CURRENCY = \"USD\"; (3) create shop/money.py with add_tax(amount) and format_money(amount) that use shop/config.py; (4) every other module uses these instead of repeating the tax factor or the currency text.",
+  "must_not_match": {
+    "\\bcalc\\b": [],
+    "\\b1\\.1\\b": [],
+    "USD": ["shop/config.py"]
+  }
+}
