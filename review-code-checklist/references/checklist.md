@@ -1,0 +1,4 @@
+- Correctness: edge cases, null or empty input, off-by-one, error handling.
+- Security: injection, missing authorization, secrets in code or logs.
+- Data: irreversible writes, migrations, concurrency.
+- Tests: the changed behaviour has a test that fails without the change.
