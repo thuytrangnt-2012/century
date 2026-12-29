@@ -1,0 +1,247 @@
+[
+ {
+  "question": "Làm sao để rollback trợ lý release notes, và lùi được mấy bậc?",
+  "passages": [
+   {
+    "id": "w03/RUNBOOK.md:31-39",
+    "score": 30.15
+   },
+   {
+    "id": "w03/README.md:14-19",
+    "score": 15.49
+   },
+   {
+    "id": "w03/RUNBOOK.md:62-65",
+    "score": 15.44
+   },
+   {
+    "id": "w03/RUNBOOK.md:43-49",
+    "score": 14.38
+   }
+  ],
+  "status": "answered",
+  "sentences": [
+   {
+    "text": "Để rollback, chạy lệnh `python release_notes.py rollback`.",
+    "cites": [
+     {
+      "id": "w03/RUNBOOK.md:31-39",
+      "quote": "python release_notes.py rollback"
+     }
+    ]
+   },
+   {
+    "text": "Lệnh này đưa về bản cấu hình ngay trước đó và chỉ lùi được một bậc.",
+    "cites": [
+     {
+      "id": "w03/RUNBOOK.md:31-39",
+      "quote": "Trở về bản cấu hình ngay trước đó. Chỉ lùi được **một bậc**"
+     }
+    ]
+   },
+   {
+    "text": "Nếu muốn lùi tiếp thì dùng `promote v1`, và vẫn phải qua cổng đánh giá.",
+    "cites": [
+     {
+      "id": "w03/RUNBOOK.md:31-39",
+      "quote": "muốn lùi tiếp thì `promote v1` (vẫn phải qua cổng\nđánh giá)"
+     }
+    ]
+   },
+   {
+    "text": "Rollback chỉ đổi cấu hình (model, prompt, effort, timeout), nên nếu lỗi nằm ở code thì phải quay lại commit trước trên GitHub.",
+    "cites": [
+     {
+      "id": "w03/RUNBOOK.md:31-39",
+      "quote": "Rollback chỉ đổi cấu hình (model, prompt, effort, timeout). Nếu lỗi nằm ở code thì quay lại commit trước trên\nGitHub."
+     }
+    ]
+   }
+  ],
+  "errors": [],
+  "context_chars": 1403,
+  "attempts": 1
+ },
+ {
+  "question": "Trong workflow review song song, nếu một nhánh bị timeout thì kết luận thế nào?",
+  "passages": [
+   {
+    "id": "w02/README.md:34-38",
+    "score": 22.94
+   },
+   {
+    "id": "w02/RUBRIC.md:23-32",
+    "score": 20.3
+   },
+   {
+    "id": "w02/README.md:18-30",
+    "score": 20.27
+   },
+   {
+    "id": "w02/README.md:60-62",
+    "score": 18.72
+   }
+  ],
+  "status": "answered",
+  "sentences": [
+   {
+    "text": "Nếu một nhánh bị timeout thì workflow không bao giờ ra `approve`.",
+    "cites": [
+     {
+      "id": "w02/README.md:18-30",
+      "quote": "Thiếu một nhánh thì không bao giờ `approve`."
+     }
+    ]
+   },
+   {
+    "text": "Theo rubric, nếu không có lỗi confirmed mức `high` (điều kiện được xét trước, dẫn tới `block`), thì một nhánh bị timeout khiến kết luận là `incomplete`.",
+    "cites": [
+     {
+      "id": "w02/RUBRIC.md:23-32",
+      "quote": "Xét theo thứ tự, gặp dòng nào đúng trước thì dùng dòng đó"
+     },
+     {
+      "id": "w02/RUBRIC.md:23-32",
+      "quote": "| Có lỗi confirmed mức `high` | `block` |"
+     },
+     {
+      "id": "w02/RUBRIC.md:23-32",
+      "quote": "| Một nhánh hoặc bước chấm bị timeout, lỗi, hay chấm thiếu id | `incomplete` (không bao giờ `approve`) |"
+     }
+    ]
+   },
+   {
+    "text": "Về cách xử lý, khi quá hạn thì tiến trình của nhánh đó bị dừng và câu trả lời đến muộn bị bỏ.",
+    "cites": [
+     {
+      "id": "w02/README.md:18-30",
+      "quote": "Quá hạn thì tiến trình bị dừng và\ncâu trả lời đến muộn bị bỏ."
+     }
+    ]
+   },
+   {
+    "text": "Ví dụ, ở ca C6 (code đã ổn), nhánh security bị timeout và nhánh còn lại không thấy lỗi, nhưng kết luận vẫn là `incomplete`.",
+    "cites": [
+     {
+      "id": "w02/README.md:18-30",
+      "quote": "Ở đây nhánh còn lại không thấy lỗi nhưng kết luận vẫn là\n`incomplete`."
+     }
+    ]
+   }
+  ],
+  "errors": [],
+  "context_chars": 2554,
+  "attempts": 1
+ },
+ {
+  "question": "Skill không được model chọn thì thường do đâu, và nhìn vào đâu trong log?",
+  "passages": [
+   {
+    "id": "h02/README.md:3-13",
+    "score": 30.23
+   },
+   {
+    "id": "h02/README.md:40-47",
+    "score": 15.81
+   },
+   {
+    "id": "h02/README.md:17-24",
+    "score": 15.17
+   },
+   {
+    "id": "h02/README.md:28-36",
+    "score": 11.29
+   }
+  ],
+  "status": "answered",
+  "sentences": [
+   {
+    "text": "Nếu skill có trong danh sách khởi động nhưng model không gọi nó, nguyên nhân là `description` không nói rõ khi nào dùng (ca F2).",
+    "cites": [
+     {
+      "id": "h02/README.md:40-47",
+      "quote": "**Có trong danh sách nhưng không có tool call `Skill`** → `description` không nói rõ khi nào dùng (F2)."
+     }
+    ]
+   },
+   {
+    "text": "Ví dụ ở ca F2, `description` chỉ ghi \"Internal helper notes.\", nên skill được tìm thấy nhưng không được chọn.",
+    "cites": [
+     {
+      "id": "h02/README.md:28-36",
+      "quote": "| F2 | `description` chỉ ghi \"Internal helper notes.\" | có | **không** | không | không |"
+     }
+    ]
+   },
+   {
+    "text": "Trong log, hãy tìm xem có tool call `Skill` với đúng tên skill hay không; đây là bước model đề xuất dựa trên `description`.",
+    "cites": [
+     {
+      "id": "h02/README.md:3-13",
+      "quote": "| Được chọn? | có tool call `Skill` với đúng tên | **model đề xuất**, dựa trên `description` |"
+     }
+    ]
+   },
+   {
+    "text": "Trước đó nên kiểm tra sự kiện khởi động có liệt kê tên skill không, vì nếu không có thì lỗi nằm ở sai thư mục hoặc tên file (F1).",
+    "cites": [
+     {
+      "id": "h02/README.md:3-13",
+      "quote": "| Tìm thấy? | sự kiện khởi động liệt kê tên skill | harness quét thư mục |"
+     },
+     {
+      "id": "h02/README.md:40-47",
+      "quote": "**Không có trong danh sách khởi động** → sai thư mục hoặc tên file (F1)."
+     }
+    ]
+   },
+   {
+    "text": "Không được chọn cũng có thể là đúng, chẳng hạn khi câu hỏi không liên quan đến skill (ca S2).",
+    "cites": [
+     {
+      "id": "h02/README.md:28-36",
+      "quote": "| S2 | skill đúng, câu hỏi không liên quan | có | **không** (đúng) | không | không |"
+     }
+    ]
+   },
+   {
+    "text": "Đừng dựa vào câu trả lời của model: ở F1 và F2 lần chạy vẫn báo `success` và vẫn review bình thường, nên phải xem log.",
+    "cites": [
+     {
+      "id": "h02/README.md:40-47",
+      "quote": "Ở F1 và F2 lần chạy vẫn kết thúc `success` và vẫn trả lời review bình thường"
+     }
+    ]
+   }
+  ],
+  "errors": [],
+  "context_chars": 2918,
+  "attempts": 1
+ },
+ {
+  "question": "Công ty cho nghỉ phép bao nhiêu ngày một năm?",
+  "passages": [
+   {
+    "id": "w03/SECURITY.md:3-11",
+    "score": 5.74
+   },
+   {
+    "id": "h01/README.md:8-21",
+    "score": 5.04
+   },
+   {
+    "id": "w02/README.md:18-30",
+    "score": 3.64
+   },
+   {
+    "id": "w03/README.md:3-10",
+    "score": 3.61
+   }
+  ],
+  "status": "not_found",
+  "sentences": [],
+  "errors": [],
+  "context_chars": 3216,
+  "attempts": 1
+ }
+]

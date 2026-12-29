@@ -1,0 +1,14 @@
+PASS every approved document produced chunks
+PASS ids are unique
+PASS every chunk's text is exactly at the lines it names
+PASS a comment inside a code block is not taken as a heading
+PASS at most top-k chunks come back
+PASS the runbook is found for a rollback question
+PASS a question with no matching word returns nothing
+PASS a real quote from a given passage passes
+PASS a passage that was not given is rejected
+PASS an invented quote is rejected
+PASS two bad answers end in no answer at all
+PASS only the retrieved passages reach the model
+PASS far less than the whole corpus is sent
+13/13 passed
