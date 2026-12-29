@@ -19,6 +19,14 @@ class Permanent(Exception):
         self.code = code
 
 
+class NotYet(Exception):
+    """Refused only because an earlier step is missing: do not retry now, allow it after that step."""
+
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
 class Budget:
     def __init__(self, tool_calls, tokens, seconds, clock=time.monotonic):
         self.max_calls, self.max_tokens, self.clock = tool_calls, tokens, clock
@@ -45,6 +53,7 @@ class Executor:
         self.service, self.budget, self.log = service, budget, log
         self.base, self.sleep, self.rand = base, sleep, rand
         self.permanent, self.gave_up, self.delays = {}, {}, []
+        self.unconfirmed = {}  # calls that used up their tries: maybe done, maybe not
 
     def call(self, name, args):
         order_id = str(args.get("order_id", ""))
@@ -71,10 +80,14 @@ class Executor:
                 delay = max(self.base * 2 ** (attempt - 1) + self.rand() * self.base / 2, error.retry_after)
                 if self.budget.clock() + delay >= self.budget.deadline:
                     self.log(f"{label}: no retry, waiting {delay:.2f}s would pass the time limit")
-                    break
+                    self.unconfirmed[key] = "time_limit"
+                    return {"ok": False, "kind": "budget", "code": "time limit"}
                 self.log(f"{label}: wait {delay:.2f}s, then retry with the same key {key}")
                 self.delays.append(delay)
                 self.sleep(delay)
+            except NotYet as error:
+                self.log(f"{label} attempt {attempt}: NOT YET {error.code}, no retry now, allowed later")
+                return {"ok": False, "kind": "not_yet", "code": error.code}
             except Exception as error:  # anything unknown is not retried
                 code = getattr(error, "code", type(error).__name__)
                 self.log(f"{label} attempt {attempt}: PERMANENT {code}, no retry")
@@ -82,7 +95,9 @@ class Executor:
                 return {"ok": False, "kind": "permanent", "code": code}
             else:
                 self.log(f"{label} attempt {attempt}: ok{' (already done, no second effect)' if data.get('replayed') else ''}")
+                self.unconfirmed.pop(key, None)
                 return {"ok": True, "data": data}
         self.gave_up[name] = self.gave_up.get(name, 0) + 1
+        self.unconfirmed[key] = "retries_used_up"
         self.log(f"{label}: gave up, outcome not confirmed")
         return {"ok": False, "kind": "transient", "code": "retries_used_up"}

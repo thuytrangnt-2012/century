@@ -1,5 +1,5 @@
 """A pretend shop that can be told to fail. 'lost' means the effect happens but the reply never arrives."""
-from policy import Permanent, Transient
+from policy import NotYet, Permanent, Transient
 
 OVERCHARGE = {"O1": 30, "O2": 45, "O4": 20}  # O3 is in the customer's list but does not exist
 
@@ -36,7 +36,7 @@ class Shop:
             self.refunds.append((order_id, args["amount"]))
         elif name == "notify":
             if order_id not in [o for o, _ in self.refunds]:
-                raise Permanent("not_refunded_yet")
+                raise NotYet("not_refunded_yet")
             self.emails.append(order_id)
         else:
             raise Permanent("unknown_tool")

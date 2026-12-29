@@ -60,8 +60,11 @@ def report(shop, executor, stopped):
     orders = {}
     for o in ORDERS:
         failed = [f"{k.split(':')[0]}: {v}" for k, v in executor.permanent.items() if k.endswith(f":{o}")]
+        failed += [f"{k.split(':')[0]}: {v}" for k, v in executor.unconfirmed.items() if k.endswith(f":{o}")]
         state = "done" if o in refunded and o in emailed else "cannot_be_done" if o not in OVERCHARGE else "pending"
-        orders[o] = {"state": state, "refunded": refunded.count(o), "notified": emailed.count(o), "errors": failed}
+        step = "nothing" if state != "pending" else "notify the customer" if o in refunded else "refund, then notify"
+        orders[o] = {"state": state, "refunded": refunded.count(o), "notified": emailed.count(o), "errors": failed,
+                     "still_to_do": step}
     pending = [o for o, r in orders.items() if r["state"] == "pending"]
     if stopped:
         status = stopped

@@ -50,6 +50,12 @@ result = ex.call("get_order", {"order_id": "O3"})
 ex.call("get_order", {"order_id": "O3"})
 check("a permanent error is sent once, even if asked again", result["kind"] == "permanent" and ex.budget.calls == 1)
 
+ex, shop, _ = make()
+early = ex.call("notify", {"order_id": "O1"})
+ex.call("refund", {"order_id": "O1", "amount": 30})
+check("a step refused for coming too early works after the earlier step",
+      early["kind"] == "not_yet" and ex.call("notify", {"order_id": "O1"})["ok"])
+
 ex, shop, _ = make({"refund:O2": ["lost"]})
 result = ex.call("refund", {"order_id": "O2", "amount": 45})
 check("a lost reply is retried and refunds once", result["ok"] and shop.refunds == [("O2", 45)])
@@ -68,6 +74,8 @@ check("the breaker stops calling a tool that is down", ex.budget.calls == 6 and 
 ex, shop, _ = make({"get_order:O1": ["503"] * 9}, seconds=0.5)
 ex.call("get_order", {"order_id": "O1"})
 check("no wait that would pass the time limit", ex.delays == [] and ex.budget.calls == 1)
+ex, shop, _ = make({"get_order:O1": ["503"] * 9}, seconds=0.5)
+check("running out of time is reported as a budget stop", ex.call("get_order", {"order_id": "O1"})["kind"] == "budget")
 
 ex, shop, _ = make(calls=1)
 ex.call("get_order", {"order_id": "O1"})

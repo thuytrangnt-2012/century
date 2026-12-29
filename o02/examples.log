@@ -1,0 +1,99 @@
+=== PART 1: transient and permanent errors ===
+
+[TRANSIENT] 503: the service is briefly unavailable
+    get_order(O1) attempt 1/3: TRANSIENT 503_unavailable
+    get_order(O1): wait 0.50s, then retry with the same key get_order:O1
+    get_order(O1) attempt 2: ok
+    returned to the model: {'ok': True, 'data': {'order_id': 'O1', 'overcharged': 30}}
+
+[TRANSIENT] 429: too many requests, the server says wait 1s
+    notify(O1) attempt 1/3: TRANSIENT 429_rate_limited
+    notify(O1): wait 1.00s, then retry with the same key notify:O1
+    notify(O1) attempt 2: ok
+    returned to the model: {'ok': True, 'data': {'order_id': 'O1', 'notify': 'done'}}
+
+[TRANSIENT] timeout after the money moved: the reply is lost
+    refund(O2) attempt 1/3: TRANSIENT timeout_no_reply
+    refund(O2): wait 0.50s, then retry with the same key refund:O2
+    refund(O2) attempt 2: ok (already done, no second effect)
+    returned to the model: {'ok': True, 'data': {'order_id': 'O2', 'refund': 'done', 'replayed': True}}
+
+[PERMANENT] the order does not exist
+    get_order(O3) attempt 1: PERMANENT order_not_found, no retry
+    returned to the model: {'ok': False, 'kind': 'permanent', 'code': 'order_not_found'}
+
+[PERMANENT] wrong refund amount
+    refund(O1) attempt 1: PERMANENT wrong_amount, no retry
+    returned to the model: {'ok': False, 'kind': 'permanent', 'code': 'wrong_amount'}
+
+[NOT YET] emailing a customer before the refund
+    notify(O4) attempt 1: NOT YET not_refunded_yet, no retry now, allowed later
+    returned to the model: {'ok': False, 'kind': 'not_yet', 'code': 'not_refunded_yet'}
+
+[PERMANENT] a tool that does not exist
+    delete_order(O1) attempt 1: PERMANENT unknown_tool, no retry
+    returned to the model: {'ok': False, 'kind': 'permanent', 'code': 'unknown_tool'}
+
+=== PART 2: the best result and its status, in each way a run can end ===
+
+[all done] nothing fails, the task lists only the three real orders
+    status = done
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: done            refunded=1 notified=1 still to do: nothing
+    O4: done            refunded=1 notified=1 still to do: nothing
+
+[one order impossible] O3 does not exist
+    status = done_with_failures
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: done            refunded=1 notified=1 still to do: nothing
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: done            refunded=1 notified=1 still to do: nothing
+
+[refund service down] every refund returns 503
+    status = incomplete
+    O1: pending         refunded=0 notified=0 still to do: refund, then notify  errors: refund: retries_used_up
+    O2: pending         refunded=0 notified=0 still to do: refund, then notify  errors: refund: retries_used_up
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: pending         refunded=0 notified=0 still to do: refund, then notify
+
+[one refund never confirmed] O2 refund returns 503 three times
+    status = incomplete
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: pending         refunded=0 notified=0 still to do: refund, then notify  errors: refund: retries_used_up
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: done            refunded=1 notified=1 still to do: nothing
+
+[tool-call budget] only 4 tool calls allowed
+    status = budget_exhausted
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: pending         refunded=1 notified=0 still to do: notify the customer
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: pending         refunded=0 notified=0 still to do: refund, then notify
+
+[token budget] only 25 tokens allowed, each model call costs 20
+    status = budget_exhausted
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: pending         refunded=0 notified=0 still to do: refund, then notify
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: pending         refunded=0 notified=0 still to do: refund, then notify
+
+[time budget] the server asks to wait 1s again and again, 0.5s left
+    status = budget_exhausted
+    O1: pending         refunded=0 notified=0 still to do: refund, then notify  errors: refund: time_limit
+    O2: pending         refunded=0 notified=0 still to do: refund, then notify
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: pending         refunded=0 notified=0 still to do: refund, then notify
+
+[model down] the model fails after its first answer
+    status = model_unavailable
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: pending         refunded=0 notified=0 still to do: refund, then notify
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: pending         refunded=0 notified=0 still to do: refund, then notify
+
+[turn limit] only 1 turn allowed
+    status = turn_limit
+    O1: done            refunded=1 notified=1 still to do: nothing
+    O2: pending         refunded=0 notified=0 still to do: refund, then notify
+    O3: cannot_be_done  refunded=0 notified=0 still to do: nothing  errors: get_order: order_not_found
+    O4: pending         refunded=0 notified=0 still to do: refund, then notify
