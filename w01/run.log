@@ -1,0 +1,37 @@
+model claude-sonnet-5-6
+  [K1] route: OK
+  [K1] router -> bug (category=bug, confidence=high)
+  [K1] extract_repro: OK
+  [K1] gen_tests: OK
+  [K2] route: OK
+  [K2] router -> bug (category=bug, confidence=high)
+  [K2] extract_repro: OK
+  [K2] gen_tests: OK
+  [K3] route: OK
+  [K3] router -> feature (category=feature, confidence=high)
+  [K3] extract_ac: OK
+  [K3] gen_tests: OK
+  [K4] route: OK
+  [K4] router -> feature (category=feature, confidence=high)
+  [K4] extract_ac: OK
+  [K4] gen_tests: OK
+  [K5] route: OK
+  [K5] router -> bug (category=bug, confidence=high)
+  [K5] extract_repro: OK
+  [K5] gen_tests: OK
+  [K6] route: OK
+  [K6] router -> fallback (category=question, confidence=high)
+  [K7] route: OK
+  [K7] router -> feature (category=feature, confidence=medium)
+  [K7] extract_ac: OK
+  [K7] gen_tests: OK
+  [K8] route: OK
+  [K8] router -> fallback (category=question, confidence=high)
+  [K9] route: OK
+  [K9] router -> bug (category=bug, confidence=high)
+  [K9] extract_repro: OK
+  [K9] gen_tests: OK
+
+== summary
+  completed: K1, K2, K3, K4, K5, K7, K9
+  needs_human: K6, K8

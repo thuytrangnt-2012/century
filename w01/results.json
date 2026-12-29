@@ -1,0 +1,687 @@
+[
+ {
+  "ticket": "K1",
+  "status": "completed",
+  "branch": "bug",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "bug",
+     "confidence": "high"
+    },
+    "tokens": 75,
+    "errors": []
+   },
+   {
+    "step": "extract_repro",
+    "output": {
+     "steps": [
+      "Thực hiện khi mạng chậm.",
+      "Bấm nút Thanh toán.",
+      "Bấm nút Thanh toán lần nữa liên tiếp (nút không bị disable sau lần bấm đầu)."
+     ],
+     "expected": "Ticket không nêu rõ kết quả mong đợi; có đề cập rằng nút không bị disable sau lần bấm đầu.",
+     "actual": "Người dùng bị trừ tiền hai lần; nút Thanh toán không bị disable sau lần bấm đầu."
+    },
+    "tokens": 257,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "PAY-DOUBLE-001",
+       "steps": [
+        "Giả lập mạng chậm (ví dụ: throttle Slow 3G hoặc trì hoãn phản hồi API thanh toán khoảng 5 giây).",
+        "Mở màn hình thanh toán với một đơn hàng hợp lệ.",
+        "Bấm nút Thanh toán một lần.",
+        "Ngay khi yêu cầu còn đang xử lý, quan sát trạng thái nút và bấm lại liên tiếp nhiều lần."
+       ],
+       "expected": "Nút Thanh toán bị disable ngay sau lần bấm đầu và giữ nguyên trong khi yêu cầu đang xử lý; các lần bấm sau không gửi thêm yêu cầu thanh toán; người dùng chỉ bị trừ tiền đúng một lần. (Ticket không nêu rõ kết quả mong đợi; đây là giả định suy ra từ lỗi được mô tả, cần xác nhận.)"
+      },
+      {
+       "id": "PAY-DOUBLE-002",
+       "steps": [
+        "Giả lập mạng chậm cho API thanh toán.",
+        "Ghi lại số dư/lịch sử giao dịch trước khi thanh toán.",
+        "Bấm đúp thật nhanh vào nút Thanh toán.",
+        "Theo dõi log mạng và chờ xử lý xong.",
+        "Kiểm tra số dư, lịch sử giao dịch và đơn hàng phía server."
+       ],
+       "expected": "Chỉ có một yêu cầu thanh toán được gửi, chỉ một giao dịch được ghi nhận cho đơn hàng và số tiền chỉ bị trừ một lần. (Giả định suy ra từ lỗi, do ticket không nêu rõ kết quả mong đợi.)"
+      }
+     ]
+    },
+    "tokens": 657,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "PAY-DOUBLE-001",
+    "steps": [
+     "Giả lập mạng chậm (ví dụ: throttle Slow 3G hoặc trì hoãn phản hồi API thanh toán khoảng 5 giây).",
+     "Mở màn hình thanh toán với một đơn hàng hợp lệ.",
+     "Bấm nút Thanh toán một lần.",
+     "Ngay khi yêu cầu còn đang xử lý, quan sát trạng thái nút và bấm lại liên tiếp nhiều lần."
+    ],
+    "expected": "Nút Thanh toán bị disable ngay sau lần bấm đầu và giữ nguyên trong khi yêu cầu đang xử lý; các lần bấm sau không gửi thêm yêu cầu thanh toán; người dùng chỉ bị trừ tiền đúng một lần. (Ticket không nêu rõ kết quả mong đợi; đây là giả định suy ra từ lỗi được mô tả, cần xác nhận.)"
+   },
+   {
+    "id": "PAY-DOUBLE-002",
+    "steps": [
+     "Giả lập mạng chậm cho API thanh toán.",
+     "Ghi lại số dư/lịch sử giao dịch trước khi thanh toán.",
+     "Bấm đúp thật nhanh vào nút Thanh toán.",
+     "Theo dõi log mạng và chờ xử lý xong.",
+     "Kiểm tra số dư, lịch sử giao dịch và đơn hàng phía server."
+    ],
+    "expected": "Chỉ có một yêu cầu thanh toán được gửi, chỉ một giao dịch được ghi nhận cho đơn hàng và số tiền chỉ bị trừ một lần. (Giả định suy ra từ lỗi, do ticket không nêu rõ kết quả mong đợi.)"
+   }
+  ]
+ },
+ {
+  "ticket": "K2",
+  "status": "completed",
+  "branch": "bug",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "bug",
+     "confidence": "high"
+    },
+    "tokens": 75,
+    "errors": []
+   },
+   {
+    "step": "extract_repro",
+    "output": {
+     "steps": [
+      "Dùng tài khoản không có đơn hàng nào.",
+      "Mở màn hình Lịch sử đơn hàng."
+     ],
+     "expected": "Màn hình Lịch sử đơn hàng mở được mà app không bị crash (ticket không mô tả cụ thể nội dung cần hiển thị).",
+     "actual": "App crash ngay khi mở màn hình Lịch sử đơn hàng; chỉ xảy ra với tài khoản không có đơn nào."
+    },
+    "tokens": 240,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "REG-ORDERHISTORY-EMPTY-01",
+       "steps": [
+        "Đăng nhập bằng tài khoản không có đơn hàng nào.",
+        "Mở màn hình Lịch sử đơn hàng."
+       ],
+       "expected": "Màn hình Lịch sử đơn hàng mở được, app không bị crash."
+      },
+      {
+       "id": "REG-ORDERHISTORY-EMPTY-02",
+       "steps": [
+        "Đăng nhập bằng tài khoản không có đơn hàng nào.",
+        "Mở màn hình Lịch sử đơn hàng.",
+        "Quay lại màn hình trước.",
+        "Mở lại màn hình Lịch sử đơn hàng."
+       ],
+       "expected": "Cả hai lần mở, màn hình Lịch sử đơn hàng đều hiển thị được và app không bị crash."
+      },
+      {
+       "id": "REG-ORDERHISTORY-EMPTY-03",
+       "steps": [
+        "Đăng nhập bằng tài khoản không có đơn hàng nào.",
+        "Đóng hoàn toàn app rồi khởi động lại (vẫn ở tài khoản đó).",
+        "Mở màn hình Lịch sử đơn hàng."
+       ],
+       "expected": "Màn hình Lịch sử đơn hàng mở được sau khi khởi động lại, app không bị crash."
+      }
+     ]
+    },
+    "tokens": 486,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "REG-ORDERHISTORY-EMPTY-01",
+    "steps": [
+     "Đăng nhập bằng tài khoản không có đơn hàng nào.",
+     "Mở màn hình Lịch sử đơn hàng."
+    ],
+    "expected": "Màn hình Lịch sử đơn hàng mở được, app không bị crash."
+   },
+   {
+    "id": "REG-ORDERHISTORY-EMPTY-02",
+    "steps": [
+     "Đăng nhập bằng tài khoản không có đơn hàng nào.",
+     "Mở màn hình Lịch sử đơn hàng.",
+     "Quay lại màn hình trước.",
+     "Mở lại màn hình Lịch sử đơn hàng."
+    ],
+    "expected": "Cả hai lần mở, màn hình Lịch sử đơn hàng đều hiển thị được và app không bị crash."
+   },
+   {
+    "id": "REG-ORDERHISTORY-EMPTY-03",
+    "steps": [
+     "Đăng nhập bằng tài khoản không có đơn hàng nào.",
+     "Đóng hoàn toàn app rồi khởi động lại (vẫn ở tài khoản đó).",
+     "Mở màn hình Lịch sử đơn hàng."
+    ],
+    "expected": "Màn hình Lịch sử đơn hàng mở được sau khi khởi động lại, app không bị crash."
+   }
+  ]
+ },
+ {
+  "ticket": "K3",
+  "status": "completed",
+  "branch": "feature",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "feature",
+     "confidence": "high"
+    },
+    "tokens": 75,
+    "errors": []
+   },
+   {
+    "step": "extract_ac",
+    "output": {
+     "criteria": [
+      "Người dùng có thể lọc danh sách sản phẩm theo khoảng giá bằng cách nhập giá \"từ\" và giá \"đến\".",
+      "Khi áp dụng khoảng giá, danh sách chỉ hiển thị các sản phẩm có giá nằm trong khoảng từ - đến đã chọn.",
+      "Chức năng lọc theo danh mục hiện có vẫn dùng được sau khi thêm lọc theo khoảng giá."
+     ]
+    },
+    "tokens": 215,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "TC01",
+       "steps": [
+        "Mở trang danh sách sản phẩm có sẵn các sản phẩm giá 50.000, 150.000 và 300.000",
+        "Nhập giá \"từ\" là 100.000",
+        "Nhập giá \"đến\" là 200.000",
+        "Áp dụng bộ lọc"
+       ],
+       "expected": "Người dùng nhập được cả hai giá trị; danh sách chỉ hiển thị sản phẩm giá 150.000, không hiển thị sản phẩm giá 50.000 và 300.000."
+      },
+      {
+       "id": "TC02",
+       "steps": [
+        "Chuẩn bị các sản phẩm giá 99.999, 100.000, 200.000 và 200.001",
+        "Mở trang danh sách sản phẩm",
+        "Nhập giá \"từ\" là 100.000 và giá \"đến\" là 200.000",
+        "Áp dụng bộ lọc"
+       ],
+       "expected": "Hiển thị sản phẩm giá 100.000 và 200.000 (giả định khoảng giá bao gồm hai đầu mút); không hiển thị sản phẩm giá 99.999 và 200.001."
+      },
+      {
+       "id": "TC03",
+       "steps": [
+        "Chuẩn bị sản phẩm thuộc ít nhất hai danh mục A và B",
+        "Mở trang danh sách sản phẩm, không nhập khoảng giá",
+        "Chọn lọc theo danh mục A"
+       ],
+       "expected": "Chức năng lọc theo danh mục vẫn hoạt động: danh sách chỉ hiển thị sản phẩm thuộc danh mục A."
+      },
+      {
+       "id": "TC04",
+       "steps": [
+        "Chuẩn bị: danh mục A có sản phẩm giá 150.000 và 300.000, danh mục B có sản phẩm giá 150.000",
+        "Mở trang danh sách sản phẩm và chọn danh mục A",
+        "Nhập giá \"từ\" là 100.000, giá \"đến\" là 200.000 rồi áp dụng"
+       ],
+       "expected": "Chỉ hiển thị sản phẩm giá 150.000 của danh mục A (giả định hai bộ lọc được kết hợp đồng thời)."
+      }
+     ]
+    },
+    "tokens": 770,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "TC01",
+    "steps": [
+     "Mở trang danh sách sản phẩm có sẵn các sản phẩm giá 50.000, 150.000 và 300.000",
+     "Nhập giá \"từ\" là 100.000",
+     "Nhập giá \"đến\" là 200.000",
+     "Áp dụng bộ lọc"
+    ],
+    "expected": "Người dùng nhập được cả hai giá trị; danh sách chỉ hiển thị sản phẩm giá 150.000, không hiển thị sản phẩm giá 50.000 và 300.000."
+   },
+   {
+    "id": "TC02",
+    "steps": [
+     "Chuẩn bị các sản phẩm giá 99.999, 100.000, 200.000 và 200.001",
+     "Mở trang danh sách sản phẩm",
+     "Nhập giá \"từ\" là 100.000 và giá \"đến\" là 200.000",
+     "Áp dụng bộ lọc"
+    ],
+    "expected": "Hiển thị sản phẩm giá 100.000 và 200.000 (giả định khoảng giá bao gồm hai đầu mút); không hiển thị sản phẩm giá 99.999 và 200.001."
+   },
+   {
+    "id": "TC03",
+    "steps": [
+     "Chuẩn bị sản phẩm thuộc ít nhất hai danh mục A và B",
+     "Mở trang danh sách sản phẩm, không nhập khoảng giá",
+     "Chọn lọc theo danh mục A"
+    ],
+    "expected": "Chức năng lọc theo danh mục vẫn hoạt động: danh sách chỉ hiển thị sản phẩm thuộc danh mục A."
+   },
+   {
+    "id": "TC04",
+    "steps": [
+     "Chuẩn bị: danh mục A có sản phẩm giá 150.000 và 300.000, danh mục B có sản phẩm giá 150.000",
+     "Mở trang danh sách sản phẩm và chọn danh mục A",
+     "Nhập giá \"từ\" là 100.000, giá \"đến\" là 200.000 rồi áp dụng"
+    ],
+    "expected": "Chỉ hiển thị sản phẩm giá 150.000 của danh mục A (giả định hai bộ lọc được kết hợp đồng thời)."
+   }
+  ]
+ },
+ {
+  "ticket": "K4",
+  "status": "completed",
+  "branch": "feature",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "feature",
+     "confidence": "high"
+    },
+    "tokens": 75,
+    "errors": []
+   },
+   {
+    "step": "extract_ac",
+    "output": {
+     "criteria": [
+      "Khi khách nhập địa chỉ giao hàng mới, có hiển thị nút 'Lưu địa chỉ này'.",
+      "Khi khách bấm nút 'Lưu địa chỉ này', địa chỉ giao hàng mới được lưu lại.",
+      "Ở lần sau, khách dùng được địa chỉ đã lưu mà không phải nhập lại."
+     ]
+    },
+    "tokens": 183,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "TC01",
+       "steps": [
+        "Đăng nhập bằng tài khoản khách hàng",
+        "Vào trang thanh toán và chọn nhập địa chỉ giao hàng mới",
+        "Nhập địa chỉ '12 Nguyễn Huệ, Quận 1, TP.HCM' cùng các thông tin bắt buộc"
+       ],
+       "expected": "Nút 'Lưu địa chỉ này' được hiển thị."
+      },
+      {
+       "id": "TC02",
+       "steps": [
+        "Đăng nhập bằng tài khoản khách hàng",
+        "Nhập địa chỉ giao hàng mới '12 Nguyễn Huệ, Quận 1, TP.HCM'",
+        "Bấm nút 'Lưu địa chỉ này'",
+        "Mở danh sách địa chỉ đã lưu"
+       ],
+       "expected": "Địa chỉ '12 Nguyễn Huệ, Quận 1, TP.HCM' được lưu lại, đúng với thông tin đã nhập."
+      },
+      {
+       "id": "TC03",
+       "steps": [
+        "Đăng nhập, nhập địa chỉ giao hàng mới và bấm 'Lưu địa chỉ này'",
+        "Đăng xuất",
+        "Đăng nhập lại bằng cùng tài khoản",
+        "Vào trang thanh toán và chọn địa chỉ đã lưu"
+       ],
+       "expected": "Khách chọn và dùng được địa chỉ đã lưu để giao hàng mà không phải nhập lại."
+      }
+     ]
+    },
+    "tokens": 539,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "TC01",
+    "steps": [
+     "Đăng nhập bằng tài khoản khách hàng",
+     "Vào trang thanh toán và chọn nhập địa chỉ giao hàng mới",
+     "Nhập địa chỉ '12 Nguyễn Huệ, Quận 1, TP.HCM' cùng các thông tin bắt buộc"
+    ],
+    "expected": "Nút 'Lưu địa chỉ này' được hiển thị."
+   },
+   {
+    "id": "TC02",
+    "steps": [
+     "Đăng nhập bằng tài khoản khách hàng",
+     "Nhập địa chỉ giao hàng mới '12 Nguyễn Huệ, Quận 1, TP.HCM'",
+     "Bấm nút 'Lưu địa chỉ này'",
+     "Mở danh sách địa chỉ đã lưu"
+    ],
+    "expected": "Địa chỉ '12 Nguyễn Huệ, Quận 1, TP.HCM' được lưu lại, đúng với thông tin đã nhập."
+   },
+   {
+    "id": "TC03",
+    "steps": [
+     "Đăng nhập, nhập địa chỉ giao hàng mới và bấm 'Lưu địa chỉ này'",
+     "Đăng xuất",
+     "Đăng nhập lại bằng cùng tài khoản",
+     "Vào trang thanh toán và chọn địa chỉ đã lưu"
+    ],
+    "expected": "Khách chọn và dùng được địa chỉ đã lưu để giao hàng mà không phải nhập lại."
+   }
+  ]
+ },
+ {
+  "ticket": "K5",
+  "status": "completed",
+  "branch": "bug",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "bug",
+     "confidence": "high"
+    },
+    "tokens": 75,
+    "errors": []
+   },
+   {
+    "step": "extract_repro",
+    "output": {
+     "steps": [
+      "Tạo đơn hàng có giá trị dưới 100k.",
+      "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+     ],
+     "expected": "Mã SALE20 chỉ áp dụng được cho đơn từ 200k trở lên, nên đơn dưới 100k không được áp dụng mã.",
+     "actual": "Mã SALE20 vẫn áp dụng được cho đơn dưới 100k."
+    },
+    "tokens": 230,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "SALE20-01",
+       "steps": [
+        "Tạo đơn hàng có giá trị 99.000đ (dưới 100k).",
+        "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+       ],
+       "expected": "Mã SALE20 không được áp dụng; tổng tiền giữ nguyên 99.000đ, không có khoản giảm giá."
+      },
+      {
+       "id": "SALE20-02",
+       "steps": [
+        "Tạo đơn hàng có giá trị 199.000đ (ngay dưới ngưỡng 200k).",
+        "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+       ],
+       "expected": "Mã SALE20 không được áp dụng; tổng tiền giữ nguyên 199.000đ, không có khoản giảm giá."
+      },
+      {
+       "id": "SALE20-03",
+       "steps": [
+        "Tạo đơn hàng có giá trị đúng 200.000đ.",
+        "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+       ],
+       "expected": "Mã SALE20 được áp dụng thành công vì đơn đạt mức tối thiểu 200k."
+      },
+      {
+       "id": "SALE20-04",
+       "steps": [
+        "Tạo đơn hàng có giá trị 250.000đ.",
+        "Áp dụng mã giảm giá SALE20 và xác nhận mã được áp dụng.",
+        "Bớt sản phẩm để giá trị đơn còn dưới 100k.",
+        "Kiểm tra lại mã giảm giá và tổng tiền của đơn hàng."
+       ],
+       "expected": "Mã SALE20 bị gỡ hoặc không còn hiệu lực; đơn dưới 100k không được giảm giá."
+      }
+     ]
+    },
+    "tokens": 613,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "SALE20-01",
+    "steps": [
+     "Tạo đơn hàng có giá trị 99.000đ (dưới 100k).",
+     "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+    ],
+    "expected": "Mã SALE20 không được áp dụng; tổng tiền giữ nguyên 99.000đ, không có khoản giảm giá."
+   },
+   {
+    "id": "SALE20-02",
+    "steps": [
+     "Tạo đơn hàng có giá trị 199.000đ (ngay dưới ngưỡng 200k).",
+     "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+    ],
+    "expected": "Mã SALE20 không được áp dụng; tổng tiền giữ nguyên 199.000đ, không có khoản giảm giá."
+   },
+   {
+    "id": "SALE20-03",
+    "steps": [
+     "Tạo đơn hàng có giá trị đúng 200.000đ.",
+     "Áp dụng mã giảm giá SALE20 cho đơn hàng."
+    ],
+    "expected": "Mã SALE20 được áp dụng thành công vì đơn đạt mức tối thiểu 200k."
+   },
+   {
+    "id": "SALE20-04",
+    "steps": [
+     "Tạo đơn hàng có giá trị 250.000đ.",
+     "Áp dụng mã giảm giá SALE20 và xác nhận mã được áp dụng.",
+     "Bớt sản phẩm để giá trị đơn còn dưới 100k.",
+     "Kiểm tra lại mã giảm giá và tổng tiền của đơn hàng."
+    ],
+    "expected": "Mã SALE20 bị gỡ hoặc không còn hiệu lực; đơn dưới 100k không được giảm giá."
+   }
+  ]
+ },
+ {
+  "ticket": "K6",
+  "status": "needs_human",
+  "branch": "fallback",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "question",
+     "confidence": "high"
+    },
+    "tokens": 74,
+    "errors": []
+   }
+  ]
+ },
+ {
+  "ticket": "K7",
+  "status": "completed",
+  "branch": "feature",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "feature",
+     "confidence": "medium"
+    },
+    "tokens": 76,
+    "errors": []
+   },
+   {
+    "step": "extract_ac",
+    "output": {
+     "criteria": [
+      "Khi một đơn hàng được huỷ, hệ thống gửi email xác nhận huỷ cho khách."
+     ]
+    },
+    "tokens": 93,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "TC-001",
+       "steps": [
+        "Chuẩn bị một khách hàng có địa chỉ email hợp lệ mà bạn truy cập được hộp thư",
+        "Tạo một đơn hàng cho khách hàng này",
+        "Huỷ đơn hàng vừa tạo",
+        "Kiểm tra hộp thư của khách hàng"
+       ],
+       "expected": "Đơn hàng được huỷ và khách hàng nhận được email xác nhận huỷ cho đơn hàng đó."
+      }
+     ]
+    },
+    "tokens": 218,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "TC-001",
+    "steps": [
+     "Chuẩn bị một khách hàng có địa chỉ email hợp lệ mà bạn truy cập được hộp thư",
+     "Tạo một đơn hàng cho khách hàng này",
+     "Huỷ đơn hàng vừa tạo",
+     "Kiểm tra hộp thư của khách hàng"
+    ],
+    "expected": "Đơn hàng được huỷ và khách hàng nhận được email xác nhận huỷ cho đơn hàng đó."
+   }
+  ]
+ },
+ {
+  "ticket": "K8",
+  "status": "needs_human",
+  "branch": "fallback",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "question",
+     "confidence": "high"
+    },
+    "tokens": 74,
+    "errors": []
+   }
+  ]
+ },
+ {
+  "ticket": "K9",
+  "status": "completed",
+  "branch": "bug",
+  "trail": [
+   {
+    "step": "route",
+    "output": {
+     "category": "bug",
+     "confidence": "high"
+    },
+    "tokens": 75,
+    "errors": []
+   },
+   {
+    "step": "extract_repro",
+    "output": {
+     "steps": [
+      "Có 3 món trong giỏ hàng (giỏ hàng hiển thị đúng 3 món).",
+      "Tiến hành thanh toán.",
+      "Kiểm tra số tiền được tính khi thanh toán."
+     ],
+     "expected": "Khi thanh toán, tiền được tính đủ cho cả 3 món trong giỏ hàng.",
+     "actual": "Giỏ hàng hiển thị đúng 3 món nhưng khi thanh toán chỉ tính tiền 2 món, món thứ 3 bị bỏ qua."
+    },
+    "tokens": 264,
+    "errors": []
+   },
+   {
+    "step": "gen_tests",
+    "output": {
+     "tests": [
+      {
+       "id": "CART-CHECKOUT-001",
+       "steps": [
+        "Thêm 3 món khác nhau, có giá khác nhau (ví dụ 10.000đ, 20.000đ, 35.000đ) vào giỏ hàng trống.",
+        "Kiểm tra giỏ hàng hiển thị đúng 3 món.",
+        "Tiến hành thanh toán.",
+        "Kiểm tra danh sách món và số tiền được tính khi thanh toán."
+       ],
+       "expected": "Thanh toán tính đủ cả 3 món, không món nào bị bỏ qua; tiền hàng bằng tổng giá 3 món (ví dụ 65.000đ, chưa gồm phí hoặc giảm giá nếu có)."
+      },
+      {
+       "id": "CART-CHECKOUT-002",
+       "steps": [
+        "Thêm 3 món vào giỏ hàng, trong đó món thêm cuối cùng có giá khác biệt rõ rệt (ví dụ 10.000đ, 20.000đ, rồi 500.000đ).",
+        "Tiến hành thanh toán.",
+        "Kiểm tra món thứ 3 và số tiền được tính."
+       ],
+       "expected": "Món thứ 3 (500.000đ) có trong phần thanh toán và được tính tiền; tiền hàng là 530.000đ (chưa gồm phí hoặc giảm giá nếu có)."
+      },
+      {
+       "id": "CART-CHECKOUT-003",
+       "steps": [
+        "Thêm 3 món có cùng đơn giá (ví dụ 15.000đ mỗi món) nhưng là 3 sản phẩm khác nhau vào giỏ hàng.",
+        "Kiểm tra giỏ hàng hiển thị đúng 3 món.",
+        "Tiến hành thanh toán.",
+        "Kiểm tra số món và số tiền được tính."
+       ],
+       "expected": "Cả 3 món đều được tính; tiền hàng là 45.000đ (chưa gồm phí hoặc giảm giá nếu có), không phải 30.000đ."
+      }
+     ]
+    },
+    "tokens": 722,
+    "errors": []
+   }
+  ],
+  "tests": [
+   {
+    "id": "CART-CHECKOUT-001",
+    "steps": [
+     "Thêm 3 món khác nhau, có giá khác nhau (ví dụ 10.000đ, 20.000đ, 35.000đ) vào giỏ hàng trống.",
+     "Kiểm tra giỏ hàng hiển thị đúng 3 món.",
+     "Tiến hành thanh toán.",
+     "Kiểm tra danh sách món và số tiền được tính khi thanh toán."
+    ],
+    "expected": "Thanh toán tính đủ cả 3 món, không món nào bị bỏ qua; tiền hàng bằng tổng giá 3 món (ví dụ 65.000đ, chưa gồm phí hoặc giảm giá nếu có)."
+   },
+   {
+    "id": "CART-CHECKOUT-002",
+    "steps": [
+     "Thêm 3 món vào giỏ hàng, trong đó món thêm cuối cùng có giá khác biệt rõ rệt (ví dụ 10.000đ, 20.000đ, rồi 500.000đ).",
+     "Tiến hành thanh toán.",
+     "Kiểm tra món thứ 3 và số tiền được tính."
+    ],
+    "expected": "Món thứ 3 (500.000đ) có trong phần thanh toán và được tính tiền; tiền hàng là 530.000đ (chưa gồm phí hoặc giảm giá nếu có)."
+   },
+   {
+    "id": "CART-CHECKOUT-003",
+    "steps": [
+     "Thêm 3 món có cùng đơn giá (ví dụ 15.000đ mỗi món) nhưng là 3 sản phẩm khác nhau vào giỏ hàng.",
+     "Kiểm tra giỏ hàng hiển thị đúng 3 món.",
+     "Tiến hành thanh toán.",
+     "Kiểm tra số món và số tiền được tính."
+    ],
+    "expected": "Cả 3 món đều được tính; tiền hàng là 45.000đ (chưa gồm phí hoặc giảm giá nếu có), không phải 30.000đ."
+   }
+  ]
+ }
+]

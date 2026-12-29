@@ -1,0 +1,36 @@
+== router sends a question to the fallback branch, no further step runs
+  [Q1] route: OK
+  [Q1] router -> fallback (category=question, confidence=high)
+PASS status is needs_human
+PASS only the route step ran
+== router sends a low-confidence bug to the fallback branch too
+  [Q2] route: OK
+  [Q2] router -> fallback (category=bug, confidence=low)
+PASS low confidence also falls back
+== a bad output at the middle step stops the chain right there (fault injection)
+  [Q3] route: OK
+  [Q3] router -> bug (category=bug, confidence=high)
+  [Q3] extract_repro: FAIL expected and actual must differ
+PASS stopped at extract_repro, not completed
+PASS gen_tests never ran after the bad step
+PASS the failing step's error is recorded
+== a bug ticket that passes every check completes with tests
+  [Q4] route: OK
+  [Q4] router -> bug (category=bug, confidence=high)
+  [Q4] extract_repro: OK
+  [Q4] gen_tests: OK
+PASS completed with one test
+== a feature ticket follows the AC branch, not the bug branch
+  [Q5] route: OK
+  [Q5] router -> feature (category=feature, confidence=high)
+  [Q5] extract_ac: OK
+  [Q5] gen_tests: OK
+PASS feature branch completes
+PASS extract_repro was never called for a feature
+== duplicate test ids are rejected by the code check, not just trusted
+  [Q6] route: OK
+  [Q6] router -> bug (category=bug, confidence=high)
+  [Q6] extract_repro: OK
+  [Q6] gen_tests: FAIL duplicate test id: T1
+PASS duplicate ids stop the chain at gen_tests
+10/10 passed
