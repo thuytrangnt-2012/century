@@ -1,0 +1,11 @@
+{
+ "title": "Shop web 2.4 (dữ liệu mẫu tự viết)",
+ "commits": [
+  {"id": "1f0a9c2", "message": "feat(cart): add discount code field at checkout"},
+  {"id": "7be4d10", "message": "fix(cart): total not updated after removing an item"},
+  {"id": "c93a551", "message": "feat(api)!: remove the v1 orders endpoint"},
+  {"id": "0d7e8f3", "message": "fix(auth): session expired after 5 minutes instead of 30"},
+  {"id": "a4c2b76", "message": "chore(deps): bump linter"},
+  {"id": "e18f0ab", "message": "test(cart): cover empty cart"}
+ ]
+}
