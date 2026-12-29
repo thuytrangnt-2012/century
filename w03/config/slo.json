@@ -1,0 +1,8 @@
+{
+  "owner": "thuytrangnt-2012",
+  "window": 10,
+  "max_p95_seconds": 60,
+  "max_mean_cost_usd": 0.1,
+  "max_fallback_rate": 0.2,
+  "max_rejected_rate": 0.2
+}
