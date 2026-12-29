@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": ["Read(./**)", "Edit(./out/**)", "PowerShell(Get-ChildItem:*)"],
+    "ask": ["Edit(./src/**)"],
+    "deny": ["Read(./.env)", "Read(./secrets/**)", "PowerShell(Remove-Item:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [{ "type": "command", "command": "python hooks/guard.py", "timeout": 20 }]
+      }
+    ]
+  }
+}
