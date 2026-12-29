@@ -1,0 +1,54 @@
+> python release_notes.py promote v2
+promote: current=v2 previous=v1
+(exit 0)
+> python release_notes.py fetch conventional-changelog/commitlint 25
+saved 25 commits to inputs/commitlint.json
+(exit 0)
+> python release_notes.py run inputs/sample.json
+run 3c7c10ed v2 ok 4.16s $0.0074 attempts=1
+  draft: notes/sample-3c7c10ed.md
+(exit 0)
+> python release_notes.py run inputs/commitlint.json
+run 26467252 v2 ok 6.79s $0.0135 attempts=1
+  draft: notes/commitlint-26467252.md
+(exit 0)
+> python release_notes.py run inputs/sample.json
+run 1c58dfb1 v2 ok 5.84s $0.0055 attempts=1
+  draft: notes/sample-1c58dfb1.md
+(exit 0)
+> python release_notes.py status
+owner thuytrangnt-2012 | current v2 | previous v1 | kill switch off | last switch 2026-12-29T09:37:11+00:00
+runs in window: 3
+  ok    p95 seconds: 6.8 (limit 60)
+  ok    mean cost USD: 0.0088 (limit 0.1)
+  ok    fallback rate: 0% (limit 20%)
+  ok    runs marked bad: 0 (limit 0)
+(exit 0)
+> python release_notes.py feedback 26467252 bad tinh nang da bi revert van nam trong muc Tinh nang moi
+recorded bad for 26467252
+(exit 0)
+> python release_notes.py status
+owner thuytrangnt-2012 | current v2 | previous v1 | kill switch off | last switch 2026-12-29T09:37:11+00:00
+runs in window: 3
+  ok    p95 seconds: 6.8 (limit 60)
+  ok    mean cost USD: 0.0088 (limit 0.1)
+  ok    fallback rate: 0% (limit 20%)
+  ALERT runs marked bad: 1 (limit 0)
+action: see RUNBOOK.md; `python release_notes.py rollback` returns to the previous version
+(exit 1)
+# sau khi sua loi revert
+> python release_notes.py run inputs/commitlint.json
+run 30c2b450 v2 ok 4.65s $0.0111 attempts=1
+  draft: notes/commitlint-30c2b450.md
+(exit 0)
+> python release_notes.py feedback 26467252 resolved them buoc loai cap commit/revert va ca danh gia E8
+recorded resolved for 26467252
+(exit 0)
+> python release_notes.py status
+owner thuytrangnt-2012 | current v2 | previous v1 | kill switch off | last switch 2026-12-29T09:37:11+00:00
+runs in window: 4
+  ok    p95 seconds: 6.8 (limit 60)
+  ok    mean cost USD: 0.0094 (limit 0.1)
+  ok    fallback rate: 0% (limit 20%)
+  ok    runs marked bad: 0 (limit 0)
+(exit 0)

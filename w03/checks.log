@@ -1,0 +1,35 @@
+== the checks on a draft
+PASS a correct draft passes
+PASS an invented commit id is rejected
+PASS a missing fix or feature is rejected
+PASS a breaking commit listed as a plain fix is rejected
+PASS internal work is rejected
+PASS a link that no commit contains is rejected
+PASS a feature and its revert cancel out
+PASS a revert of something released earlier stays
+== retry, fallback, pinned model
+PASS a rejected draft is retried once with the reasons
+PASS two rejected drafts end in the no-model template
+PASS a timeout ends in the template, not a crash
+PASS an answer from a model that is not pinned is discarded
+PASS secrets and addresses are removed before the model sees them
+== kill switch
+PASS no model call while killed
+PASS resume turns the model back on
+== promotion gate and rollback
+PASS a version with no evaluation cannot be promoted
+PASS a failed evaluation cannot be promoted
+PASS a passed evaluation can be promoted
+PASS rollback returns to the previous version
+PASS a second rollback has nowhere to go
+PASS editing a config after its evaluation closes the gate
+== monitoring
+PASS no runs yet is not an alert
+PASS healthy runs are inside the limits
+PASS drafts that only pass on the retry raise an alert although nothing fell back
+PASS one fallback in four breaks the 20% limit and exits 1
+PASS a bad rating from a user raises an alert
+PASS feedback for an unknown run is refused
+PASS a resolved complaint stops alerting
+PASS every draft carries its version, run id and a feedback link
+29/29 passed

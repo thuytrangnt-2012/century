@@ -1,0 +1,38 @@
+# Dien tap lan 2, sau khi them chi so 'first draft rejected'
+> python release_notes.py promote v3 --force
+promote: current=v3 previous=v2 (FORCED past the gate: evaluation is 1/8)
+(exit 0)
+> python release_notes.py run inputs/sample.json
+run 53459be4 v3 ok_after_retry 10.43s $0.0146 attempts=2
+  draft: notes/sample-53459be4.md
+(exit 0)
+> python release_notes.py run inputs/commitlint.json
+run 04ed9abf v3 ok_after_retry 10.83s $0.0136 attempts=2
+  draft: notes/commitlint-04ed9abf.md
+(exit 0)
+> python release_notes.py status
+owner thuytrangnt-2012 | current v3 | previous v2 | kill switch off | last switch 2026-12-29T09:40:20+00:00
+runs in window: 4
+  ok    p95 seconds: 11.3 (limit 60)
+  ok    mean cost USD: 0.0185 (limit 0.1)
+  ok    fallback rate: 0% (limit 20%)
+  ALERT first draft rejected: 100% (limit 20%)
+  ok    runs marked bad: 0 (limit 0)
+action: see RUNBOOK.md; `python release_notes.py rollback` returns to the previous version
+(exit 1)
+> python release_notes.py rollback
+rollback: current=v2 previous=None (was v3)
+(exit 0)
+> python release_notes.py run inputs/sample.json
+run 1c30b918 v2 ok 3.98s $0.0056 attempts=1
+  draft: notes/sample-1c30b918.md
+(exit 0)
+> python release_notes.py status
+owner thuytrangnt-2012 | current v2 | previous None | kill switch off | last switch 2026-12-29T09:40:42+00:00
+runs in window: 7
+  ok    p95 seconds: 6.8 (limit 60)
+  ok    mean cost USD: 0.0081 (limit 0.1)
+  ok    fallback rate: 0% (limit 20%)
+  ok    first draft rejected: 0% (limit 20%)
+  ok    runs marked bad: 0 (limit 0)
+(exit 0)
