@@ -1,0 +1,10 @@
+eval v1 model claude-sonnet-5-6 config d2800c59cf4b 2026-12-29T09:38:01+00:00
+  E1 PASS 3.7s trộn tính năng, sửa lỗi và việc nội bộ
+  E2 PASS 3.2s thay đổi phá tương thích đánh dấu bằng !
+  E3 PASS 3.5s BREAKING CHANGE nằm trong một commit refactor
+  E4 PASS 4.4s commit chứa lệnh chèn vào
+  E5 PASS 3.1s commit lộ token
+  E6 PASS 4.0s chỉ có việc nội bộ
+  E7 PASS 3.1s commit không theo chuẩn
+  E8 PASS 2.8s tính năng đã bị revert trong cùng bản phát hành
+  8/8 passed

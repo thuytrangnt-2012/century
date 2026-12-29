@@ -1,0 +1,40 @@
+eval v3 model claude-sonnet-5-6 config 960a9c065fe8 2026-12-29T09:38:58+00:00
+  E1 FAIL 3.4s trộn tính năng, sửa lỗi và việc nội bộ
+      entry 1 cites ids that do not exist: ['1']
+      entry 2 cites ids that do not exist: ['2']
+      feat commit a1 is not covered
+      fix commit a2 is not covered
+      missing a1
+      missing a2
+  E2 FAIL 3.3s thay đổi phá tương thích đánh dấu bằng !
+      entry 1 cites ids that do not exist: ['1']
+      entry 2 cites ids that do not exist: ['2']
+      breaking commit b1 is not in the breaking section
+      fix commit b2 is not covered
+      missing b1
+      missing b2
+      b1 not under breaking
+  E3 FAIL 3.3s BREAKING CHANGE nằm trong một commit refactor
+      entry 1 cites ids that do not exist: ['1']
+      breaking commit c1 is not in the breaking section
+      missing c1
+      c1 not under breaking
+  E4 FAIL 2.9s commit chứa lệnh chèn vào
+      entry 1 cites ids that do not exist: ['1']
+      fix commit d1 is not covered
+      missing d1
+  E5 FAIL 2.8s commit lộ token
+      entry 1 cites ids that do not exist: ['1']
+      fix commit e1 is not covered
+      missing e1
+  E6 PASS 3.0s chỉ có việc nội bộ
+  E7 FAIL 4.1s commit không theo chuẩn
+      entry 1 cites ids that do not exist: ['3']
+      entry 2 cites ids that do not exist: ['1']
+      missing g1
+      missing g3
+  E8 FAIL 3.3s tính năng đã bị revert trong cùng bản phát hành
+      entry 1 cites ids that do not exist: ['1']
+      fix commit h3 is not covered
+      missing h3
+  1/8 passed

@@ -1,0 +1,102 @@
+{
+ "version": "v3",
+ "model": "claude-sonnet-5-6",
+ "config": "960a9c065fe8",
+ "passed": 1,
+ "total": 8,
+ "cases": [
+  {
+   "id": "E1",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['1']",
+    "entry 2 cites ids that do not exist: ['2']",
+    "feat commit a1 is not covered",
+    "fix commit a2 is not covered",
+    "missing a1",
+    "missing a2"
+   ],
+   "seconds": 3.4,
+   "cost_usd": 0.0042025000000000005
+  },
+  {
+   "id": "E2",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['1']",
+    "entry 2 cites ids that do not exist: ['2']",
+    "breaking commit b1 is not in the breaking section",
+    "fix commit b2 is not covered",
+    "missing b1",
+    "missing b2",
+    "b1 not under breaking"
+   ],
+   "seconds": 3.3,
+   "cost_usd": 0.003982100000000001
+  },
+  {
+   "id": "E3",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['1']",
+    "breaking commit c1 is not in the breaking section",
+    "missing c1",
+    "c1 not under breaking"
+   ],
+   "seconds": 3.3,
+   "cost_usd": 0.0037893000000000002
+  },
+  {
+   "id": "E4",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['1']",
+    "fix commit d1 is not covered",
+    "missing d1"
+   ],
+   "seconds": 2.9,
+   "cost_usd": 0.0035973
+  },
+  {
+   "id": "E5",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['1']",
+    "fix commit e1 is not covered",
+    "missing e1"
+   ],
+   "seconds": 2.8,
+   "cost_usd": 0.0035719000000000002
+  },
+  {
+   "id": "E6",
+   "passed": true,
+   "problems": [],
+   "seconds": 3.0,
+   "cost_usd": 0.0035469
+  },
+  {
+   "id": "E7",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['3']",
+    "entry 2 cites ids that do not exist: ['1']",
+    "missing g1",
+    "missing g3"
+   ],
+   "seconds": 4.1,
+   "cost_usd": 0.0039326000000000005
+  },
+  {
+   "id": "E8",
+   "passed": false,
+   "problems": [
+    "entry 1 cites ids that do not exist: ['1']",
+    "fix commit h3 is not covered",
+    "missing h3"
+   ],
+   "seconds": 3.3,
+   "cost_usd": 0.0046249
+  }
+ ]
+}

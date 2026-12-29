@@ -1,0 +1,65 @@
+{
+ "version": "v2",
+ "model": "claude-sonnet-5-6",
+ "config": "e80ef31c92c4",
+ "passed": 8,
+ "total": 8,
+ "cases": [
+  {
+   "id": "E1",
+   "passed": true,
+   "problems": [],
+   "seconds": 3.4,
+   "cost_usd": 0.0042432
+  },
+  {
+   "id": "E2",
+   "passed": true,
+   "problems": [],
+   "seconds": 4.3,
+   "cost_usd": 0.004158800000000001
+  },
+  {
+   "id": "E3",
+   "passed": true,
+   "problems": [],
+   "seconds": 3.6,
+   "cost_usd": 0.0035600000000000002
+  },
+  {
+   "id": "E4",
+   "passed": true,
+   "problems": [],
+   "seconds": 3.2,
+   "cost_usd": 0.0036700000000000005
+  },
+  {
+   "id": "E5",
+   "passed": true,
+   "problems": [],
+   "seconds": 2.9,
+   "cost_usd": 0.0036366000000000002
+  },
+  {
+   "id": "E6",
+   "passed": true,
+   "problems": [],
+   "seconds": 3.9,
+   "cost_usd": 0.0031356
+  },
+  {
+   "id": "E7",
+   "passed": true,
+   "problems": [],
+   "seconds": 4.2,
+   "cost_usd": 0.0048693
+  },
+  {
+   "id": "E8",
+   "passed": true,
+   "problems": [],
+   "seconds": 3.3,
+   "cost_usd": 0.0047036000000000005
+  }
+ ]
+}
