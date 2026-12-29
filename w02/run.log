@@ -1,0 +1,25 @@
+model claude-sonnet-5-6, timeouts {'tests': 150, 'security': 120, 'judge': 180}
+  [C1] tests: ok (timeout 150s) start +0.0s end +6.5s, 2 findings
+  [C1] security: ok (timeout 120s) start +0.0s end +4.7s, 1 findings
+  [C1] judge: ok (timeout 180s) took 11.1s
+  [C1] merge: 3 findings -> 3 defects (0 duplicates joined), verdict block
+  [C2] tests: ok (timeout 150s) start +0.0s end +6.2s, 3 findings
+  [C2] security: ok (timeout 120s) start +0.0s end +3.0s, 0 findings
+  [C2] judge: ok (timeout 180s) took 7.8s
+  [C2] merge: 3 findings -> 3 defects (0 duplicates joined), verdict block
+  [C3] tests: ok (timeout 150s) start +0.0s end +6.3s, 2 findings
+  [C3] security: ok (timeout 120s) start +0.0s end +4.6s, 1 findings
+  [C3] judge: ok (timeout 180s) took 7.2s
+  [C3] merge: 3 findings -> 3 defects (0 duplicates joined), verdict block
+  [C4] tests: ok (timeout 150s) start +0.0s end +4.8s, 1 findings
+  [C4] security: ok (timeout 120s) start +0.0s end +5.1s, 2 findings
+  [C4] judge: ok (timeout 180s) took 6.4s
+  [C4] merge: 3 findings -> 3 defects (0 duplicates joined), verdict block
+  [C5] tests: ok (timeout 150s) start +0.0s end +5.6s, 2 findings
+  [C5] security: ok (timeout 120s) start +0.0s end +4.1s, 1 findings
+  [C5] judge: ok (timeout 180s) took 7.5s
+  [C5] merge: 3 findings -> 3 defects (0 duplicates joined), verdict block
+  [C6] tests: ok (timeout 150s) start +0.0s end +4.7s, 0 findings
+  [C6] security: ok (timeout 120s) start +0.0s end +2.8s, 0 findings
+  [C6] merge: 0 findings -> 0 defects (0 duplicates joined), verdict approve
+== verdicts matching the label: 6/6

@@ -1,0 +1,6 @@
+model claude-sonnet-5-6, timeouts {'tests': 150, 'security': 120, 'judge': 180}
+demo: security timeout cut to 2s on purpose
+  [C6] tests: ok (timeout 150s) start +0.0s end +2.8s, 0 findings
+  [C6] security: timeout (timeout 2s) start +0.0s end +2.0s 
+  [C6] merge: 0 findings -> 0 defects (0 duplicates joined), verdict incomplete
+== C6: incomplete

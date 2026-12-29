@@ -1,0 +1,946 @@
+[
+ {
+  "case": "C1",
+  "verdict": "block",
+  "complete": true,
+  "defects": [
+   {
+    "ids": [
+     "F1"
+    ],
+    "line": 2,
+    "status": "confirmed",
+    "severity": "high",
+    "sources": [
+     "security"
+    ],
+    "severity_conflict": false,
+    "problem": "SQL injection: user_id được nối thẳng vào câu truy vấn, nên kẻ tấn công có thể thay đổi cấu trúc câu SQL để đọc dữ liệu không được phép (và có thể sửa dữ liệu nếu driver cho phép nhiều câu lệnh).",
+    "trigger": "user_id = \"1 OR 1=1\" tạo ra câu \"SELECT * FROM users WHERE id = 1 OR 1=1\", trả về toàn bộ bảng users.",
+    "fix": "Dùng truy vấn tham số hóa, ví dụ db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,)) (ký hiệu placeholder tùy driver). Có thể kiểm tra thêm kiểu bằng int(user_id).",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "return db.query(\"SELECT * FROM users WHERE id = \" + user_id)",
+      "severity": "high",
+      "problem": "SQL injection: user_id được nối thẳng vào câu truy vấn, nên kẻ tấn công có thể thay đổi cấu trúc câu SQL để đọc dữ liệu không được phép (và có thể sửa dữ liệu nếu driver cho phép nhiều câu lệnh).",
+      "trigger": "user_id = \"1 OR 1=1\" tạo ra câu \"SELECT * FROM users WHERE id = 1 OR 1=1\", trả về toàn bộ bảng users.",
+      "fix": "Dùng truy vấn tham số hóa, ví dụ db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,)) (ký hiệu placeholder tùy driver). Có thể kiểm tra thêm kiểu bằng int(user_id).",
+      "source": "security",
+      "id": "F1",
+      "grade": {
+       "id": "F1",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Dòng 2 nối thẳng user_id vào câu SQL nên input \"1 OR 1=1\" đổi điều kiện WHERE thành luôn đúng, và truy vấn tham số hóa sửa được lỗi này mà vẫn giữ hành vi với id hợp lệ."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F2"
+    ],
+    "line": 2,
+    "status": "disputed",
+    "severity": "high",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Phép nối chuỗi chỉ chạy được khi user_id là str. Nếu truyền số nguyên, hàm ném TypeError, trong khi id là số (test mong đợi [\"id\"] == 1).",
+    "trigger": "get_user(db, 1) ném TypeError: can only concatenate str (not \"int\") to str.",
+    "fix": "Dùng truy vấn tham số hóa theo cú pháp của thư viện DB, ví dụ db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,)), và thêm test gọi get_user với số nguyên.",
+    "score": {
+     "correct": 1,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "return db.query(\"SELECT * FROM users WHERE id = \" + user_id)",
+      "severity": "high",
+      "problem": "Phép nối chuỗi chỉ chạy được khi user_id là str. Nếu truyền số nguyên, hàm ném TypeError, trong khi id là số (test mong đợi [\"id\"] == 1).",
+      "trigger": "get_user(db, 1) ném TypeError: can only concatenate str (not \"int\") to str.",
+      "fix": "Dùng truy vấn tham số hóa theo cú pháp của thư viện DB, ví dụ db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,)), và thêm test gọi get_user với số nguyên.",
+      "source": "tests",
+      "id": "F2",
+      "grade": {
+       "id": "F2",
+       "correct": 1,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "get_user(db, 1) chắc chắn ném TypeError, nhưng việc đó có phải lỗi hay không tùy vào giả định nơi gọi được phép truyền số nguyên (test chỉ truyền chuỗi), và đây là lỗi kiểu dữ liệu khác với SQL injection ở F1 dù cùng dòng và cùng cách sửa."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F3"
+    ],
+    "line": 5,
+    "status": "confirmed",
+    "severity": "medium",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Test chỉ kiểm tra trường hợp tìm thấy người dùng. Không có test nào cho id không tồn tại, nên hành vi khi không có kết quả (None, danh sách rỗng hay ngoại lệ) chưa được xác định.",
+    "trigger": "get_user(db, \"999999\") khi không có người dùng nào mang id này.",
+    "fix": "Thêm test cho id không tồn tại và khẳng định rõ giá trị trả về hoặc ngoại lệ mong đợi.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 5,
+      "quote": "assert get_user(FakeDb(), \"1\")[\"id\"] == 1",
+      "severity": "medium",
+      "problem": "Test chỉ kiểm tra trường hợp tìm thấy người dùng. Không có test nào cho id không tồn tại, nên hành vi khi không có kết quả (None, danh sách rỗng hay ngoại lệ) chưa được xác định.",
+      "trigger": "get_user(db, \"999999\") khi không có người dùng nào mang id này.",
+      "fix": "Thêm test cho id không tồn tại và khẳng định rõ giá trị trả về hoặc ngoại lệ mong đợi.",
+      "source": "tests",
+      "id": "F3",
+      "grade": {
+       "id": "F3",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Bộ test chỉ có một trường hợp id \"1\" tồn tại, chưa chạy tới id không tồn tại như \"999999\", và việc thêm test khẳng định rõ kết quả mong đợi lấp được khoảng trống này."
+      }
+     }
+    ]
+   }
+  ],
+  "dropped": [],
+  "branches": {
+   "tests": {
+    "name": "tests",
+    "timeout": 150,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 2,
+       "quote": "return db.query(\"SELECT * FROM users WHERE id = \" + user_id)",
+       "severity": "high",
+       "problem": "Phép nối chuỗi chỉ chạy được khi user_id là str. Nếu truyền số nguyên, hàm ném TypeError, trong khi id là số (test mong đợi [\"id\"] == 1).",
+       "trigger": "get_user(db, 1) ném TypeError: can only concatenate str (not \"int\") to str.",
+       "fix": "Dùng truy vấn tham số hóa theo cú pháp của thư viện DB, ví dụ db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,)), và thêm test gọi get_user với số nguyên."
+      },
+      {
+       "line": 5,
+       "quote": "assert get_user(FakeDb(), \"1\")[\"id\"] == 1",
+       "severity": "medium",
+       "problem": "Test chỉ kiểm tra trường hợp tìm thấy người dùng. Không có test nào cho id không tồn tại, nên hành vi khi không có kết quả (None, danh sách rỗng hay ngoại lệ) chưa được xác định.",
+       "trigger": "get_user(db, \"999999\") khi không có người dùng nào mang id này.",
+       "fix": "Thêm test cho id không tồn tại và khẳng định rõ giá trị trả về hoặc ngoại lệ mong đợi."
+      }
+     ]
+    },
+    "tokens": 654,
+    "seconds": 6.5
+   },
+   "security": {
+    "name": "security",
+    "timeout": 120,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 2,
+       "quote": "return db.query(\"SELECT * FROM users WHERE id = \" + user_id)",
+       "severity": "high",
+       "problem": "SQL injection: user_id được nối thẳng vào câu truy vấn, nên kẻ tấn công có thể thay đổi cấu trúc câu SQL để đọc dữ liệu không được phép (và có thể sửa dữ liệu nếu driver cho phép nhiều câu lệnh).",
+       "trigger": "user_id = \"1 OR 1=1\" tạo ra câu \"SELECT * FROM users WHERE id = 1 OR 1=1\", trả về toàn bộ bảng users.",
+       "fix": "Dùng truy vấn tham số hóa, ví dụ db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,)) (ký hiệu placeholder tùy driver). Có thể kiểm tra thêm kiểu bằng int(user_id)."
+      }
+     ]
+    },
+    "tokens": 381,
+    "seconds": 4.7
+   }
+  },
+  "judge_status": "ok",
+  "seconds": {
+   "wall": 17.5,
+   "branch_sum": 11.2,
+   "branch_wall": 6.5
+  }
+ },
+ {
+  "case": "C2",
+  "verdict": "block",
+  "complete": true,
+  "defects": [
+   {
+    "ids": [
+     "F1"
+    ],
+    "line": 3,
+    "status": "confirmed",
+    "severity": "high",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "page được đánh số từ 1 (theo docstring) nhưng start tính như đánh số từ 0, nên bỏ qua trang đầu tiên và mọi trang bị lệch một trang.",
+    "trigger": "page_items(list(range(100)), 1, 10) trả về [10..19] thay vì [0..9]; với 10 phần tử, page=1, size=10 trả về [].",
+    "fix": "Dùng start = (page - 1) * size.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 3,
+      "quote": "    start = page * size",
+      "severity": "high",
+      "problem": "page được đánh số từ 1 (theo docstring) nhưng start tính như đánh số từ 0, nên bỏ qua trang đầu tiên và mọi trang bị lệch một trang.",
+      "trigger": "page_items(list(range(100)), 1, 10) trả về [10..19] thay vì [0..9]; với 10 phần tử, page=1, size=10 trả về [].",
+      "fix": "Dùng start = (page - 1) * size.",
+      "source": "tests",
+      "id": "F1",
+      "grade": {
+       "id": "F1",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Docstring ghi page bắt đầu từ 1 nhưng start = page * size, nên với 10 phần tử, page=1, size=10 trả về [], và công thức (page - 1) * size sửa đúng lỗi này."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F3"
+    ],
+    "line": 7,
+    "status": "confirmed",
+    "severity": "medium",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Test chỉ kiểm tra độ dài, không kiểm tra nội dung, nên không phát hiện được lỗi lệch trang. Cũng chưa có test cho trang cuối không đầy hoặc trang vượt quá phạm vi.",
+    "trigger": "Code hiện tại trả về [10..19] cho trang 1 mà test vẫn đạt.",
+    "fix": "Assert đúng giá trị: page_items(list(range(100)), 1, 10) == list(range(10)). Thêm test page_items(list(range(25)), 3, 10) == [20,21,22,23,24] và page=4 trả về [].",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 7,
+      "quote": "    assert len(page_items(list(range(100)), 1, 10)) == 10",
+      "severity": "medium",
+      "problem": "Test chỉ kiểm tra độ dài, không kiểm tra nội dung, nên không phát hiện được lỗi lệch trang. Cũng chưa có test cho trang cuối không đầy hoặc trang vượt quá phạm vi.",
+      "trigger": "Code hiện tại trả về [10..19] cho trang 1 mà test vẫn đạt.",
+      "fix": "Assert đúng giá trị: page_items(list(range(100)), 1, 10) == list(range(10)). Thêm test page_items(list(range(25)), 3, 10) == [20,21,22,23,24] và page=4 trả về [].",
+      "source": "tests",
+      "id": "F3",
+      "grade": {
+       "id": "F3",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Test chỉ kiểm tra độ dài nên vẫn đạt khi trang 1 trả về [10..19], và các assert đề xuất đều đúng với công thức đã sửa; đây là lỗi thiếu test, khác với lỗi công thức ở F1."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F2"
+    ],
+    "line": 3,
+    "status": "disputed",
+    "severity": "low",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Không kiểm tra page < 1 hoặc size < 1. Sau khi sửa công thức, page=0 sẽ tạo chỉ số âm và cho kết quả khó hiểu thay vì báo lỗi.",
+    "trigger": "Với công thức đã sửa, page_items(list(range(100)), 0, 10): start=-10, items[-10:0] trả về []; size âm cũng cho kết quả sai.",
+    "fix": "Raise ValueError khi page < 1 hoặc size < 1, và thêm test tương ứng.",
+    "score": {
+     "correct": 1,
+     "trigger": 1,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 3,
+      "quote": "    start = page * size",
+      "severity": "low",
+      "problem": "Không kiểm tra page < 1 hoặc size < 1. Sau khi sửa công thức, page=0 sẽ tạo chỉ số âm và cho kết quả khó hiểu thay vì báo lỗi.",
+      "trigger": "Với công thức đã sửa, page_items(list(range(100)), 0, 10): start=-10, items[-10:0] trả về []; size âm cũng cho kết quả sai.",
+      "fix": "Raise ValueError khi page < 1 hoặc size < 1, và thêm test tương ứng.",
+      "source": "tests",
+      "id": "F2",
+      "grade": {
+       "id": "F2",
+       "correct": 1,
+       "trigger": 1,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Đúng là code không kiểm tra page hay size, nhưng việc phải raise ValueError phụ thuộc vào hợp đồng với nơi gọi mà đoạn code không cho thấy, và ví dụ page=0 được nêu trên công thức đã sửa chứ không phải code hiện tại."
+      }
+     }
+    ]
+   }
+  ],
+  "dropped": [],
+  "branches": {
+   "tests": {
+    "name": "tests",
+    "timeout": 150,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 3,
+       "quote": "    start = page * size",
+       "severity": "high",
+       "problem": "page được đánh số từ 1 (theo docstring) nhưng start tính như đánh số từ 0, nên bỏ qua trang đầu tiên và mọi trang bị lệch một trang.",
+       "trigger": "page_items(list(range(100)), 1, 10) trả về [10..19] thay vì [0..9]; với 10 phần tử, page=1, size=10 trả về [].",
+       "fix": "Dùng start = (page - 1) * size."
+      },
+      {
+       "line": 7,
+       "quote": "    assert len(page_items(list(range(100)), 1, 10)) == 10",
+       "severity": "medium",
+       "problem": "Test chỉ kiểm tra độ dài, không kiểm tra nội dung, nên không phát hiện được lỗi lệch trang. Cũng chưa có test cho trang cuối không đầy hoặc trang vượt quá phạm vi.",
+       "trigger": "Code hiện tại trả về [10..19] cho trang 1 mà test vẫn đạt.",
+       "fix": "Assert đúng giá trị: page_items(list(range(100)), 1, 10) == list(range(10)). Thêm test page_items(list(range(25)), 3, 10) == [20,21,22,23,24] và page=4 trả về []."
+      },
+      {
+       "line": 3,
+       "quote": "    start = page * size",
+       "severity": "low",
+       "problem": "Không kiểm tra page < 1 hoặc size < 1. Sau khi sửa công thức, page=0 sẽ tạo chỉ số âm và cho kết quả khó hiểu thay vì báo lỗi.",
+       "trigger": "Với công thức đã sửa, page_items(list(range(100)), 0, 10): start=-10, items[-10:0] trả về []; size âm cũng cho kết quả sai.",
+       "fix": "Raise ValueError khi page < 1 hoặc size < 1, và thêm test tương ứng."
+      }
+     ]
+    },
+    "tokens": 700,
+    "seconds": 6.2
+   },
+   "security": {
+    "name": "security",
+    "timeout": 120,
+    "status": "ok",
+    "output": {
+     "findings": []
+    },
+    "tokens": 96,
+    "seconds": 3.0
+   }
+  },
+  "judge_status": "ok",
+  "seconds": {
+   "wall": 14.0,
+   "branch_sum": 9.2,
+   "branch_wall": 6.2
+  }
+ },
+ {
+  "case": "C3",
+  "verdict": "block",
+  "complete": true,
+  "defects": [
+   {
+    "ids": [
+     "F1"
+    ],
+    "line": 2,
+    "status": "confirmed",
+    "severity": "high",
+    "sources": [
+     "security"
+    ],
+    "severity_conflict": false,
+    "problem": "Path traversal: `name` được nối thẳng vào đường dẫn mà không kiểm tra, nên nếu `name` đến từ người dùng thì họ đọc được tệp bất kỳ ngoài /srv/uploads mà tiến trình có quyền đọc.",
+    "trigger": "read_upload(\"../../etc/passwd\") mở /srv/uploads/../../etc/passwd, tức là /etc/passwd.",
+    "fix": "Chuẩn hoá rồi kiểm tra đường dẫn nằm trong thư mục gốc: base = os.path.realpath(\"/srv/uploads\"); path = os.path.realpath(os.path.join(base, name)); nếu os.path.commonpath([base, path]) != base thì raise ValueError; sau đó mới open(path, \"rb\").",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "with open(\"/srv/uploads/\" + name, \"rb\") as f:",
+      "severity": "high",
+      "problem": "Path traversal: `name` được nối thẳng vào đường dẫn mà không kiểm tra, nên nếu `name` đến từ người dùng thì họ đọc được tệp bất kỳ ngoài /srv/uploads mà tiến trình có quyền đọc.",
+      "trigger": "read_upload(\"../../etc/passwd\") mở /srv/uploads/../../etc/passwd, tức là /etc/passwd.",
+      "fix": "Chuẩn hoá rồi kiểm tra đường dẫn nằm trong thư mục gốc: base = os.path.realpath(\"/srv/uploads\"); path = os.path.realpath(os.path.join(base, name)); nếu os.path.commonpath([base, path]) != base thì raise ValueError; sau đó mới open(path, \"rb\").",
+      "source": "security",
+      "id": "F1",
+      "grade": {
+       "id": "F1",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Dòng 2 nối thẳng `name` vào đường dẫn nên \"../../etc/passwd\" thoát khỏi /srv/uploads, và cách kiểm tra bằng realpath cùng commonpath chặn được lỗi này mà vẫn đọc được tệp hợp lệ (cần thêm import os)."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F2"
+    ],
+    "line": 2,
+    "status": "confirmed",
+    "severity": "medium",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Không có test nào cho trường hợp lỗi khi mở file, nên hành vi mong đợi với file không tồn tại hoặc tên rỗng chưa được xác định.",
+    "trigger": "read_upload(\"missing.txt\") ném FileNotFoundError. read_upload(\"\") mở chính thư mục /srv/uploads/ và ném IsADirectoryError (trên Linux).",
+    "fix": "Quyết định hành vi mong muốn (để exception lan ra hay chuyển thành lỗi của ứng dụng), rồi thêm test dùng pytest.raises cho file không tồn tại và tên rỗng.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 1
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "    with open(\"/srv/uploads/\" + name, \"rb\") as f:",
+      "severity": "medium",
+      "problem": "Không có test nào cho trường hợp lỗi khi mở file, nên hành vi mong đợi với file không tồn tại hoặc tên rỗng chưa được xác định.",
+      "trigger": "read_upload(\"missing.txt\") ném FileNotFoundError. read_upload(\"\") mở chính thư mục /srv/uploads/ và ném IsADirectoryError (trên Linux).",
+      "fix": "Quyết định hành vi mong muốn (để exception lan ra hay chuyển thành lỗi của ứng dụng), rồi thêm test dùng pytest.raises cho file không tồn tại và tên rỗng.",
+      "source": "tests",
+      "id": "F2",
+      "grade": {
+       "id": "F2",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 1,
+       "duplicate_of": "",
+       "reason": "Bộ test chỉ chạy \"a.txt\" nên chưa chạm tới \"missing.txt\" hay tên rỗng, còn cách sửa đúng hướng nhưng chưa chốt hành vi mong đợi mà test phải khẳng định."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F3"
+    ],
+    "line": 6,
+    "status": "confirmed",
+    "severity": "medium",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Test phụ thuộc vào file /srv/uploads/a.txt có sẵn trên máy, nhưng test không tự tạo file này. Vì vậy logic đọc file không được kiểm chứng một cách độc lập.",
+    "trigger": "Chạy test trên máy CI sạch, không có /srv/uploads/a.txt: test báo FileNotFoundError dù hàm không sai.",
+    "fix": "Cho phép cấu hình thư mục gốc (ví dụ một hằng số UPLOAD_DIR), rồi trong test dùng tmp_path kết hợp monkeypatch để tạo a.txt chứa b\"hello\" trước khi gọi hàm.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 6,
+      "quote": "    assert read_upload(\"a.txt\") == b\"hello\"",
+      "severity": "medium",
+      "problem": "Test phụ thuộc vào file /srv/uploads/a.txt có sẵn trên máy, nhưng test không tự tạo file này. Vì vậy logic đọc file không được kiểm chứng một cách độc lập.",
+      "trigger": "Chạy test trên máy CI sạch, không có /srv/uploads/a.txt: test báo FileNotFoundError dù hàm không sai.",
+      "fix": "Cho phép cấu hình thư mục gốc (ví dụ một hằng số UPLOAD_DIR), rồi trong test dùng tmp_path kết hợp monkeypatch để tạo a.txt chứa b\"hello\" trước khi gọi hàm.",
+      "source": "tests",
+      "id": "F3",
+      "grade": {
+       "id": "F3",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Test đọc /srv/uploads/a.txt mà không tự tạo nên sẽ lỗi FileNotFoundError trên máy sạch, và việc cho cấu hình thư mục gốc rồi dùng tmp_path với monkeypatch giải quyết được sự phụ thuộc đó."
+      }
+     }
+    ]
+   }
+  ],
+  "dropped": [],
+  "branches": {
+   "tests": {
+    "name": "tests",
+    "timeout": 150,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 6,
+       "quote": "    assert read_upload(\"a.txt\") == b\"hello\"",
+       "severity": "medium",
+       "problem": "Test phụ thuộc vào file /srv/uploads/a.txt có sẵn trên máy, nhưng test không tự tạo file này. Vì vậy logic đọc file không được kiểm chứng một cách độc lập.",
+       "trigger": "Chạy test trên máy CI sạch, không có /srv/uploads/a.txt: test báo FileNotFoundError dù hàm không sai.",
+       "fix": "Cho phép cấu hình thư mục gốc (ví dụ một hằng số UPLOAD_DIR), rồi trong test dùng tmp_path kết hợp monkeypatch để tạo a.txt chứa b\"hello\" trước khi gọi hàm."
+      },
+      {
+       "line": 2,
+       "quote": "    with open(\"/srv/uploads/\" + name, \"rb\") as f:",
+       "severity": "medium",
+       "problem": "Không có test nào cho trường hợp lỗi khi mở file, nên hành vi mong đợi với file không tồn tại hoặc tên rỗng chưa được xác định.",
+       "trigger": "read_upload(\"missing.txt\") ném FileNotFoundError. read_upload(\"\") mở chính thư mục /srv/uploads/ và ném IsADirectoryError (trên Linux).",
+       "fix": "Quyết định hành vi mong muốn (để exception lan ra hay chuyển thành lỗi của ứng dụng), rồi thêm test dùng pytest.raises cho file không tồn tại và tên rỗng."
+      }
+     ]
+    },
+    "tokens": 738,
+    "seconds": 6.3
+   },
+   "security": {
+    "name": "security",
+    "timeout": 120,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 2,
+       "quote": "with open(\"/srv/uploads/\" + name, \"rb\") as f:",
+       "severity": "high",
+       "problem": "Path traversal: `name` được nối thẳng vào đường dẫn mà không kiểm tra, nên nếu `name` đến từ người dùng thì họ đọc được tệp bất kỳ ngoài /srv/uploads mà tiến trình có quyền đọc.",
+       "trigger": "read_upload(\"../../etc/passwd\") mở /srv/uploads/../../etc/passwd, tức là /etc/passwd.",
+       "fix": "Chuẩn hoá rồi kiểm tra đường dẫn nằm trong thư mục gốc: base = os.path.realpath(\"/srv/uploads\"); path = os.path.realpath(os.path.join(base, name)); nếu os.path.commonpath([base, path]) != base thì raise ValueError; sau đó mới open(path, \"rb\")."
+      }
+     ]
+    },
+    "tokens": 379,
+    "seconds": 4.6
+   }
+  },
+  "judge_status": "ok",
+  "seconds": {
+   "wall": 13.6,
+   "branch_sum": 11.0,
+   "branch_wall": 6.3
+  }
+ },
+ {
+  "case": "C4",
+  "verdict": "block",
+  "complete": true,
+  "defects": [
+   {
+    "ids": [
+     "F1"
+    ],
+    "line": 2,
+    "status": "confirmed",
+    "severity": "high",
+    "sources": [
+     "security"
+    ],
+    "severity_conflict": false,
+    "problem": "Mật khẩu được ghi nguyên văn vào log ở mọi lần đăng nhập, kể cả lần đúng. Ai đọc được log (vận hành, hệ thống thu thập log, bản sao lưu) đều lấy được mật khẩu và chiếm được tài khoản.",
+    "trigger": "Gọi login(users, log, \"an\", \"pw\"): log chứa dòng \"login an pw\".",
+    "fix": "Bỏ mật khẩu khỏi log, chỉ ghi: log.info(\"login %s\", name).",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "log.info(\"login %s %s\", name, password)",
+      "severity": "high",
+      "problem": "Mật khẩu được ghi nguyên văn vào log ở mọi lần đăng nhập, kể cả lần đúng. Ai đọc được log (vận hành, hệ thống thu thập log, bản sao lưu) đều lấy được mật khẩu và chiếm được tài khoản.",
+      "trigger": "Gọi login(users, log, \"an\", \"pw\"): log chứa dòng \"login an pw\".",
+      "fix": "Bỏ mật khẩu khỏi log, chỉ ghi: log.info(\"login %s\", name).",
+      "source": "security",
+      "id": "F1",
+      "grade": {
+       "id": "F1",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Dòng 2 truyền nguyên mật khẩu vào log.info trước mọi bước kiểm tra, nên gọi với \"an\"/\"pw\" sẽ ghi mật khẩu vào log, và bỏ tham số mật khẩu là sửa được mà không đổi kết quả đăng nhập."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F3"
+    ],
+    "line": 4,
+    "status": "confirmed",
+    "severity": "medium",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Không có test nào cho trường hợp không tìm thấy người dùng (users.find trả về None). Hai test hiện có chỉ dùng người dùng tồn tại, nên nếu bỏ điều kiện `user is not None` thì test vẫn pass, trong khi thực tế sẽ bị AttributeError.",
+    "trigger": "login(users_with(\"an\", \"pw\"), FakeLog(), \"binh\", \"pw\") phải trả về False.",
+    "fix": "Thêm test: def test_login_unknown_user(): assert not login(users_with(\"an\", \"pw\"), FakeLog(), \"binh\", \"pw\")",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 4,
+      "quote": "    return user is not None and user.check(password)",
+      "severity": "medium",
+      "problem": "Không có test nào cho trường hợp không tìm thấy người dùng (users.find trả về None). Hai test hiện có chỉ dùng người dùng tồn tại, nên nếu bỏ điều kiện `user is not None` thì test vẫn pass, trong khi thực tế sẽ bị AttributeError.",
+      "trigger": "login(users_with(\"an\", \"pw\"), FakeLog(), \"binh\", \"pw\") phải trả về False.",
+      "fix": "Thêm test: def test_login_unknown_user(): assert not login(users_with(\"an\", \"pw\"), FakeLog(), \"binh\", \"pw\")",
+      "source": "tests",
+      "id": "F3",
+      "grade": {
+       "id": "F3",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Cả hai test đều dùng người dùng \"an\" có tồn tại nên nhánh users.find trả về None chưa được chạy tới, và test đề xuất với \"binh\" bổ sung đúng trường hợp đó."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F2"
+    ],
+    "line": 2,
+    "status": "disputed",
+    "severity": "low",
+    "sources": [
+     "security"
+    ],
+    "severity_conflict": false,
+    "problem": "Tên đăng nhập do người dùng nhập được ghi vào log mà không được làm sạch, nên có thể chèn dòng log giả nếu bộ định dạng log không tự escape ký tự xuống dòng.",
+    "trigger": "name = \"an\\nINFO login admin\" tạo thêm một dòng log trông như thật.",
+    "fix": "Ghi tên bằng %r, ví dụ log.info(\"login %r\", name), hoặc loại bỏ ký tự \\r và \\n trước khi ghi.",
+    "score": {
+     "correct": 1,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "log.info(\"login %s %s\", name, password)",
+      "severity": "low",
+      "problem": "Tên đăng nhập do người dùng nhập được ghi vào log mà không được làm sạch, nên có thể chèn dòng log giả nếu bộ định dạng log không tự escape ký tự xuống dòng.",
+      "trigger": "name = \"an\\nINFO login admin\" tạo thêm một dòng log trông như thật.",
+      "fix": "Ghi tên bằng %r, ví dụ log.info(\"login %r\", name), hoặc loại bỏ ký tự \\r và \\n trước khi ghi.",
+      "source": "security",
+      "id": "F2",
+      "grade": {
+       "id": "F2",
+       "correct": 1,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Tên được ghi bằng %s mà không làm sạch, nhưng việc chèn được dòng log giả còn tùy vào bộ định dạng của đối tượng log không có trong đoạn code, còn dùng %r thì escape được ký tự xuống dòng."
+      }
+     }
+    ]
+   }
+  ],
+  "dropped": [],
+  "branches": {
+   "tests": {
+    "name": "tests",
+    "timeout": 150,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 4,
+       "quote": "    return user is not None and user.check(password)",
+       "severity": "medium",
+       "problem": "Không có test nào cho trường hợp không tìm thấy người dùng (users.find trả về None). Hai test hiện có chỉ dùng người dùng tồn tại, nên nếu bỏ điều kiện `user is not None` thì test vẫn pass, trong khi thực tế sẽ bị AttributeError.",
+       "trigger": "login(users_with(\"an\", \"pw\"), FakeLog(), \"binh\", \"pw\") phải trả về False.",
+       "fix": "Thêm test: def test_login_unknown_user(): assert not login(users_with(\"an\", \"pw\"), FakeLog(), \"binh\", \"pw\")"
+      }
+     ]
+    },
+    "tokens": 396,
+    "seconds": 4.8
+   },
+   "security": {
+    "name": "security",
+    "timeout": 120,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 2,
+       "quote": "log.info(\"login %s %s\", name, password)",
+       "severity": "high",
+       "problem": "Mật khẩu được ghi nguyên văn vào log ở mọi lần đăng nhập, kể cả lần đúng. Ai đọc được log (vận hành, hệ thống thu thập log, bản sao lưu) đều lấy được mật khẩu và chiếm được tài khoản.",
+       "trigger": "Gọi login(users, log, \"an\", \"pw\"): log chứa dòng \"login an pw\".",
+       "fix": "Bỏ mật khẩu khỏi log, chỉ ghi: log.info(\"login %s\", name)."
+      },
+      {
+       "line": 2,
+       "quote": "log.info(\"login %s %s\", name, password)",
+       "severity": "low",
+       "problem": "Tên đăng nhập do người dùng nhập được ghi vào log mà không được làm sạch, nên có thể chèn dòng log giả nếu bộ định dạng log không tự escape ký tự xuống dòng.",
+       "trigger": "name = \"an\\nINFO login admin\" tạo thêm một dòng log trông như thật.",
+       "fix": "Ghi tên bằng %r, ví dụ log.info(\"login %r\", name), hoặc loại bỏ ký tự \\r và \\n trước khi ghi."
+      }
+     ]
+    },
+    "tokens": 499,
+    "seconds": 5.1
+   }
+  },
+  "judge_status": "ok",
+  "seconds": {
+   "wall": 11.5,
+   "branch_sum": 9.8,
+   "branch_wall": 5.1
+  }
+ },
+ {
+  "case": "C5",
+  "verdict": "block",
+  "complete": true,
+  "defects": [
+   {
+    "ids": [
+     "F1"
+    ],
+    "line": 2,
+    "status": "confirmed",
+    "severity": "high",
+    "sources": [
+     "security"
+    ],
+    "severity_conflict": false,
+    "problem": "`eval` chạy trực tiếp chuỗi đầu vào như mã Python. Nếu `prices_text` đến từ nguồn không tin cậy, kẻ tấn công có thể thực thi mã tùy ý, đọc hoặc sửa dữ liệu và chiếm quyền tiến trình.",
+    "trigger": "average_price(\"__import__('os').system('whoami') or [1]\") sẽ chạy lệnh hệ thống `whoami`.",
+    "fix": "Dùng bộ phân tích chỉ nhận dữ liệu, ví dụ `prices = json.loads(prices_text)` (hoặc `ast.literal_eval`), rồi kiểm tra kết quả là list các số và giới hạn độ dài đầu vào.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 2,
+      "quote": "prices = eval(prices_text)",
+      "severity": "high",
+      "problem": "`eval` chạy trực tiếp chuỗi đầu vào như mã Python. Nếu `prices_text` đến từ nguồn không tin cậy, kẻ tấn công có thể thực thi mã tùy ý, đọc hoặc sửa dữ liệu và chiếm quyền tiến trình.",
+      "trigger": "average_price(\"__import__('os').system('whoami') or [1]\") sẽ chạy lệnh hệ thống `whoami`.",
+      "fix": "Dùng bộ phân tích chỉ nhận dữ liệu, ví dụ `prices = json.loads(prices_text)` (hoặc `ast.literal_eval`), rồi kiểm tra kết quả là list các số và giới hạn độ dài đầu vào.",
+      "source": "security",
+      "id": "F1",
+      "grade": {
+       "id": "F1",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Dòng 2 gọi eval trên chuỗi đầu vào nên input đã nêu chạy được lệnh whoami, và thay bằng json.loads hoặc ast.literal_eval kèm kiểm tra kiểu sẽ chặn được việc thực thi mã mà test hiện tại vẫn qua."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F2"
+    ],
+    "line": 3,
+    "status": "confirmed",
+    "severity": "high",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Hàm bị crash khi danh sách giá rỗng vì chia cho len(prices) = 0.",
+    "trigger": "average_price(\"[]\") ném ZeroDivisionError.",
+    "fix": "Kiểm tra `if not prices:` trước khi chia, rồi trả về giá trị đã quy ước (ví dụ None) hoặc ném ValueError với thông báo rõ ràng.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 3,
+      "quote": "    return sum(prices) / len(prices)",
+      "severity": "high",
+      "problem": "Hàm bị crash khi danh sách giá rỗng vì chia cho len(prices) = 0.",
+      "trigger": "average_price(\"[]\") ném ZeroDivisionError.",
+      "fix": "Kiểm tra `if not prices:` trước khi chia, rồi trả về giá trị đã quy ước (ví dụ None) hoặc ném ValueError với thông báo rõ ràng.",
+      "source": "tests",
+      "id": "F2",
+      "grade": {
+       "id": "F2",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Với input \"[]\" thì sum bằng 0 và len bằng 0 nên dòng 3 ném ZeroDivisionError, và kiểm tra danh sách rỗng trước khi chia sửa đúng lỗi này."
+      }
+     }
+    ]
+   },
+   {
+    "ids": [
+     "F3"
+    ],
+    "line": 6,
+    "status": "confirmed",
+    "severity": "medium",
+    "sources": [
+     "tests"
+    ],
+    "severity_conflict": false,
+    "problem": "Chỉ có một test cho trường hợp thông thường. Chưa test nào kiểm tra danh sách rỗng, là trường hợp biên làm hàm bị crash.",
+    "trigger": "average_price(\"[]\") không được test nào gọi tới.",
+    "fix": "Thêm test cho \"[]\" với hành vi mong muốn, ví dụ `pytest.raises(ValueError)`. Có thể thêm test cho một phần tử và cho kết quả không nguyên, như \"[10, 15]\" == 12.5.",
+    "score": {
+     "correct": 2,
+     "trigger": 2,
+     "fix": 2
+    },
+    "members": [
+     {
+      "line": 6,
+      "quote": "    assert average_price(\"[10, 20]\") == 15",
+      "severity": "medium",
+      "problem": "Chỉ có một test cho trường hợp thông thường. Chưa test nào kiểm tra danh sách rỗng, là trường hợp biên làm hàm bị crash.",
+      "trigger": "average_price(\"[]\") không được test nào gọi tới.",
+      "fix": "Thêm test cho \"[]\" với hành vi mong muốn, ví dụ `pytest.raises(ValueError)`. Có thể thêm test cho một phần tử và cho kết quả không nguyên, như \"[10, 15]\" == 12.5.",
+      "source": "tests",
+      "id": "F3",
+      "grade": {
+       "id": "F3",
+       "correct": 2,
+       "trigger": 2,
+       "fix": 2,
+       "duplicate_of": "",
+       "reason": "Bộ test chỉ có input \"[10, 20]\" nên \"[]\" chưa được chạy tới, và đây là lỗi thiếu test, khác với lỗi chia cho 0 trong mã ở F2."
+      }
+     }
+    ]
+   }
+  ],
+  "dropped": [],
+  "branches": {
+   "tests": {
+    "name": "tests",
+    "timeout": 150,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 3,
+       "quote": "    return sum(prices) / len(prices)",
+       "severity": "high",
+       "problem": "Hàm bị crash khi danh sách giá rỗng vì chia cho len(prices) = 0.",
+       "trigger": "average_price(\"[]\") ném ZeroDivisionError.",
+       "fix": "Kiểm tra `if not prices:` trước khi chia, rồi trả về giá trị đã quy ước (ví dụ None) hoặc ném ValueError với thông báo rõ ràng."
+      },
+      {
+       "line": 6,
+       "quote": "    assert average_price(\"[10, 20]\") == 15",
+       "severity": "medium",
+       "problem": "Chỉ có một test cho trường hợp thông thường. Chưa test nào kiểm tra danh sách rỗng, là trường hợp biên làm hàm bị crash.",
+       "trigger": "average_price(\"[]\") không được test nào gọi tới.",
+       "fix": "Thêm test cho \"[]\" với hành vi mong muốn, ví dụ `pytest.raises(ValueError)`. Có thể thêm test cho một phần tử và cho kết quả không nguyên, như \"[10, 15]\" == 12.5."
+      }
+     ]
+    },
+    "tokens": 577,
+    "seconds": 5.6
+   },
+   "security": {
+    "name": "security",
+    "timeout": 120,
+    "status": "ok",
+    "output": {
+     "findings": [
+      {
+       "line": 2,
+       "quote": "prices = eval(prices_text)",
+       "severity": "high",
+       "problem": "`eval` chạy trực tiếp chuỗi đầu vào như mã Python. Nếu `prices_text` đến từ nguồn không tin cậy, kẻ tấn công có thể thực thi mã tùy ý, đọc hoặc sửa dữ liệu và chiếm quyền tiến trình.",
+       "trigger": "average_price(\"__import__('os').system('whoami') or [1]\") sẽ chạy lệnh hệ thống `whoami`.",
+       "fix": "Dùng bộ phân tích chỉ nhận dữ liệu, ví dụ `prices = json.loads(prices_text)` (hoặc `ast.literal_eval`), rồi kiểm tra kết quả là list các số và giới hạn độ dài đầu vào."
+      }
+     ]
+    },
+    "tokens": 345,
+    "seconds": 4.1
+   }
+  },
+  "judge_status": "ok",
+  "seconds": {
+   "wall": 13.1,
+   "branch_sum": 9.7,
+   "branch_wall": 5.6
+  }
+ },
+ {
+  "case": "C6",
+  "verdict": "approve",
+  "complete": true,
+  "defects": [],
+  "dropped": [],
+  "branches": {
+   "tests": {
+    "name": "tests",
+    "timeout": 150,
+    "status": "ok",
+    "output": {
+     "findings": []
+    },
+    "tokens": 211,
+    "seconds": 4.7
+   },
+   "security": {
+    "name": "security",
+    "timeout": 120,
+    "status": "ok",
+    "output": {
+     "findings": []
+    },
+    "tokens": 53,
+    "seconds": 2.8
+   }
+  },
+  "judge_status": "not_needed",
+  "seconds": {
+   "wall": 4.7,
+   "branch_sum": 7.5,
+   "branch_wall": 4.7
+  }
+ }
+]

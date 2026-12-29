@@ -1,0 +1,82 @@
+== the two branches really run at the same time
+  [T] tests: ok (timeout 5s) start +0.0s end +0.6s, 0 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.6s, 0 findings
+  [T] merge: 0 findings -> 0 defects (0 duplicates joined), verdict approve
+PASS both done in about one branch time, not two
+PASS they started together
+== each branch has its own timeout
+  [T] tests: ok (timeout 2s) start +0.0s end +0.6s, 0 findings
+  [T] security: timeout (timeout 0.3s) start +0.0s end +0.6s 
+  [T] merge: 0 findings -> 0 defects (0 duplicates joined), verdict incomplete
+PASS slow security branch is cut off at its own deadline
+PASS the tests branch, slower than that deadline but within its own, still counts
+PASS the review did not wait for the stuck branch
+PASS missing branch gives incomplete, never approve
+PASS the timeout is passed down so the CLI process gets killed
+== a branch that raises does not take the other one down
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: error (timeout 5s) start +0.0s end +0.0s boom
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 1 findings -> 1 defects (0 duplicates joined), verdict incomplete
+PASS tests findings survive
+PASS still incomplete although the surviving finding is only medium
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 0 findings
+  [T] security: timeout (timeout 5s) start +0.0s end +0.0s 
+  [T] merge: 0 findings -> 0 defects (0 duplicates joined), verdict incomplete
+PASS a killed CLI process is reported as timeout
+== merge: a quote that is not in the code is dropped before grading
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] dropped from tests: quote not in code: 'os.system(uid)'
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 1 findings -> 1 defects (0 duplicates joined), verdict block
+PASS fabricated finding listed as dropped
+PASS the judge never sees it
+PASS the real one blocks
+== merge: the same defect from both branches is joined, severity disagreement recorded
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 2 findings -> 1 defects (1 duplicates joined), verdict block
+PASS one defect with two sources
+PASS higher severity kept and conflict flagged
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 2 findings -> 1 defects (1 duplicates joined), verdict block
+PASS two findings pointing at each other still join into one
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 2 findings -> 1 defects (1 duplicates joined), verdict changes_requested
+PASS a wrong report cannot raise the severity of a confirmed one
+== merge: the judge can overrule a branch
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 0 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 1 findings -> 1 defects (0 duplicates joined), verdict approve
+PASS rejected finding does not block
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 0 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 1 findings -> 1 defects (0 duplicates joined), verdict needs_human
+PASS unproven high goes to a human
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 0 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: 1 findings -> 1 defects (0 duplicates joined), verdict needs_human
+PASS no reproducing input means not confirmed
+== merge: missing grades or a stuck judge never approve
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 0 findings
+  [T] judge: ok (timeout 5s) took 0.0s
+  [T] merge: no usable grade for every finding, review is incomplete
+  [T] merge: 1 findings -> 0 defects (0 duplicates joined), verdict incomplete
+PASS judge skipping an id gives incomplete
+  [T] tests: ok (timeout 5s) start +0.0s end +0.0s, 1 findings
+  [T] security: ok (timeout 5s) start +0.0s end +0.0s, 0 findings
+  [T] judge: timeout (timeout 0.3s) took 0.3s
+  [T] merge: no usable grade for every finding, review is incomplete
+  [T] merge: 1 findings -> 0 defects (0 duplicates joined), verdict incomplete
+PASS judge timeout gives incomplete
+22/22 passed
