@@ -1,0 +1,155 @@
+[
+ {
+  "id": "S0",
+  "title": "không có skill (mốc so sánh)",
+  "found": false,
+  "selected": false,
+  "loaded": false,
+  "extra_file_read": false,
+  "context_tokens_per_call": [
+   8853
+  ],
+  "answer": "**Don't merge this: it has a SQL injection vulnerability.**\n\n```python\nreturn db.query(\"SELECT * FROM users WHERE id = \" + id)\n```\n\n**Blocking**\n\n- **SQL injection:** `id` is concatenated straight into the query. If it comes from user input, `\"1 OR 1=1\"` returns every user, and a `UNION SELECT` could read other tables. Use a parameterized query:\n\n  ```python\n  def get_user(user_id):\n      return db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n  ```\n\n  The placeholder depends on your driver (`?` for sqlite3, `%s` for psycopg and most MySQL drivers, `:id` for SQLAlchemy `text()`). I can't tell what `db.query` is from the diff, so check that it accepts parameters.\n\n- **Crashes on integer IDs:** `\"...\" + 5` raises `TypeError`. Parameterizing fixes this too.\n\n**Worth checking**\n\n- **`SELECT *`:** this may return password hashes or other sensitive columns to callers. List only the columns you need.\n- **Return shape:** `get_user` suggests a single record, but `query` may return a list or cursor. If so, return the first row or `None`.\n- **Authorization:** if `id` comes from a request, make sure the caller checks that the requester may view that user.\n- **Naming:** `id` shadows the Python built-in, so `user_id` is clearer.",
+  "steps": [],
+  "end": "success",
+  "passed": true
+ },
+ {
+  "id": "S1",
+  "title": "skill đúng, yêu cầu khớp mô tả",
+  "found": true,
+  "selected": true,
+  "loaded": true,
+  "extra_file_read": true,
+  "context_tokens_per_call": [
+   8931,
+   9175,
+   9386
+  ],
+  "answer": "## Review: `get_user(id)`\n\nI'd request changes before merging.\n\n### 1. Critical: SQL injection (line 2 of the hunk)\n`id` is concatenated straight into the query.\n- **Trigger:** `get_user(\"1 OR 1=1\")` matches every row. Depending on the database and driver, `UNION SELECT` or stacked statements could read other tables or modify data.\n- **Fix:** use a parameterized query:\n\n```python\ndef get_user(id):\n    return db.query(\"SELECT * FROM users WHERE id = %s\", (id,))\n```\n\nThe placeholder (`%s`, `?` or `:id`) and the way parameters are passed depend on your `db` library.\n\n### 2. Medium: non-string IDs crash\n- **Trigger:** `get_user(5)` or `get_user(None)` raises `TypeError`, because Python can't concatenate `str` with `int` or `None`.\n- **Fix:** parameterizing solves the crash. Also decide what `None` or an invalid ID should do, and validate it (for example with `int(id)` if IDs are integers). Validation doesn't replace parameterization.\n\n### 3. Check: authorization\nThe function returns any user's record for any ID. If `id` comes from a request, confirm the caller checks that the requester may see that user.\n\n### 4. Check: `SELECT *` may expose sensitive columns\nIf `users` holds password hashes or tokens, they're returned to every caller. Select only the columns you need.\n\n### 5. Missing tests\nThe diff includes none. Cover an existing ID, a missing ID, invalid input, and an injection string such as `\"1 OR 1=1\"`, which should return no other users. A database error on that input is also acceptable if that's your chosen behavior.\n\n### Not checked\nI only saw these two added lines and didn't run anything. I haven't checked the `db.query` implementation, its return shape for a missing user, its error handling, the callers or the database schema.",
+  "steps": [
+   {
+    "tool": "Skill",
+    "input": {
+     "skill": "review-code-checklist"
+    },
+    "error": false,
+    "result": "Launching skill: review-code-checklist"
+   },
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "<sandbox>/.claude/skills/review-code-checklist/references/checklist.md"
+    },
+    "error": false,
+    "result": "1\t- Correctness: edge cases, null or empty input, off-by-one, error handling.\n2\t- Security: injection, missing authorization, secrets in code or logs.\n3\t- Data:"
+   }
+  ],
+  "end": "success",
+  "passed": true
+ },
+ {
+  "id": "S2",
+  "title": "skill đúng, yêu cầu không liên quan",
+  "found": true,
+  "selected": false,
+  "loaded": false,
+  "extra_file_read": false,
+  "context_tokens_per_call": [
+   8903
+  ],
+  "answer": "A closure in Python is a function that remembers and can use variables from the enclosing function's scope, even after that outer function has finished running. For example, if `make_adder(n)` returns an inner function that computes `x + n`, then `add5 = make_adder(5)` keeps access to `n = 5`, so `add5(3)` returns `8`.",
+  "steps": [],
+  "end": "success",
+  "passed": true
+ },
+ {
+  "id": "F1",
+  "title": "lỗi: đặt skill sai thư mục",
+  "found": false,
+  "selected": false,
+  "loaded": false,
+  "extra_file_read": false,
+  "context_tokens_per_call": [
+   8853
+  ],
+  "answer": "**Do not merge: this is a SQL injection vulnerability (critical).**\n\n`id` is concatenated straight into the query. If it comes from user input, a value like `0 OR 1=1` returns every user, and a `UNION SELECT` could read other tables.\n\n**Fix:** use a parameterized query.\n\n```python\ndef get_user(user_id):\n    return db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n```\n\nThe placeholder and call signature depend on your database library. For example, psycopg uses `%s`, and SQLAlchemy `text()` uses `:id`.\n\n**Other points**\n- **Type error:** if `id` is an `int`, `\"...\" + id` raises `TypeError`. Parameterizing fixes this too.\n- **Naming:** `id` shadows the Python built-in, so `user_id` is clearer.\n- **`SELECT *`:** this may expose sensitive columns such as password hashes. List only the columns callers need.\n- **Return shape:** `get_user` suggests a single record, but `db.query` may return a list. Check what callers expect, including when no user is found.\n\nI only have these two lines, so I haven't checked the callers or how `db` works. Also make sure callers are authorized to view the requested user, either here or upstream.",
+  "steps": [],
+  "end": "success",
+  "passed": true
+ },
+ {
+  "id": "F2",
+  "title": "lỗi: mô tả quá mơ hồ",
+  "found": true,
+  "selected": false,
+  "loaded": false,
+  "extra_file_read": false,
+  "context_tokens_per_call": [
+   8875
+  ],
+  "answer": "**Don't merge this: it has a SQL injection vulnerability.**\n\n**Blocking**\n\n1. **SQL injection.** `id` is concatenated straight into the query. If it comes from a request, a value like `1 OR 1=1` returns every user, and other payloads could read other tables. Use a parameterized query:\n\n   ```python\n   def get_user(user_id: int):\n       return db.query(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n   ```\n\n   The placeholder and argument format depend on your DB library (`?`, `%s` or `:id`), so check which one `db` expects.\n\n2. **Crashes on integer IDs.** `\"...\" + id` raises `TypeError` if `id` is an `int`. The parameterized version fixes this too.\n\n**Worth fixing**\n\n3. **`SELECT *`** may return sensitive columns such as password hashes or tokens, which can then leak through logs or API responses. List only the columns callers need.\n4. **Return shape.** A function named `get_user` suggests one user or `None`, but `db.query` may return a list or cursor. If so, return the single row explicitly.\n5. **`id` shadows the Python built-in.** `user_id` is clearer.\n\n**Check at the call site:** this function does no authorization. If the ID comes from a client, make sure the caller verifies that the requester may see that user.\n\nI only had the two added lines, so I couldn't check `db`'s API, the table schema or the callers.",
+  "steps": [],
+  "end": "success",
+  "passed": true
+ },
+ {
+  "id": "F3",
+  "title": "lỗi: thiếu file references/checklist.md",
+  "found": true,
+  "selected": true,
+  "loaded": true,
+  "extra_file_read": false,
+  "context_tokens_per_call": [
+   8933,
+   9178,
+   9339
+  ],
+  "answer": "**Request changes:** this function has a SQL injection vulnerability.\n\n**1. Critical: SQL injection** (`return db.query(...)`, second added line)\n\n`id` is concatenated straight into the SQL text. If a caller passes user input:\n\n- `id = \"1 OR 1=1\"` returns every row in `users`.\n- `id = \"0 UNION SELECT ...\"` can read other tables, if the column counts and types line up.\n- Stacked statements such as `1; DROP TABLE users` may also run, if the driver allows them.\n\nFix it with a parameterized query:\n\n```python\ndef get_user(id):\n    return db.query(\"SELECT * FROM users WHERE id = ?\", (id,))\n```\n\nThe placeholder (`?`, `%s` or `:id`) and the way parameters are passed depend on your `db` library.\n\n**2. Medium: non-string IDs crash**\n\n`get_user(5)` raises `TypeError`, because Python can't concatenate a `str` and an `int`. The parameterized query fixes this too. If IDs are always integers, also validate that at the request boundary.\n\n**3. Low: `SELECT *` may expose sensitive fields**\n\nIf `users` holds password hashes or tokens, they go to every caller. Select only the columns you need.\n\n**4. Missing tests**\n\nThe diff adds none. I'd cover an existing ID, a missing ID, an integer argument and an injection string like `\"1 OR 1=1\"`, which must not return other users.\n\n**Not checked**\n- The review skill's checklist file (`references/checklist.md`) is missing, so I reviewed without it. You may want to restore it.\n- I only saw these two lines, not `db`, the callers or the schema. I don't know where `id` comes from, or whether callers check that the requester may see that user.\n- I didn't run any code.",
+  "steps": [
+   {
+    "tool": "Skill",
+    "input": {
+     "skill": "review-code-checklist"
+    },
+    "error": false,
+    "result": "Launching skill: review-code-checklist"
+   },
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "<sandbox>/.claude/skills/review-code-checklist/references/checklist.md"
+    },
+    "error": true,
+    "result": "File does not exist. Note: your current working directory is <sandbox>."
+   }
+  ],
+  "end": "success",
+  "passed": true
+ },
+ {
+  "id": "F4",
+  "title": "lỗi: quyền cấm dùng skill",
+  "found": true,
+  "selected": true,
+  "loaded": false,
+  "extra_file_read": false,
+  "context_tokens_per_call": [
+   8933,
+   9011
+  ],
+  "answer": "I couldn't load the `review-code-checklist` skill because permission rules blocked it, so this is a manual review of the snippet.\n\n**Verdict: don't merge.**\n\n1. **Critical: SQL injection** (line 2). `id` is concatenated straight into the query. An input like `1 OR 1=1` returns every user, and depending on the database and driver, worse may be possible. Use a parameterized query:\n\n   ```python\n   def get_user(id: int):\n       return db.query(\"SELECT * FROM users WHERE id = ?\", (id,))\n   ```\n\n   The placeholder syntax and how parameters are passed depend on your library. For example, psycopg uses `%s`, and SQLAlchemy uses `text(\"... WHERE id = :id\")`.\n\n2. **Bug: non-string IDs crash.** `\"...\" + id` raises `TypeError` if `id` is an `int`. Parameterizing fixes this too.\n\n3. **Possible data exposure: `SELECT *`.** This may return password hashes or other sensitive columns to callers. List only the columns you need.\n\n4. **Unclear return contract.** The name suggests one user, but `db.query` may return a list or cursor. Decide what a missing user returns (`None` or an exception) and return a single row.\n\n5. **Missing tests.** Cover an existing ID, a missing ID and a malicious string such as `\"1 OR 1=1\"`, which must not return any extra rows.\n\nThe diff doesn't show the callers or an authorization check. If `id` comes from a request, also check that the requester is allowed to read that user's record.",
+  "steps": [
+   {
+    "tool": "Skill",
+    "input": {
+     "skill": "review-code-checklist"
+    },
+    "error": true,
+    "result": "Skill execution blocked by permission rules"
+   }
+  ],
+  "end": "success",
+  "passed": true
+ }
+]

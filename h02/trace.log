@@ -1,0 +1,49 @@
+model claude-sonnet-5-6
+== S0 không có skill (mốc so sánh) | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): KHÔNG
+   [2] được chọn (model gọi tool Skill): KHÔNG
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): KHÔNG
+       file phụ references/checklist.md được đọc: KHÔNG
+   ngữ cảnh mỗi lần gọi model (token): [8853]; kết thúc: success
+== S1 skill đúng, yêu cầu khớp mô tả | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): có
+   [2] được chọn (model gọi tool Skill): có
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): có
+       file phụ references/checklist.md được đọc: có
+       Skill {"skill": "review-code-checklist"} -> ok: 'Launching skill: review-code-checklist'
+       Read {"file_path": "<sandbox>/.claude/skills/review-code-checklist/references/checklist.md"} -> ok: '1\t- Correctness: edge cases, null or empty input, off-by-one, error handling.\n2\t- Security: injection, missing'
+   ngữ cảnh mỗi lần gọi model (token): [8931, 9175, 9386]; kết thúc: success
+== S2 skill đúng, yêu cầu không liên quan | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): có
+   [2] được chọn (model gọi tool Skill): KHÔNG
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): KHÔNG
+       file phụ references/checklist.md được đọc: KHÔNG
+   ngữ cảnh mỗi lần gọi model (token): [8903]; kết thúc: success
+== F1 lỗi: đặt skill sai thư mục | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): KHÔNG
+   [2] được chọn (model gọi tool Skill): KHÔNG
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): KHÔNG
+       file phụ references/checklist.md được đọc: KHÔNG
+   ngữ cảnh mỗi lần gọi model (token): [8853]; kết thúc: success
+== F2 lỗi: mô tả quá mơ hồ | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): có
+   [2] được chọn (model gọi tool Skill): KHÔNG
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): KHÔNG
+       file phụ references/checklist.md được đọc: KHÔNG
+   ngữ cảnh mỗi lần gọi model (token): [8875]; kết thúc: success
+== F3 lỗi: thiếu file references/checklist.md | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): có
+   [2] được chọn (model gọi tool Skill): có
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): có
+       file phụ references/checklist.md được đọc: KHÔNG
+       Skill {"skill": "review-code-checklist"} -> ok: 'Launching skill: review-code-checklist'
+       Read {"file_path": "<sandbox>/.claude/skills/review-code-checklist/references/checklist.md"} -> LỖI: 'File does not exist. Note: your current working directory is <sandbox>.'
+   ngữ cảnh mỗi lần gọi model (token): [8933, 9178, 9339]; kết thúc: success
+== F4 lỗi: quyền cấm dùng skill | PASS
+   [1] tìm thấy (có trong danh sách skill lúc khởi động): có
+   [2] được chọn (model gọi tool Skill): có
+   [3] được nạp (nội dung SKILL.md vào ngữ cảnh): KHÔNG
+       file phụ references/checklist.md được đọc: KHÔNG
+       Skill {"skill": "review-code-checklist"} -> LỖI: 'Skill execution blocked by permission rules'
+   ngữ cảnh mỗi lần gọi model (token): [8933, 9011]; kết thúc: success
+7/7 đúng mong đợi
