@@ -10,4 +10,6 @@
   PASS: what still fails is removed and the status says so
   PASS: a failed worker is named in the result
   PASS: a worker's invented log line never becomes a finding
-RESULT: 12/12 passed
+  PASS: a timed-out worker is caught, retried once and named
+  PASS: an unexpected error is caught and not retried
+RESULT: 14/14 passed

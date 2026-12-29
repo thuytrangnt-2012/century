@@ -22,11 +22,32 @@ version 1: 3 sentences, passes all criteria
 
 Câu chèn vào qua hết kiểm tra bằng code (không có số hay tên dịch vụ lạ), chỉ model chấm bắt được.
 
+## Worker bắt lỗi (sửa theo nhận xét)
+
+Trước đây worker không bắt `TimeoutExpired`: một worker quá giờ làm **cả lần chạy sập**. Giờ mỗi worker tự bắt lỗi của mình, các worker khác vẫn chạy tiếp ([aggregate.py](aggregate.py), hàm `gather`):
+
+| Worker gặp | Xử lý |
+|---|---|
+| Quá giờ, lỗi dịch vụ model, lỗi hệ thống | thử lại 1 lần; vẫn hỏng thì ghi tên và lý do vào "no report from" |
+| Lỗi bất ngờ (ví dụ `KeyError`) | bắt, không thử lại, ghi tên |
+| Dòng log bịa, số không có trong log, quá 3 phát hiện | ghi `CAUGHT bad output` và bắt worker làm lại |
+
+Ví dụ từng trường hợp và một lần chạy thật c6 có cài quá giờ: [faults.log](faults.log) ([worker_faults.py](worker_faults.py)).
+
+```
+worker[payments] CAUGHT TimeoutExpired (attempt 1/2)
+worker[queue] CAUGHT TimeoutExpired (attempt 1/2)
+worker[queue] CAUGHT TimeoutExpired (attempt 2/2)
+findings: gateway-1, orders-1, payments-1, payments-2 | no report from: queue (TimeoutExpired)
+```
+
+Phạm vi: chỉ worker. Lỗi ở bước tổng hợp và bước chấm chưa được bắt.
+
 ## Kết quả ([run.log](run.log), [results.json](results.json))
 
 - Bản nháp đầu đạt 4/4, sau vòng chấm vẫn 4/4: **ở lần chạy này vòng chấm không cải thiện gì** ngoài ca chèn lỗi, mà vẫn tốn thêm token.
 - Tổng 67.734 token, gồm cả worker và ca chèn lỗi.
-- Offline 12/12 ([test_aggregate.py](test_aggregate.py), [checks.log](checks.log)), có test cho worker hỏng và giới hạn số lần sửa.
+- Offline 14/14 ([test_aggregate.py](test_aggregate.py), [checks.log](checks.log)), có test cho worker hỏng và giới hạn số lần sửa.
 
 ## Giới hạn
 

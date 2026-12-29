@@ -93,6 +93,34 @@ def invented(who, role, brief, verify):
 header, findings, missing = a.gather(case, invented, lambda line: None)
 check("a worker's invented log line never becomes a finding", findings == {} and len(missing) == 5)
 
+import subprocess  # noqa: E402
+
+
+def times_out(who, role, brief, verify):
+    if who.endswith("/payments"):
+        raise subprocess.TimeoutExpired("model", 1)
+    out = {"findings": []}
+    verify(out)
+    return out
+
+
+waits = []
+header, findings, missing = a.gather(case, times_out, lambda line: None, sleep=waits.append)
+check("a timed-out worker is caught, retried once and named", missing == ["payments"] and waits == [1])
+
+
+def buggy(who, role, brief, verify):
+    if who.endswith("/payments"):
+        raise KeyError("findings")
+    out = {"findings": []}
+    verify(out)
+    return out
+
+
+waits = []
+header, findings, missing = a.gather(case, buggy, lambda line: None, sleep=waits.append)
+check("an unexpected error is caught and not retried", missing == ["payments"] and waits == [])
+
 output.append(f"RESULT: {sum(checks)}/{len(checks)} passed")
 print(output[-1])
 Path(__file__).with_name("checks.log").write_text("\n".join(output) + "\n", encoding="utf-8")

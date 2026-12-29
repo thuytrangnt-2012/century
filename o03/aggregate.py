@@ -3,7 +3,7 @@ report is graded against RUBRIC.md and revised at most MAX_REVISIONS times befor
 
 python aggregate.py    live run (subscription CLI)
 """
-import json, os, re, shutil, sys
+import json, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -16,6 +16,8 @@ MODEL = os.environ.get("AGENT_MODEL", "claude-sonnet-5-6")
 MAX_REVISIONS = 2
 MAX_SENTENCES = 6
 TRIES = 3
+WORKER_TRIES = 2  # a worker call that times out or errors is tried once more
+TRANSIENT = (subprocess.TimeoutExpired, RuntimeError, OSError)
 CHOSEN = ["c4", "c6", "c7", "c8"]  # the incidents that involve more than one service
 INJECTED = "The team rolled back the change and customers are no longer affected."
 
@@ -110,35 +112,52 @@ def refine(findings, write, grade, log, draft=None):
             "unmet": sorted({f["criterion"] for f in failures})}
 
 
-def gather(case, ask, log):
-    """One worker per service, in parallel. A worker that fails is named, not silently dropped."""
+def gather(case, ask, log, sleep=time.sleep):
+    """One worker per service, in parallel. Each worker catches its own failures and bad output, so one broken
+    worker never stops the others, and a worker that gives up is named with the reason."""
     header = f"Alert from {case[1]}: {case[2]}\nDependencies: {DEPENDENCIES}\n"
+    reasons = {}
 
     def worker(system):
         lines = logs(case, system)
 
-        def check(out):
+        def problem(out):
             if len(out["findings"]) > 3:
-                raise ValueError("at most 3 findings")
+                return "at most 3 findings"
             for f in out["findings"]:
                 if f["log_line"] not in lines:
-                    raise ValueError("log_line must be copied exactly from the logs")
+                    return "log_line must be copied exactly from the logs"
                 if numbers(f["text"]) - numbers(f["log_line"]):
-                    raise ValueError("the text uses a number that is not in its log line")
+                    return "the text uses a number that is not in its log line"
+
+        def check(out):
+            why = problem(out)
+            if why:
+                log(f"  worker[{system}] CAUGHT bad output, sent back: {why}")
+                raise ValueError(why)
 
         brief = header + f"--- logs of {system} ---\n" + "\n".join(lines)
-        try:
-            return ask(f"{case[0]}/{system}", "worker", brief, check)["findings"]
-        except (ValueError, RuntimeError, OSError) as error:
-            log(f"  worker[{system}] failed: {error}")
-            return None
-
+        for attempt in range(1, WORKER_TRIES + 1):
+            try:
+                return ask(f"{case[0]}/{system}", "worker", brief, check)["findings"]
+            except TRANSIENT as error:
+                reasons[system] = f"{type(error).__name__}: {str(error)[:80]}" \
+                    if not isinstance(error, subprocess.TimeoutExpired) else "TimeoutExpired"
+                log(f"  worker[{system}] CAUGHT {reasons[system]} (attempt {attempt}/{WORKER_TRIES})")
+                if attempt < WORKER_TRIES:
+                    sleep(1)
+            except Exception as error:  # a bug or bad data: trying again would not help
+                reasons[system] = type(error).__name__
+                log(f"  worker[{system}] CAUGHT {type(error).__name__}, not retried")
+                break
+        return None
     with ThreadPoolExecutor(len(SYSTEMS)) as pool:
         reports = dict(zip(SYSTEMS, pool.map(worker, SYSTEMS)))
     findings = {f"{system}-{i}": {"service": system, **f}
                 for system, found in reports.items() for i, f in enumerate(found or [], 1)}
     missing = [system for system, found in reports.items() if found is None]
-    log(f"  findings: {', '.join(findings) or 'none'}" + (f" | no report from: {missing}" if missing else ""))
+    log(f"  findings: {', '.join(findings) or 'none'}"
+        + (f" | no report from: {', '.join(f'{s} ({reasons[s]})' for s in missing)}" if missing else ""))
     return header, findings, missing
 
 

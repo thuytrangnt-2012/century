@@ -1,0 +1,50 @@
+=== scripted worker faults (payments worker; the other four answer normally) ===
+
+[timeout once, then fine]
+  worker[payments] CAUGHT TimeoutExpired (attempt 1/2)
+  findings: payments-1
+  -> kept 1 finding(s), missing: none
+
+[timeout every time]
+  worker[payments] CAUGHT TimeoutExpired (attempt 1/2)
+  worker[payments] CAUGHT TimeoutExpired (attempt 2/2)
+  findings: none | no report from: payments (TimeoutExpired)
+  -> kept 0 finding(s), missing: ['payments']
+
+[model service error, then fine]
+  worker[payments] CAUGHT RuntimeError: overloaded (attempt 1/2)
+  findings: payments-1
+  -> kept 1 finding(s), missing: none
+
+[unexpected bug in the reply]
+  worker[payments] CAUGHT KeyError, not retried
+  findings: none | no report from: payments (KeyError)
+  -> kept 0 finding(s), missing: ['payments']
+
+[invented log line, then corrected]
+  worker[payments] CAUGHT bad output, sent back: log_line must be copied exactly from the logs
+  findings: payments-1
+  -> kept 1 finding(s), missing: none
+
+[invented number, then corrected]
+  worker[payments] CAUGHT bad output, sent back: the text uses a number that is not in its log line
+  findings: payments-1
+  -> kept 1 finding(s), missing: none
+
+[too many findings, then corrected]
+  worker[payments] CAUGHT bad output, sent back: at most 3 findings
+  findings: payments-1
+  -> kept 1 finding(s), missing: none
+
+=== live run of c6: payments times out once, queue times out every time (injected) ===
+  worker[payments] CAUGHT TimeoutExpired (attempt 1/2)
+  worker[queue] CAUGHT TimeoutExpired (attempt 1/2)
+  worker[queue] CAUGHT TimeoutExpired (attempt 2/2)
+  findings: gateway-1, orders-1, payments-1, payments-2 | no report from: queue (TimeoutExpired)
+  version 0: 4 sentences, passes all criteria
+RESULT status=passed revisions=0 missing=['queue']
+1. The suspected root cause is a NullPointerException in the payments service's ChargeHandler.apply, which the log line says was added in 7.4.0. [payments-1]
+2. Deploy 7.4.0 finished on payments at 10:02, and the NullPointerException was logged at 10:03. [payments-2, payments-1]
+3. At 10:05, orders logged that a payment call returned 500. [orders-1]
+4. Also at 10:05, POST /checkout on the gateway failed because the upstream orders service returned 500. [gateway-1]
+Not covered: no report from queue
