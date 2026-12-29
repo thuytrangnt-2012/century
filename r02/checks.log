@@ -1,0 +1,9 @@
+PASS recall@k counts only golds within k
+PASS MRR averages 1/rank, a miss is 0
+PASS the right text in the wrong document does not count
+PASS a missing passage gives no rank
+PASS every label points at a real chunk
+PASS verdicts are matched by number, not by order
+PASS a skipped sentence stops the run
+PASS a repeated number stops the run
+8/8 passed

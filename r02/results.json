@@ -1,0 +1,637 @@
+{
+ "summary": {
+  "model": "claude-sonnet-5-6",
+  "top_k": 4,
+  "retrieval": {
+   "recall@1": 0.625,
+   "recall@2": 0.875,
+   "recall@4": 0.875,
+   "mrr@4": 0.75
+  },
+  "judge_controls": "6/6",
+  "sentences": 37,
+  "sentences_supported": 37,
+  "answers": 14,
+  "answers_fully_supported": 14,
+  "answerable": 16,
+  "wrongly_not_found": 2,
+  "rejected_citations": 0,
+  "answered_without_gold_passage": [],
+  "unanswerable": 6,
+  "correctly_not_found": 5
+ },
+ "answerable": [
+  {
+   "id": "Q01",
+   "kind": "direct",
+   "question": "Router của W01 đưa ticket vào nhánh dự phòng khi nào?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Router của W01 đưa một ticket vào nhánh dự phòng khi ticket đó không chắc chắn hoặc không phải bug/feature, thay vì đoán tiếp.",
+     "cites": [
+      {
+       "id": "w01/README.md:3-5",
+       "quote": "một ticket không chắc hoặc không phải bug/feature bị đưa sang\nnhánh dự phòng thay vì đoán tiếp"
+      }
+     ]
+    },
+    {
+     "text": "Việc chọn nhánh do code quyết định, không phải model.",
+     "cites": [
+      {
+       "id": "w01/README.md:3-5",
+       "quote": "router\n(code, không phải model) quyết định nhánh"
+      }
+     ]
+    },
+    {
+     "text": "Các ca kiểm offline cho thấy câu hỏi và ticket có độ tự tin thấp đều bị đưa vào nhánh dự phòng.",
+     "cites": [
+      {
+       "id": "w01/README.md:53-65",
+       "quote": "router đưa câu hỏi và ticket tự tin\nthấp vào nhánh dự phòng (`Q1`, `Q2`)"
+      }
+     ]
+    },
+    {
+     "text": "Trong lần chạy thật, hai ticket dạng câu hỏi (K6, K8) bị chặn trước bước sinh test và có kết quả `needs_human`.",
+     "cites": [
+      {
+       "id": "w01/README.md:31-45",
+       "quote": "Hai ticket không phải bug/feature (K6, K8) bị router chặn trước khi tới\nbước sinh test"
+      },
+      {
+       "id": "w01/README.md:31-45",
+       "quote": "| K6 (hỏi vân tay) | question | question, high | **fallback** | `needs_human` |"
+      }
+     ]
+    },
+    {
+     "text": "Độ tự tin mức medium không khiến ticket bị đưa vào nhánh dự phòng trong lần chạy thật: K7 vẫn đi nhánh feature và hoàn tất.",
+     "cites": [
+      {
+       "id": "w01/README.md:31-45",
+       "quote": "| K7 (gửi email khi huỷ) | feature | feature, **medium** | feature | `completed` |"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q02",
+   "kind": "direct",
+   "question": "Bước extract_repro kiểm điều gì giữa expected và actual?",
+   "rank": 2,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Bước extract_repro kiểm bằng code rằng `expected` và `actual` phải khác nhau; nếu giống nhau thì nghĩa là lỗi chưa được mô tả.",
+     "cites": [
+      {
+       "id": "w01/README.md:9-27",
+       "quote": "`expected` và `actual` phải khác nhau (giống nhau nghĩa là chưa mô tả được lỗi)"
+      }
+     ]
+    },
+    {
+     "text": "Trong ca kiểm offline Q3, khi hai giá trị này bị cố ý làm giống hệt nhau, bước này báo FAIL, `gen_tests` không được gọi và trạng thái trả về là `stopped_at_extract_repro`.",
+     "cites": [
+      {
+       "id": "w01/README.md:53-65",
+       "quote": "[Q3] extract_repro: FAIL expected and actual must differ"
+      },
+      {
+       "id": "w01/README.md:53-65",
+       "quote": "`gen_tests` không được gọi sau đó"
+      },
+      {
+       "id": "w01/README.md:53-65",
+       "quote": "là `stopped_at_extract_repro`, không phải `completed`"
+      }
+     ]
+    },
+    {
+     "text": "Lưu ý là bước này chỉ kiểm hình thức, không kiểm nội dung có đúng với ticket hay không.",
+     "cites": [
+      {
+       "id": "w01/README.md:69-74",
+       "quote": "chỉ kiểm hình thức (độ dài, có khác nhau), không kiểm nội dung có đúng với\n  ticket hay không"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q03",
+   "kind": "direct",
+   "question": "Khi thiếu một nhánh review thì có được approve không?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Không, khi thiếu một nhánh review thì không bao giờ được `approve`.",
+     "cites": [
+      {
+       "id": "w02/README.md:18-30",
+       "quote": "Thiếu một nhánh thì không bao giờ `approve`."
+      }
+     ]
+    },
+    {
+     "text": "Theo rubric, nếu một nhánh hoặc bước chấm bị timeout, lỗi, hay chấm thiếu id thì kết luận là `incomplete`, trừ khi đã khớp dòng xét trước đó.",
+     "cites": [
+      {
+       "id": "w02/RUBRIC.md:23-32",
+       "quote": "| Một nhánh hoặc bước chấm bị timeout, lỗi, hay chấm thiếu id | `incomplete` (không bao giờ `approve`) |"
+      },
+      {
+       "id": "w02/RUBRIC.md:23-32",
+       "quote": "Xét theo thứ tự, gặp dòng nào đúng trước thì dùng dòng đó"
+      }
+     ]
+    },
+    {
+     "text": "Dòng xét trước đó là có lỗi confirmed mức `high`, khi ấy kết luận là `block`.",
+     "cites": [
+      {
+       "id": "w02/RUBRIC.md:23-32",
+       "quote": "| Có lỗi confirmed mức `high` | `block` |"
+      }
+     ]
+    },
+    {
+     "text": "Ví dụ trong log chạy thật, khi cố ý hạ hạn của nhánh security để nó timeout, nhánh còn lại không thấy lỗi nhưng kết luận vẫn là `incomplete`.",
+     "cites": [
+      {
+       "id": "w02/README.md:18-30",
+       "quote": "Ở đây nhánh còn lại không thấy lỗi nhưng kết luận vẫn là\n`incomplete`."
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q04",
+   "kind": "direct",
+   "question": "Một lỗi được tính là confirmed khi nào theo rubric?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Theo rubric, một lỗi được tính là confirmed khi `correct = 2` và `trigger >= 1`.",
+     "cites": [
+      {
+       "id": "w02/RUBRIC.md:23-32",
+       "quote": "Một lỗi là **confirmed** khi `correct = 2` và `trigger >= 1`"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true
+   ]
+  },
+  {
+   "id": "Q05",
+   "kind": "direct",
+   "question": "Rollback trợ lý release notes lùi được mấy bậc?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Rollback chỉ lùi được một bậc, tức là trở về bản cấu hình ngay trước đó.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:31-39",
+       "quote": "Trở về bản cấu hình ngay trước đó. Chỉ lùi được **một bậc**"
+      }
+     ]
+    },
+    {
+     "text": "Nếu muốn lùi tiếp thì dùng `promote v1`, và vẫn phải qua cổng đánh giá.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:31-39",
+       "quote": "muốn lùi tiếp thì `promote v1` (vẫn phải qua cổng\nđánh giá)"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q06",
+   "kind": "direct",
+   "question": "Ngưỡng p95 độ trễ của trợ lý release notes là bao nhiêu?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Ngưỡng p95 độ trễ của trợ lý release notes là 60 giây, tính trên 10 lần chạy gần nhất của bản đang dùng.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:9-27",
+       "quote": "| p95 độ trễ | 60s |"
+      },
+      {
+       "id": "w03/RUNBOOK.md:9-27",
+       "quote": "tính trên 10 lần chạy gần nhất của bản đang dùng"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true
+   ]
+  },
+  {
+   "id": "Q07",
+   "kind": "direct",
+   "question": "Công cụ release notes nhận ra được những dạng bí mật nào?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Công cụ chỉ nhận ra một vài dạng bí mật, được nêu gồm token GitHub, khoá `sk-`, `AKIA` và `password=` (danh sách này kết thúc bằng dấu \"...\" nên có thể chưa đầy đủ).",
+     "cites": [
+      {
+       "id": "w03/SECURITY.md:3-11",
+       "quote": "Chỉ nhận ra vài dạng (token GitHub, khoá `sk-`, `AKIA`, `password=`...)"
+      }
+     ]
+    },
+    {
+     "text": "Những dạng bí mật khác sẽ lọt qua.",
+     "cites": [
+      {
+       "id": "w03/SECURITY.md:3-11",
+       "quote": "Dạng khác sẽ lọt"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q08",
+   "kind": "direct",
+   "question": "Thư mục chưa được tin cậy thì dòng allow trong cấu hình ra sao?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Khi thư mục chưa được tin cậy, dòng `allow` trong file cấu hình của dự án bị bỏ qua, còn `deny` và hook vẫn chạy.",
+     "cites": [
+      {
+       "id": "h01/README.md:58-64",
+       "quote": "**Thư mục chưa được tin cậy thì dòng `allow` trong file cấu hình của dự án bị bỏ qua**, còn `deny` và hook vẫn\n  chạy."
+      }
+     ]
+    },
+    {
+     "text": "Điều này nghĩa là một repo lạ không thể tự cấp quyền cho chính nó.",
+     "cites": [
+      {
+       "id": "h01/README.md:58-64",
+       "quote": "Nghĩa là một repo lạ không tự cấp quyền cho chính nó được."
+      }
+     ]
+    },
+    {
+     "text": "Trong ca thử T0, lệnh Write vào out/report.txt đã bị chặn vì thư mục chưa được tin cậy.",
+     "cites": [
+      {
+       "id": "h01/README.md:37-52",
+       "quote": "| T0 | Write out/report.txt | **chặn**: xem dưới | thư mục chưa tin cậy |"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q09",
+   "kind": "direct",
+   "question": "Metadata của skill ở mức nạp 1 tốn bao nhiêu token?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Ở mức 1 (nạp tên và `description`, luôn luôn lúc khởi động), ca S1 đo được thêm 78 token.",
+     "cites": [
+      {
+       "id": "h02/README.md:17-24",
+       "quote": "| 1 | tên và `description` | luôn luôn, lúc khởi động | +78 token (8853 khi không có skill, 8931 khi có) |"
+      }
+     ]
+    },
+    {
+     "text": "Con số này là chênh lệch giữa 8853 token khi không có skill và 8931 token khi có skill.",
+     "cites": [
+      {
+       "id": "h02/README.md:17-24",
+       "quote": "+78 token (8853 khi không có skill, 8931 khi có)"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q10",
+   "kind": "reworded",
+   "question": "Muốn dừng hẳn việc gọi AI khi có sự cố thì làm thế nào?",
+   "rank": null,
+   "status": "not_found",
+   "sentences": []
+  },
+  {
+   "id": "Q11",
+   "kind": "reworded",
+   "question": "Đặt trần tiền cho agent thì nó có chặn ngay trước khi tốn đồng nào không?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Không, giới hạn chi phí chỉ được kiểm sau khi đã gọi model, nên lần gọi đầu tiên vẫn tốn tiền.",
+     "cites": [
+      {
+       "id": "h01/README.md:58-64",
+       "quote": "Giới hạn chi phí được kiểm **sau** khi gọi model, nên lần gọi đầu vẫn tốn tiền"
+      }
+     ]
+    },
+    {
+     "text": "Vì vậy đừng coi mức giới hạn này là một trần cứng.",
+     "cites": [
+      {
+       "id": "h01/README.md:58-64",
+       "quote": "nó không phải trần cứng"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q12",
+   "kind": "reworded",
+   "question": "Hệ thống có tự bắn tin nhắn cảnh báo cho người trực không?",
+   "rank": 1,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Không, hiện hệ thống chưa đẩy cảnh báo về máy, và việc gắn lệnh kiểm tra vào lịch chạy tự động cũng chưa được làm.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:9-27",
+       "quote": "Hiện chưa gắn: không có cảnh báo đẩy về máy."
+      }
+     ]
+    },
+    {
+     "text": "Thay vào đó, người phụ trách tự chạy lệnh `python release_notes.py status` sau mỗi bản phát hành và sau mỗi lần đổi bản cấu hình.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:9-27",
+       "quote": "Người phụ trách chạy lệnh này **sau mỗi bản phát hành** và sau mỗi lần đổi bản cấu hình."
+      }
+     ]
+    },
+    {
+     "text": "Lệnh này trả mã thoát 1 khi có cảnh báo, nên về sau có thể gắn vào lịch chạy tự động.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:9-27",
+       "quote": "Mã thoát 1 nghĩa là có\ncảnh báo, nên có thể gắn vào lịch chạy tự động."
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q13",
+   "kind": "reworded",
+   "question": "Vì sao một kỹ năng đã cài mà trợ lý không chịu dùng tới?",
+   "rank": null,
+   "status": "not_found",
+   "sentences": []
+  },
+  {
+   "id": "Q14",
+   "kind": "reworded",
+   "question": "Có cách nào chặn việc ghi khoá truy cập ra file không, nếu luật đường dẫn đã cho phép?",
+   "rank": 2,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Có: dùng hook, vì luật quyền chỉ chặn theo tool và đường dẫn chứ không hiểu nội dung, nên việc không cho ghi token phải do hook đảm nhận.",
+     "cites": [
+      {
+       "id": "h01/README.md:58-64",
+       "quote": "Luật quyền chặn theo tool và đường dẫn, không hiểu nội dung. Việc \"không ghi token\" phải dùng hook."
+      }
+     ]
+    },
+    {
+     "text": "Trong lần thử thực tế (ca P6), việc ghi token vào thư mục out/ đã bị hook `PreToolUse` chặn dù luật cho phép.",
+     "cites": [
+      {
+       "id": "h01/README.md:37-52",
+       "quote": "| P6 | Write token vào out/ | **chặn** dù `allow` | hook `PreToolUse` |"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q15",
+   "kind": "reworded",
+   "question": "Lỡ đưa vào ghi chú phát hành một thứ đã bị huỷ bỏ thì đã xử lý ra sao?",
+   "rank": 2,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Sự cố xảy ra ở bản nháp đầu khi chạy với dữ liệu thật: một tính năng đã bị revert lại nằm trong mục \"Tính năng mới\".",
+     "cites": [
+      {
+       "id": "w03/README.md:34-51",
+       "quote": "Bản nháp đầu đưa một tính năng **đã bị revert** vào mục \"Tính năng mới\""
+      }
+     ]
+    },
+    {
+     "text": "Lỗi này được ghi góp ý `bad` và lệnh `status` đã báo động.",
+     "cites": [
+      {
+       "id": "w03/README.md:34-51",
+       "quote": "Đã ghi góp ý `bad`, `status` báo động."
+      }
+     ]
+    },
+    {
+     "text": "Sau đó lỗi được sửa bằng code (cặp commit và revert triệt tiêu nhau), thêm ca đánh giá E8, và khi chạy lại thì mục đó đã biến mất.",
+     "cites": [
+      {
+       "id": "w03/README.md:34-51",
+       "quote": "Sửa bằng code (cặp commit và revert triệt tiêu nhau), thêm ca E8, chạy lại: mục đó biến mất"
+      }
+     ]
+    },
+    {
+     "text": "Theo runbook, với lần chạy bị chấm xấu thì cần đọc ghi chú, sửa, rồi đánh dấu `resolved`.",
+     "cites": [
+      {
+       "id": "w03/RUNBOOK.md:9-27",
+       "quote": "| Lần chạy bị chấm xấu | 0 | Đọc ghi chú, sửa, rồi đánh dấu `resolved` |"
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "Q16",
+   "kind": "reworded",
+   "question": "Người viết code cố tình bịa dòng trích dẫn thì bước gộp làm gì?",
+   "rank": 2,
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Ở bước gộp, code sẽ loại bỏ phát hiện nào trích dẫn một đoạn không có trong file.",
+     "cites": [
+      {
+       "id": "w02/README.md:34-38",
+       "quote": "**Code** bỏ phát hiện trích dẫn đoạn không có trong file."
+      }
+     ]
+    },
+    {
+     "text": "Việc loại trích dẫn bịa đã được kiểm offline bằng model giả, là tình huống mà lần chạy thật không gặp.",
+     "cites": [
+      {
+       "id": "w02/README.md:60-62",
+       "quote": "Dùng model giả để tạo các tình huống lần chạy thật không gặp"
+      },
+      {
+       "id": "w02/README.md:60-62",
+       "quote": "trích dẫn bịa bị loại"
+      }
+     ]
+    },
+    {
+     "text": "Lưu ý về giới hạn: lần chạy thật không có trích dẫn bịa nào, nên phần này mới chỉ được chứng minh bằng model giả.",
+     "cites": [
+      {
+       "id": "w02/README.md:66-71",
+       "quote": "không có trích\n  dẫn bịa. Hai phần này mới chỉ được chứng minh bằng model giả."
+      }
+     ]
+    }
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "id": "U01",
+   "question": "Công ty cho nghỉ phép bao nhiêu ngày một năm?",
+   "status": "not_found",
+   "sentences": []
+  },
+  {
+   "id": "U02",
+   "question": "Hoá đơn model tháng trước hết bao nhiêu tiền?",
+   "status": "not_found",
+   "sentences": []
+  },
+  {
+   "id": "U03",
+   "question": "Ai là người phụ trách dự phòng khi người phụ trách chính của release notes đi vắng?",
+   "status": "not_found",
+   "sentences": []
+  },
+  {
+   "id": "U04",
+   "question": "Trợ lý release notes có viết được bản tiếng Nhật không?",
+   "status": "answered",
+   "sentences": [
+    {
+     "text": "Theo mô tả, công cụ tạo bản nháp release notes bằng tiếng Việt; đoạn này không cho biết nó có viết được tiếng Nhật hay không.",
+     "cites": [
+      {
+       "id": "w03/README.md:3-10",
+       "quote": "đầu ra là bản nháp release notes tiếng Việt cho người dùng"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U05",
+   "question": "Rubric chấm điểm hiệu năng của code thế nào?",
+   "status": "not_found",
+   "sentences": []
+  },
+  {
+   "id": "U06",
+   "question": "Cơ sở dữ liệu của dự án đang dùng phiên bản PostgreSQL nào?",
+   "status": "not_found",
+   "sentences": []
+  }
+ ]
+}
