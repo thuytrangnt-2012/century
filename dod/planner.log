@@ -1,0 +1,28 @@
+model claude-sonnet-5-6
+goal: From orders.csv make: clean.json (key 'orders': rows without the duplicate and without the cancelled order), totals.json (keys 'count' and 'total'), and report.md with a line 'Total: <number>'.
+PLAN [{"id": "clean", "file": "clean.json", "instruction": "Read orders.csv. Write JSON with key 'orders': a list of objects (id, status, amount as number), keeping the duplicate A2 row only once and excluding the cancelled order A3. The result is A1 (paid, 120), A2 (paid, 80), A4 (paid, 200).", "check": "json_has_keys", "arg": "orders"}, {"id": "totals", "file": "totals.json", "instruction": "From clean.json, write JSON with keys 'count' (number of orders, expected 3) and 'total' (sum of amounts, expected 400).", "check": "json_has_keys", "arg": "count,total"}, {"id": "report", "file": "report.md", "instruction": "From totals.json, write a short Markdown report that includes the exact line 'Total: 400'.", "check": "contains", "arg": "Total: 400"}]
+DONE step clean: clean.json json_has_keys 'orders'
+INJECTED FAULT: the write of totals.json is lost
+FAIL step totals failed its done_when: totals.json json_has_keys 'count,total'
+REPLAN 1: totals->totals.json, report->report.md
+DONE step totals: totals.json json_has_keys 'count,total'
+DONE step report: report.md contains 'Total: 400'
+status=completed replans=1 done=['clean', 'totals', 'report']
+--- clean.json
+{"orders": [{"id": "A1", "status": "paid", "amount": 120}, {"id": "A2", "status": "paid", "amount": 80}, {"id": "A4", "status": "paid", "amount": 200}]}
+--- totals.json
+{"count": 3, "total": 400}
+--- report.md
+# Order Report
+
+Summary of paid orders, excluding cancelled orders and counting the duplicated A2 row once.
+
+| ID | Amount |
+|----|--------|
+| A1 | 120 |
+| A2 | 80 |
+| A4 | 200 |
+
+Paid orders: 3
+
+Total: 400

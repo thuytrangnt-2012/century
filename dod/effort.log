@@ -1,0 +1,28 @@
+model claude-sonnet-5-6
+triage    effort=low     correct 7/12  output tokens   1733  avg 4.7s
+triage    effort=medium  correct 7/12  output tokens   1824  avg 3.7s
+triage    effort=high    correct 6/12  output tokens   3576  avg 4.4s
+triage    -> use effort=low
+diagnose  effort=low     correct 7/8  output tokens   1556  avg 3.4s
+diagnose  effort=medium  correct 7/8  output tokens   1635  avg 3.3s
+diagnose  effort=high    correct 7/8  output tokens   1763  avg 3.4s
+diagnose  -> use effort=low
+  wrong: triage low H03 got {'category': 'crash', 'severity': 'major'} expected {'category': 'crash', 'severity': 'critical'}
+  wrong: triage low H07 got {'category': 'security', 'severity': 'critical'} expected {'category': 'security', 'severity': 'major'}
+  wrong: triage low H08 got {'category': 'ui', 'severity': 'major'} expected {'category': 'ui', 'severity': 'critical'}
+  wrong: triage low H22 got {'category': 'ui', 'severity': 'minor'} expected {'category': 'functional', 'severity': 'minor'}
+  wrong: triage low H24 got {'category': 'performance', 'severity': 'major'} expected {'category': 'functional', 'severity': 'major'}
+  wrong: triage medium H03 got {'category': 'crash', 'severity': 'major'} expected {'category': 'crash', 'severity': 'critical'}
+  wrong: triage medium H07 got {'category': 'security', 'severity': 'critical'} expected {'category': 'security', 'severity': 'major'}
+  wrong: triage medium H08 got {'category': 'ui', 'severity': 'major'} expected {'category': 'ui', 'severity': 'critical'}
+  wrong: triage medium H22 got {'category': 'ui', 'severity': 'minor'} expected {'category': 'functional', 'severity': 'minor'}
+  wrong: triage medium H24 got {'category': 'performance', 'severity': 'major'} expected {'category': 'functional', 'severity': 'major'}
+  wrong: triage high H03 got {'category': 'crash', 'severity': 'major'} expected {'category': 'crash', 'severity': 'critical'}
+  wrong: triage high H07 got {'category': 'security', 'severity': 'critical'} expected {'category': 'security', 'severity': 'major'}
+  wrong: triage high H08 got {'category': 'ui', 'severity': 'major'} expected {'category': 'ui', 'severity': 'critical'}
+  wrong: triage high H22 got {'category': 'ui', 'severity': 'minor'} expected {'category': 'functional', 'severity': 'minor'}
+  wrong: triage high H24 got {'category': 'performance', 'severity': 'major'} expected {'category': 'functional', 'severity': 'major'}
+  wrong: triage high H26 got {'category': 'functional', 'severity': 'major'} expected {'category': 'functional', 'severity': 'critical'}
+  wrong: diagnose low c7 got {'service': 'payments', 'cause': 'config_change'} expected {'service': 'payments', 'cause': 'connection_pool_exhausted'}
+  wrong: diagnose medium c7 got {'service': 'payments', 'cause': 'config_change'} expected {'service': 'payments', 'cause': 'connection_pool_exhausted'}
+  wrong: diagnose high c7 got {'service': 'payments', 'cause': 'config_change'} expected {'service': 'payments', 'cause': 'connection_pool_exhausted'}

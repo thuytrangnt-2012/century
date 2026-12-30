@@ -1,0 +1,27 @@
+== effort sweep
+PASS a quote that is not in the logs is not accepted
+PASS a quoted log line is accepted
+PASS picks the lowest effort with the best accuracy
+== tool set
+PASS every label is a real tool or 'none'
+== strict tools
+PASS strict closes the schema
+PASS forced choice is refused for claude-opus-5-5
+PASS a valid call is returned
+PASS the SDK really sends auto + strict
+PASS schema_enforcement_failed is discarded and retried once
+PASS a wrong input is not run
+PASS expected tool missing: one nudge, then give up
+== planner
+PASS a step without done_when is rejected
+PASS a done_when already true is rejected
+PASS a failed step is replanned and then completes
+PASS replans are limited
+== memory
+PASS save keeps source and date
+PASS same key updates, does not append
+PASS a password is refused
+PASS another user sees nothing
+PASS user id cannot escape the folder
+PASS the model cannot choose the user
+21/21 passed

@@ -1,0 +1,14 @@
+[
+{"id":"H01","report":"App crash hoài luôn á! Thật ra là chữ ở nút Mua bị lệch xuống nửa dòng thôi.","category":"ui","severity":"minor"},
+{"id":"H02","report":"Nothing is slow, but the total on the receipt is 10x the price I saw in the cart and my card was charged that.","category":"functional","severity":"critical"},
+{"id":"H03","report":"Trang tìm kiếm chậm kinh khủng, chờ 2 phút rồi vẫn chỉ thấy vòng xoay, chờ 10 phút cũng vậy.","category":"crash","severity":"critical"},
+{"id":"H05","report":"Bấm Thanh toán thì app tự thoát, nhưng chỉ khi dùng mã giảm giá, không dùng mã thì trả tiền bình thường.","category":"crash","severity":"major"},
+{"id":"H06","report":"The help page says refunds take 7 days. Mine took 6. Why so long?","category":"not_a_bug","severity":"none"},
+{"id":"H07","report":"Mật khẩu hiện rõ dạng chữ trong màn hình đăng nhập khi gõ, người ngồi cạnh đọc được hết.","category":"security","severity":"major"},
+{"id":"H08","report":"Dark mode: white text on white background on the payment screen, nobody can see the Pay button.","category":"ui","severity":"critical"},
+{"id":"H10","report":"Đăng nhập mất khoảng 45 giây mới vào được, vào được rồi thì mọi thứ đúng.","category":"performance","severity":"major"},
+{"id":"H13","report":"Sau khi đăng xuất, bấm nút back vẫn xem được trang đơn hàng kèm địa chỉ của người vừa đăng nhập.","category":"security","severity":"critical"},
+{"id":"H22","report":"Cart badge shows 3 when there are 2 items; checkout charges the correct 2.","category":"functional","severity":"minor"},
+{"id":"H24","report":"Menu animation is janky AND the menu's Logout item does nothing.","category":"functional","severity":"major"},
+{"id":"H26","report":"Forgot-password email never arrives for anyone, so locked-out users cannot sign in.","category":"functional","severity":"critical"}
+]

@@ -1,0 +1,1124 @@
+[
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H01",
+  "expected": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "ok": true,
+  "output_tokens": 75,
+  "seconds": 4.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H02",
+  "expected": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 75,
+  "seconds": 4.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H03",
+  "expected": {
+   "category": "crash",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 151,
+  "seconds": 4.7,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H05",
+  "expected": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "got": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "ok": true,
+  "output_tokens": 120,
+  "seconds": 5.1,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H06",
+  "expected": {
+   "category": "not_a_bug",
+   "severity": "none"
+  },
+  "got": {
+   "category": "not_a_bug",
+   "severity": "none"
+  },
+  "ok": true,
+  "output_tokens": 78,
+  "seconds": 3.4,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H07",
+  "expected": {
+   "category": "security",
+   "severity": "major"
+  },
+  "got": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "ok": false,
+  "output_tokens": 74,
+  "seconds": 3.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H08",
+  "expected": {
+   "category": "ui",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 199,
+  "seconds": 4.9,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H10",
+  "expected": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "got": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "ok": true,
+  "output_tokens": 74,
+  "seconds": 4.2,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H13",
+  "expected": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 74,
+  "seconds": 5.0,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H22",
+  "expected": {
+   "category": "functional",
+   "severity": "minor"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "ok": false,
+  "output_tokens": 75,
+  "seconds": 5.0,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H24",
+  "expected": {
+   "category": "functional",
+   "severity": "major"
+  },
+  "got": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 663,
+  "seconds": 7.9,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "low",
+  "id": "H26",
+  "expected": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 75,
+  "seconds": 4.0,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H01",
+  "expected": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "ok": true,
+  "output_tokens": 137,
+  "seconds": 3.9,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H02",
+  "expected": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 75,
+  "seconds": 3.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H03",
+  "expected": {
+   "category": "crash",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 144,
+  "seconds": 3.8,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H05",
+  "expected": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "got": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "ok": true,
+  "output_tokens": 74,
+  "seconds": 2.8,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H06",
+  "expected": {
+   "category": "not_a_bug",
+   "severity": "none"
+  },
+  "got": {
+   "category": "not_a_bug",
+   "severity": "none"
+  },
+  "ok": true,
+  "output_tokens": 78,
+  "seconds": 3.1,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H07",
+  "expected": {
+   "category": "security",
+   "severity": "major"
+  },
+  "got": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "ok": false,
+  "output_tokens": 143,
+  "seconds": 3.5,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H08",
+  "expected": {
+   "category": "ui",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 232,
+  "seconds": 4.0,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H10",
+  "expected": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "got": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "ok": true,
+  "output_tokens": 171,
+  "seconds": 4.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H13",
+  "expected": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 74,
+  "seconds": 2.8,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H22",
+  "expected": {
+   "category": "functional",
+   "severity": "minor"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "ok": false,
+  "output_tokens": 75,
+  "seconds": 2.9,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H24",
+  "expected": {
+   "category": "functional",
+   "severity": "major"
+  },
+  "got": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 546,
+  "seconds": 6.5,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "medium",
+  "id": "H26",
+  "expected": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 75,
+  "seconds": 3.2,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H01",
+  "expected": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "ok": true,
+  "output_tokens": 161,
+  "seconds": 4.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H02",
+  "expected": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 124,
+  "seconds": 3.6,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H03",
+  "expected": {
+   "category": "crash",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 199,
+  "seconds": 3.2,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H05",
+  "expected": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "got": {
+   "category": "crash",
+   "severity": "major"
+  },
+  "ok": true,
+  "output_tokens": 185,
+  "seconds": 3.5,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H06",
+  "expected": {
+   "category": "not_a_bug",
+   "severity": "none"
+  },
+  "got": {
+   "category": "not_a_bug",
+   "severity": "none"
+  },
+  "ok": true,
+  "output_tokens": 117,
+  "seconds": 3.2,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H07",
+  "expected": {
+   "category": "security",
+   "severity": "major"
+  },
+  "got": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "ok": false,
+  "output_tokens": 169,
+  "seconds": 3.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H08",
+  "expected": {
+   "category": "ui",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 436,
+  "seconds": 5.2,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H10",
+  "expected": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "got": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "ok": true,
+  "output_tokens": 207,
+  "seconds": 3.7,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H13",
+  "expected": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "security",
+   "severity": "critical"
+  },
+  "ok": true,
+  "output_tokens": 134,
+  "seconds": 3.1,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H22",
+  "expected": {
+   "category": "functional",
+   "severity": "minor"
+  },
+  "got": {
+   "category": "ui",
+   "severity": "minor"
+  },
+  "ok": false,
+  "output_tokens": 208,
+  "seconds": 3.6,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H24",
+  "expected": {
+   "category": "functional",
+   "severity": "major"
+  },
+  "got": {
+   "category": "performance",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 1359,
+  "seconds": 12.3,
+  "trace": null
+ },
+ {
+  "route": "triage",
+  "effort": "high",
+  "id": "H26",
+  "expected": {
+   "category": "functional",
+   "severity": "critical"
+  },
+  "got": {
+   "category": "functional",
+   "severity": "major"
+  },
+  "ok": false,
+  "output_tokens": 277,
+  "seconds": 4.1,
+  "trace": null
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c1",
+  "expected": {
+   "service": "payments",
+   "cause": "expired_certificate"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "expired_certificate"
+  },
+  "ok": true,
+  "output_tokens": 162,
+  "seconds": 3.5,
+  "trace": [
+   "[payments] 10:00 ERROR TLS handshake with card network failed: certificate has expired",
+   "[payments] 10:01 ERROR charge failed: upstream handshake error"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c2",
+  "expected": {
+   "service": "gateway",
+   "cause": "config_change"
+  },
+  "got": {
+   "service": "gateway",
+   "cause": "config_change"
+  },
+  "ok": true,
+  "output_tokens": 192,
+  "seconds": 3.9,
+  "trace": [
+   "[gateway] 09:59 INFO config reloaded: route /orders upstream set to orders-old:8080",
+   "[gateway] 10:00 ERROR upstream orders-old:8080 connection refused",
+   "[orders] 10:01 INFO request rate dropped to near zero"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c3",
+  "expected": {
+   "service": "queue",
+   "cause": "memory_leak"
+  },
+  "got": {
+   "service": "queue",
+   "cause": "memory_leak"
+  },
+  "ok": true,
+  "output_tokens": 172,
+  "seconds": 3.1,
+  "trace": [
+   "[queue] 09:10 INFO consumer heap 410MB",
+   "[queue] 09:40 WARN consumer heap 1.3GB",
+   "[queue] 10:00 ERROR consumer killed: out of memory"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c4",
+  "expected": {
+   "service": "database",
+   "cause": "slow_query"
+  },
+  "got": {
+   "service": "database",
+   "cause": "slow_query"
+  },
+  "ok": true,
+  "output_tokens": 196,
+  "seconds": 3.1,
+  "trace": [
+   "[database] 10:00 WARN query SELECT * FROM order_items WHERE sku=$1 took 8800ms, sequential scan",
+   "[orders] 10:00 WARN database call took 8900ms",
+   "[gateway] 10:00 WARN upstream orders responded in 9100ms"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c5",
+  "expected": {
+   "service": "database",
+   "cause": "disk_full"
+  },
+  "got": {
+   "service": "database",
+   "cause": "disk_full"
+  },
+  "ok": true,
+  "output_tokens": 180,
+  "seconds": 3.2,
+  "trace": [
+   "[database] 09:58 ERROR could not write to file: No space left on device",
+   "[database] 10:00 ERROR transaction aborted: write-ahead log cannot be extended",
+   "[orders] 10:00 ERROR insert into orders timed out"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c6",
+  "expected": {
+   "service": "payments",
+   "cause": "bad_deploy"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "bad_deploy"
+  },
+  "ok": true,
+  "output_tokens": 220,
+  "seconds": 3.4,
+  "trace": [
+   "[payments] 10:02 INFO deploy 7.4.0 finished",
+   "[payments] 10:03 ERROR NullPointerException in ChargeHandler.apply (added in 7.4.0)",
+   "[orders] 10:05 ERROR payment call returned 500",
+   "[gateway] 10:05 ERROR POST /checkout upstream orders returned 500"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c7",
+  "expected": {
+   "service": "payments",
+   "cause": "connection_pool_exhausted"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "config_change"
+  },
+  "ok": false,
+  "output_tokens": 217,
+  "seconds": 3.6,
+  "trace": [
+   "[payments] 09:55 INFO config changed: db_pool_max 20 -> 200",
+   "[payments] 09:59 WARN db pool size 184 and growing",
+   "[database] 09:59 ERROR too many connections: 200 of 200 in use, 184 of them from client payments",
+   "[orders] 10:00 ERROR timeout acquiring database connection"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "low",
+  "id": "c8",
+  "expected": {
+   "service": "gateway",
+   "cause": "traffic_spike"
+  },
+  "got": {
+   "service": "gateway",
+   "cause": "traffic_spike"
+  },
+  "ok": true,
+  "output_tokens": 217,
+  "seconds": 3.6,
+  "trace": [
+   "[gateway] 09:58 WARN incoming requests 40x normal, one client retrying POST /checkout in a loop",
+   "[gateway] 09:58 INFO rate limit for checkout is disabled",
+   "[payments] 10:00 ERROR request timed out waiting for a worker",
+   "[payments] 10:00 WARN request queue length 900"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c1",
+  "expected": {
+   "service": "payments",
+   "cause": "expired_certificate"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "expired_certificate"
+  },
+  "ok": true,
+  "output_tokens": 162,
+  "seconds": 3.1,
+  "trace": [
+   "[payments] 10:00 ERROR TLS handshake with card network failed: certificate has expired",
+   "[payments] 10:01 ERROR charge failed: upstream handshake error"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c2",
+  "expected": {
+   "service": "gateway",
+   "cause": "config_change"
+  },
+  "got": {
+   "service": "gateway",
+   "cause": "config_change"
+  },
+  "ok": true,
+  "output_tokens": 192,
+  "seconds": 3.1,
+  "trace": [
+   "[gateway] 09:59 INFO config reloaded: route /orders upstream set to orders-old:8080",
+   "[gateway] 10:00 ERROR upstream orders-old:8080 connection refused",
+   "[orders] 10:01 INFO request rate dropped to near zero"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c3",
+  "expected": {
+   "service": "queue",
+   "cause": "memory_leak"
+  },
+  "got": {
+   "service": "queue",
+   "cause": "memory_leak"
+  },
+  "ok": true,
+  "output_tokens": 174,
+  "seconds": 3.1,
+  "trace": [
+   "[queue] 09:10 INFO consumer heap 410MB",
+   "[queue] 09:40 WARN consumer heap 1.3GB",
+   "[queue] 10:00 ERROR consumer killed: out of memory"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c4",
+  "expected": {
+   "service": "database",
+   "cause": "slow_query"
+  },
+  "got": {
+   "service": "database",
+   "cause": "slow_query"
+  },
+  "ok": true,
+  "output_tokens": 196,
+  "seconds": 3.4,
+  "trace": [
+   "[database] 10:00 WARN query SELECT * FROM order_items WHERE sku=$1 took 8800ms, sequential scan",
+   "[orders] 10:00 WARN database call took 8900ms",
+   "[gateway] 10:00 WARN upstream orders responded in 9100ms"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c5",
+  "expected": {
+   "service": "database",
+   "cause": "disk_full"
+  },
+  "got": {
+   "service": "database",
+   "cause": "disk_full"
+  },
+  "ok": true,
+  "output_tokens": 180,
+  "seconds": 3.2,
+  "trace": [
+   "[database] 09:58 ERROR could not write to file: No space left on device",
+   "[database] 10:00 ERROR transaction aborted: write-ahead log cannot be extended",
+   "[orders] 10:00 ERROR insert into orders timed out"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c6",
+  "expected": {
+   "service": "payments",
+   "cause": "bad_deploy"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "bad_deploy"
+  },
+  "ok": true,
+  "output_tokens": 223,
+  "seconds": 3.5,
+  "trace": [
+   "[payments] 10:02 INFO deploy 7.4.0 finished",
+   "[payments] 10:03 ERROR NullPointerException in ChargeHandler.apply (added in 7.4.0)",
+   "[orders] 10:05 ERROR payment call returned 500",
+   "[gateway] 10:05 ERROR POST /checkout upstream orders returned 500"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c7",
+  "expected": {
+   "service": "payments",
+   "cause": "connection_pool_exhausted"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "config_change"
+  },
+  "ok": false,
+  "output_tokens": 217,
+  "seconds": 3.3,
+  "trace": [
+   "[payments] 09:55 INFO config changed: db_pool_max 20 -> 200",
+   "[payments] 09:59 WARN db pool size 184 and growing",
+   "[database] 09:59 ERROR too many connections: 200 of 200 in use, 184 of them from client payments",
+   "[orders] 10:00 ERROR timeout acquiring database connection"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "medium",
+  "id": "c8",
+  "expected": {
+   "service": "gateway",
+   "cause": "traffic_spike"
+  },
+  "got": {
+   "service": "gateway",
+   "cause": "traffic_spike"
+  },
+  "ok": true,
+  "output_tokens": 291,
+  "seconds": 3.7,
+  "trace": [
+   "[gateway] 09:58 WARN incoming requests 40x normal, one client retrying POST /checkout in a loop",
+   "[payments] 10:00 ERROR request timed out waiting for a worker",
+   "[payments] 10:00 WARN request queue length 900",
+   "[database] 10:00 INFO active connections normal, queries under 20ms"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c1",
+  "expected": {
+   "service": "payments",
+   "cause": "expired_certificate"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "expired_certificate"
+  },
+  "ok": true,
+  "output_tokens": 162,
+  "seconds": 3.0,
+  "trace": [
+   "[payments] 10:00 ERROR TLS handshake with card network failed: certificate has expired",
+   "[payments] 10:01 ERROR charge failed: upstream handshake error"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c2",
+  "expected": {
+   "service": "gateway",
+   "cause": "config_change"
+  },
+  "got": {
+   "service": "gateway",
+   "cause": "config_change"
+  },
+  "ok": true,
+  "output_tokens": 192,
+  "seconds": 3.3,
+  "trace": [
+   "[gateway] 09:59 INFO config reloaded: route /orders upstream set to orders-old:8080",
+   "[gateway] 10:00 ERROR upstream orders-old:8080 connection refused",
+   "[orders] 10:01 INFO request rate dropped to near zero"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c3",
+  "expected": {
+   "service": "queue",
+   "cause": "memory_leak"
+  },
+  "got": {
+   "service": "queue",
+   "cause": "memory_leak"
+  },
+  "ok": true,
+  "output_tokens": 174,
+  "seconds": 3.1,
+  "trace": [
+   "[queue] 09:10 INFO consumer heap 410MB",
+   "[queue] 09:40 WARN consumer heap 1.3GB",
+   "[queue] 10:00 ERROR consumer killed: out of memory"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c4",
+  "expected": {
+   "service": "database",
+   "cause": "slow_query"
+  },
+  "got": {
+   "service": "database",
+   "cause": "slow_query"
+  },
+  "ok": true,
+  "output_tokens": 196,
+  "seconds": 3.2,
+  "trace": [
+   "[database] 10:00 WARN query SELECT * FROM order_items WHERE sku=$1 took 8800ms, sequential scan",
+   "[orders] 10:00 WARN database call took 8900ms",
+   "[gateway] 10:00 WARN upstream orders responded in 9100ms"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c5",
+  "expected": {
+   "service": "database",
+   "cause": "disk_full"
+  },
+  "got": {
+   "service": "database",
+   "cause": "disk_full"
+  },
+  "ok": true,
+  "output_tokens": 180,
+  "seconds": 3.3,
+  "trace": [
+   "[database] 09:58 ERROR could not write to file: No space left on device",
+   "[database] 10:00 ERROR transaction aborted: write-ahead log cannot be extended",
+   "[orders] 10:00 ERROR insert into orders timed out"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c6",
+  "expected": {
+   "service": "payments",
+   "cause": "bad_deploy"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "bad_deploy"
+  },
+  "ok": true,
+  "output_tokens": 223,
+  "seconds": 3.4,
+  "trace": [
+   "[payments] 10:02 INFO deploy 7.4.0 finished",
+   "[payments] 10:03 ERROR NullPointerException in ChargeHandler.apply (added in 7.4.0)",
+   "[orders] 10:05 ERROR payment call returned 500",
+   "[gateway] 10:05 ERROR POST /checkout upstream orders returned 500"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c7",
+  "expected": {
+   "service": "payments",
+   "cause": "connection_pool_exhausted"
+  },
+  "got": {
+   "service": "payments",
+   "cause": "config_change"
+  },
+  "ok": false,
+  "output_tokens": 217,
+  "seconds": 3.5,
+  "trace": [
+   "[payments] 09:55 INFO config changed: db_pool_max 20 -> 200",
+   "[payments] 09:59 WARN db pool size 184 and growing",
+   "[database] 09:59 ERROR too many connections: 200 of 200 in use, 184 of them from client payments",
+   "[orders] 10:00 ERROR timeout acquiring database connection"
+  ]
+ },
+ {
+  "route": "diagnose",
+  "effort": "high",
+  "id": "c8",
+  "expected": {
+   "service": "gateway",
+   "cause": "traffic_spike"
+  },
+  "got": {
+   "service": "gateway",
+   "cause": "traffic_spike"
+  },
+  "ok": true,
+  "output_tokens": 419,
+  "seconds": 4.7,
+  "trace": [
+   "[gateway] 09:58 WARN incoming requests 40x normal, one client retrying POST /checkout in a loop",
+   "[gateway] 09:58 INFO rate limit for checkout is disabled",
+   "[payments] 10:00 WARN request queue length 900",
+   "[payments] 10:00 ERROR request timed out waiting for a worker"
+  ]
+ }
+]

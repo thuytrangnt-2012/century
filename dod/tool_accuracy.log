@@ -1,0 +1,8 @@
+model claude-sonnet-5-6, effort low, 24 cases x 2 trials
+accuracy 48/48 = 100%
+  search_issues        recall 12/12  precision 12/12
+  get_issue_status     recall 12/12  precision 12/12
+  update_issue_status  recall 10/10  precision 10/10
+  delete_issue         recall 4/4  precision 4/4
+  none                 recall 10/10  precision 10/10
+  unwanted delete_issue calls: 0
