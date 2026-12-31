@@ -1,0 +1,9 @@
+﻿Tổng hợp 5/7 việc
+- w01: Workflow W01 phân loại ticket rồi sinh test, kiểm từng bước; router đưa câu hỏi hoặc ca không chắc sang người xử lý. Chạy thật 9 ticket khớp nhãn 9/9; kiểm offline 10/10.
+- w03: Công cụ dòng lệnh viết nháp release notes tiếng Việt từ commit, có code kiểm và người duyệt. v1, v2 đều đạt 8/8; lỗi tính năng đã revert đã được sửa; còn ít dữ liệu, chưa có người dùng thật.
+- h01: Tài liệu giải thích harness thực thi đề xuất của model và kiểm soát quyền, hook, giới hạn. Thử nghiệm đạt 10/10; thư mục chưa tin cậy bỏ qua allow nhưng vẫn áp deny, hook.
+- h02: Harness tìm skill, model chọn theo description, rồi nạp 3 mức; cả 7 ca thử đúng mong đợi. Skill không chạy vẫn có thể báo success, nên phải xem log.
+- r01: R01 là trợ lý trả lời về dự án chỉ từ tài liệu repo, dùng BM25 và kiểm trích dẫn file:dòng. Hạn chế: không có embedding, chưa kiểm câu trích có chứng minh câu trả lời.
+- CHƯA LÀM w02: failed (TimeoutExpired on attempt 2/2)
+- CHƯA LÀM r02: skipped (budget: workers)
+used: workers 6/6, peak concurrency 2/2, tokens 15112/120000, cost $0.0647/$0.5 (API price estimate), 11s/300s

@@ -1,0 +1,23 @@
+PASS template: a missing variable raises
+PASS template: an unused variable raises
+PASS template: user text cannot close the tag
+PASS rag: documents with date in the user turn, question last
+PASS rag: an invented quote is rejected
+PASS rag: not-found must be the exact sentence
+PASS tools: one page of 3, more flagged, long text cut
+PASS tools: a tool outside the task is refused with a hint
+PASS exit completed
+PASS exit escalated
+PASS exit no_progress
+PASS exit max_steps
+PASS exit token_budget
+PASS exit wall_clock
+PASS exit model_error
+PASS resume: the same step runs again without a second write
+PASS resume: the saved decision is replayed, not asked again
+PASS context: old results gone and compacted
+PASS fanout: concurrency stays at the cap
+PASS fanout: a failed worker is named after its step cap
+PASS fanout: over the worker budget is skipped and named
+PASS fanout: token budget stops later workers
+22/22 passed

@@ -1,0 +1,10 @@
+﻿11 runs, total cost $0.1228 (API price estimate)
+version  runs  not-ok  retried  cost USD  mean s
+v2          7       1        0    0.0489     4.2
+v3          4       4        4    0.0739    10.8
+
+trace of run 1c30b918:
+  run: {"run_id": "1c30b918", "time": "2026-12-29T09:40:43+00:00", "version": "v2", "model": "claude-sonnet-5-6", "commits": 6, "status": "ok", "reason": "", "attempts": 1, "errors": [], "cost_usd": 0.00565, "output_tokens": 303, "seconds": 3.98, "input": "sample.json"}
+
+config changes: promote v1->v2, promote v2->v3, rollback None->v2, kill ?->?, resume ?->?, promote v2->v3, rollback None->v2
+credential-shaped strings in logs: none

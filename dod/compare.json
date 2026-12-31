@@ -1,0 +1,182 @@
+{
+ "rows": [
+  {
+   "case": "C1",
+   "arm": "single",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 2,
+   "calls": 1,
+   "tokens": 2420,
+   "cost_usd": 0.01327,
+   "seconds": 6.2
+  },
+  {
+   "case": "C1",
+   "arm": "workflow",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 3,
+   "calls": 3,
+   "tokens": 8659,
+   "cost_usd": 0.03784,
+   "seconds": 10.8
+  },
+  {
+   "case": "C2",
+   "arm": "single",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 3,
+   "calls": 1,
+   "tokens": 2506,
+   "cost_usd": 0.01089,
+   "seconds": 6.1
+  },
+  {
+   "case": "C2",
+   "arm": "workflow",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 2,
+   "calls": 3,
+   "tokens": 9115,
+   "cost_usd": 0.03566,
+   "seconds": 16.4
+  },
+  {
+   "case": "C3",
+   "arm": "single",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 2,
+   "calls": 1,
+   "tokens": 2460,
+   "cost_usd": 0.01051,
+   "seconds": 5.8
+  },
+  {
+   "case": "C3",
+   "arm": "workflow",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 3,
+   "calls": 3,
+   "tokens": 9551,
+   "cost_usd": 0.03864,
+   "seconds": 15.9
+  },
+  {
+   "case": "C4",
+   "arm": "single",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 2,
+   "calls": 1,
+   "tokens": 2369,
+   "cost_usd": 0.00914,
+   "seconds": 5.3
+  },
+  {
+   "case": "C4",
+   "arm": "workflow",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 1,
+   "found": 1,
+   "findings": 2,
+   "calls": 3,
+   "tokens": 8377,
+   "cost_usd": 0.02799,
+   "seconds": 10.6
+  },
+  {
+   "case": "C5",
+   "arm": "single",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 2,
+   "found": 2,
+   "findings": 3,
+   "calls": 1,
+   "tokens": 2512,
+   "cost_usd": 0.01105,
+   "seconds": 5.9
+  },
+  {
+   "case": "C5",
+   "arm": "workflow",
+   "verdict": "block",
+   "verdict_ok": true,
+   "planted": 2,
+   "found": 2,
+   "findings": 2,
+   "calls": 3,
+   "tokens": 8058,
+   "cost_usd": 0.02636,
+   "seconds": 10.1
+  },
+  {
+   "case": "C6",
+   "arm": "single",
+   "verdict": "changes_requested",
+   "verdict_ok": false,
+   "planted": 0,
+   "found": 0,
+   "findings": 1,
+   "calls": 1,
+   "tokens": 2767,
+   "cost_usd": 0.01243,
+   "seconds": 7.2
+  },
+  {
+   "case": "C6",
+   "arm": "workflow",
+   "verdict": "approve",
+   "verdict_ok": true,
+   "planted": 0,
+   "found": 0,
+   "findings": 0,
+   "calls": 3,
+   "tokens": 8547,
+   "cost_usd": 0.02961,
+   "seconds": 14.1
+  }
+ ],
+ "summary": {
+  "single": {
+   "verdict_ok": 5,
+   "found": 6,
+   "planted": 6,
+   "findings": 13,
+   "calls": 6,
+   "tokens": 15034,
+   "cost_usd": 0.0673,
+   "seconds": 36.5
+  },
+  "workflow": {
+   "verdict_ok": 6,
+   "found": 6,
+   "planted": 6,
+   "findings": 12,
+   "calls": 18,
+   "tokens": 52307,
+   "cost_usd": 0.1961,
+   "seconds": 77.9
+  }
+ }
+}

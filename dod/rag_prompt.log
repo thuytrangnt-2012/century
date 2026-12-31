@@ -1,0 +1,12 @@
+﻿Q: Triển khai production vào ngày nào?
+   quotes: [('D2', 'Từ nay triển khai production vào sáng thứ Ba.'), ('D2', 'Không triển khai vào thứ Sáu.'), ('D1', 'Triển khai production vào chiều thứ Sáu.')]
+   answer: Triển khai production vào sáng thứ Ba (D2). Không triển khai vào thứ Sáu (D2). Tài liệu cũ hơn ghi khác, là triển khai vào chiều thứ Sáu (D1).
+   check: ok  [rag_system@v1 93a55098555c trace dc69ae6d]
+Q: Dữ liệu được sao lưu lúc nào?
+   quotes: [('D3', 'Dữ liệu được sao lưu mỗi đêm lúc 2 giờ.')]
+   answer: Dữ liệu được sao lưu mỗi đêm lúc 2 giờ (D3).
+   check: ok  [rag_system@v1 93a55098555c trace 466fc0aa]
+Q: Ai trực cuối tuần?
+   quotes: []
+   answer: Không tìm thấy trong tài liệu.
+   check: ok  [rag_system@v1 93a55098555c trace 36160975]

@@ -1,0 +1,22 @@
+﻿== run 1: every late order gets a note; crash injected right after the writes (step 3), then resumed
+  run late-notes: tools ['find_orders', 'add_note', 'escalate', 'finish'], prefix sha 3300c3fec8, resuming at step 1
+  step 1: find_orders({"status": "late", "page": 1}) -> 3 orders
+  step 2: find_orders({"status": "late", "page": 2}) -> 1 orders
+  step 2: add_note({"order_id": "ORD-101", "text": "Follow-up: đơn đang trễ, cần cập nhật cho khách trạng thá) -> added
+  step 2: add_note({"order_id": "ORD-103", "text": "Follow-up: đơn đang trễ, cần cập nhật cho khách trạng thá) -> added
+  step 2: add_note({"order_id": "ORD-105", "text": "Follow-up: đơn đang trễ, cần cập nhật cho khách trạng thá) -> added
+  step 3: add_note({"order_id": "ORD-107", "text": "Follow-up: đơn đang trễ, cần cập nhật cho khách trạng thá) -> added
+  CRASH injected crash after the side effect, before the step was recorded
+  run late-notes: tools ['find_orders', 'add_note', 'escalate', 'finish'], prefix sha 3300c3fec8, resuming at step 3
+  step 3: add_note({"order_id": "ORD-107", "text": "Follow-up: đơn đang trễ, cần cập nhật cho khách trạng thá) -> already_done
+  step 4: finish({"summary": "All 4 late orders have the follow-up note. It was added to ORD-101, ORD-103 a) -> finish
+  EXIT completed
+  status=completed notes=4 orders=['ORD-101', 'ORD-103', 'ORD-105', 'ORD-107'] expected=['ORD-101', 'ORD-103', 'ORD-105', 'ORD-107']
+== run 2: the task needs a write tool it was not given
+  run refund: tools ['find_orders', 'escalate', 'finish'], prefix sha 52896443b6, resuming at step 1
+  step 1: escalate({"reason": "Cannot refund order ORD-101: my tools can only look up orders, escalate, or fi) -> escalate
+  EXIT escalated
+== run 3: token budget of 1
+  run tiny: tools ['find_orders', 'escalate', 'finish'], prefix sha 52896443b6, resuming at step 1
+  step 1: find_orders({"status": "late", "page": 1}) -> 3 orders
+  EXIT token_budget (1806 >= 1)
